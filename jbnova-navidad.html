@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JB Nova – Planes y precios | 20% OFF en Navidad</title>
+<meta name="description" content="Paneles de ventas, inventario y turnos, y páginas web para negocios en Venezuela. 20% de descuento todo diciembre.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--accent:#4F46E5;--accent2:#22D3EE;--ink:#111827;--muted:#4B5563;--navy:#0F1535;--bg:#F5F6FA;--red:#DC2626;--green:#15803D}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif}
+a{color:#4338CA}
+h1,h2,.name,.price{font-family:'Space Grotesk',sans-serif}
+
+/* Barra de Navidad */
+.promo{background:linear-gradient(90deg,#B91C1C,#DC2626,#15803D);color:#fff;text-align:center;padding:10px 16px;font-size:14px;font-weight:600;position:relative;z-index:3}
+.promo b{font-weight:800}
+.promo .cd{display:inline-block;background:rgba(0,0,0,.25);padding:3px 10px;border-radius:999px;margin-left:8px;font-variant-numeric:tabular-nums}
+
+/* Hero */
+header{background:radial-gradient(ellipse at 75% 30%,#27307A 0%,var(--navy) 60%);color:#fff;padding:40px 24px 110px;position:relative;overflow:hidden}
+.snow{position:absolute;inset:0;pointer-events:none;z-index:0}
+.snow i{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.7;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(720px) translateX(30px)}}
+.wrap{max-width:1120px;margin:0 auto;position:relative;z-index:1}
+.top{display:flex;align-items:center;gap:14px}
+.logo{width:58px;height:58px;flex:none}
+.logo .glow{animation:glow 2.6s ease-in-out infinite;transform-origin:32px 32px}
+.logo .orbit{animation:spin 9s linear infinite;transform-origin:32px 32px}
+.logo .star{animation:twinkle 2.6s ease-in-out infinite;transform-origin:32px 32px}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes glow{0%,100%{opacity:.55;transform:scale(.9)}50%{opacity:1;transform:scale(1.08)}}
+@keyframes twinkle{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.15) rotate(45deg)}}
+.brand{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;letter-spacing:.04em;line-height:1.1}
+.brand span{display:block;font-size:12px;letter-spacing:.2em;background:linear-gradient(90deg,#A5B4FC,#22D3EE,#A5B4FC);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
+@keyframes shine{to{background-position:-200% 0}}
+.heroGrid{display:flex;flex-wrap:wrap;align-items:center;gap:24px;margin-top:40px}
+.heroText{flex:1 1 520px}
+.xmas{display:inline-flex;align-items:center;gap:8px;background:rgba(220,38,38,.18);border:1px solid rgba(248,113,113,.5);color:#FECACA;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:.04em}
+h1{margin:18px 0;font-size:clamp(34px,5vw,56px);line-height:1.08}
+h1 em{font-style:normal;background:linear-gradient(90deg,#A5B4FC,#22D3EE);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{margin:0;font-size:18px;line-height:1.6;color:#C7CBE6;max-width:620px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{color:#fff;text-decoration:none;padding:14px 22px;border-radius:10px;font-weight:600;background:rgba(255,255,255,.1);transition:transform .15s}
+.btn:hover{transform:translateY(-2px);color:#fff}
+.btn.main{background:var(--accent);box-shadow:0 0 0 0 rgba(79,70,229,.7);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 14px rgba(79,70,229,0)}100%{box-shadow:0 0 0 0 rgba(79,70,229,0)}}
+.heroNovi{flex:0 1 300px;display:flex;flex-direction:column;align-items:center;margin:0 auto}
+.heroNovi svg{width:230px;height:auto}
+.heroBubble{background:#fff;color:var(--ink);padding:12px 16px;border-radius:16px 16px 16px 4px;font-weight:700;font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.25);margin-bottom:6px;min-height:46px;text-align:center;transition:opacity .3s}
+
+/* Novi animaciones */
+.novi .float{animation:float 3.2s ease-in-out infinite}
+.novi .eye{animation:blink 4s infinite;transform-box:fill-box;transform-origin:center}
+.novi .arm{animation:wave 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:10% 90%}
+.novi .light{animation:led 1.2s ease-in-out infinite}
+.novi .hat{animation:hat 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes wave{0%,100%{transform:rotate(0)}50%{transform:rotate(-28deg)}}
+@keyframes led{50%{fill:#22D3EE}}
+@keyframes hat{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg)}}
+
+/* Novi flotante */
+.noviFab{position:fixed;right:18px;bottom:18px;z-index:20;display:flex;align-items:flex-end;gap:8px;text-decoration:none;animation:roam 14s ease-in-out infinite}
+@keyframes roam{0%,100%{transform:translateX(0)}50%{transform:translateX(-24px)}}
+.noviFab svg{width:86px;height:auto;filter:drop-shadow(0 8px 16px rgba(15,21,53,.35))}
+.fabBubble{background:#fff;color:var(--ink);font-size:13px;font-weight:700;padding:10px 12px;border-radius:14px 14px 4px 14px;box-shadow:0 8px 24px rgba(15,21,53,.2);max-width:180px;margin-bottom:46px;transition:opacity .3s}
+
+main{max-width:1120px;margin:0 auto;padding:0 24px 80px;display:flex;flex-direction:column;gap:72px}
+.strip{margin-top:-50px;background:#fff;border-radius:16px;padding:24px 28px;box-shadow:0 8px 30px rgba(15,21,53,.08);display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;position:relative;z-index:2}
+.strip b,.inc b{display:block;font-size:15px}
+.strip p,.inc p{margin:4px 0 0;font-size:14px;color:var(--muted);line-height:1.5}
+.head{display:flex;flex-direction:column;gap:8px;margin-bottom:28px}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--accent)}
+h2{margin:0;font-size:36px}
+.head p{margin:0;color:var(--muted);font-size:16px;line-height:1.6;max-width:760px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.card{background:#fff;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:14px;border:1px solid #E5E7EB;position:relative;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(15,21,53,.12)}
+.card.feat{border:2px solid var(--accent);box-shadow:0 12px 32px rgba(79,70,229,.18)}
+.tags{display:flex;gap:8px;flex-wrap:wrap}
+.tag{background:var(--accent);color:#fff;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px}
+.off{background:var(--red);color:#fff;font-size:12px;font-weight:800;padding:5px 10px;border-radius:999px}
+.name{font-size:24px;font-weight:700}
+.desc{font-size:14px;color:var(--muted);line-height:1.5}
+.ideal{font-size:13px;color:#374151;background:#F9FAFB;border-radius:8px;padding:8px 10px}
+.priceRow{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.price{font-size:46px;font-weight:700;color:var(--ink)}
+.old{font-size:18px;color:#6B7280;text-decoration:line-through}
+.priceRow small{font-size:13px;color:var(--muted)}
+.maint{font-size:14px;font-weight:600;background:#F1F2FA;padding:10px 12px;border-radius:8px}
+.maint s{color:#6B7280;font-weight:500}
+.save{font-size:14px;font-weight:700;color:var(--green)}
+ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px}
+li{display:flex;gap:10px;font-size:15px;line-height:1.45}
+li svg{flex:none;margin-top:2px}
+li.star{font-weight:700;color:#3730A3}
+.cardBtn{margin-top:auto;text-align:center;text-decoration:none;font-weight:700;padding:13px;border-radius:10px;border:2px solid var(--accent);color:var(--accent)}
+.feat .cardBtn{background:var(--accent);color:#fff}
+.cardBtn:hover{background:#3730A3;border-color:#3730A3;color:#fff}
+
+.noviBand{background:linear-gradient(120deg,#1E3A8A,#4F46E5);color:#fff;border-radius:20px;padding:36px;display:flex;flex-wrap:wrap;align-items:center;gap:28px}
+.noviBand svg{width:150px;height:auto;flex:none}
+.noviBand div{flex:1 1 380px}
+.noviBand h2{font-size:30px}
+.noviBand p{color:#DBEAFE;line-height:1.6;margin:8px 0 16px}
+.noviBand ul li{color:#fff}
+.soon{display:inline-block;background:rgba(255,255,255,.16);font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;letter-spacing:.05em}
+
+.box{background:#fff;border-radius:16px;padding:36px}
+.box h2{font-size:28px;margin-bottom:20px}
+.inc{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.note{margin:20px 0 0;font-size:14px;color:var(--muted);line-height:1.6}
+.cta{background:var(--navy);color:#fff;border-radius:16px;padding:40px 36px;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+.cta div{flex:1 1 420px}
+.cta h2{font-size:30px}
+.cta p{margin:8px 0 0;color:#C7CBE6;font-size:16px;line-height:1.6}
+.cta a{background:var(--red);color:#fff;text-decoration:none;padding:16px 26px;border-radius:10px;font-weight:700;font-size:16px}
+footer{text-align:center;font-size:13px;color:var(--muted);padding:0 24px 110px}
+@media (max-width:600px){.noviFab svg{width:66px}.fabBubble{display:none}.heroNovi svg{width:180px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+</style>
+</head>
+<body>
+<svg style="display:none" aria-hidden="true"><symbol id="ok" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7" fill="none" stroke="#4338CA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="gift" viewBox="0 0 24 24"><g fill="none" stroke="#DC2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v9H5v-9M7.5 8a2.5 2.5 0 010-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 010 5"/></g></symbol></svg>
+
+<div class="promo">Navidad JB Nova: <b>20% OFF</b> en todos los planes durante diciembre <span class="cd" id="cd">Termina el 31 de diciembre</span></div>
+
+<header>
+<div class="snow" id="snow" aria-hidden="true"></div>
+<div class="wrap">
+<div class="top">
+<svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+<defs><radialGradient id="lg"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#A5B4FC"/><stop offset="1" stop-color="#4F46E5" stop-opacity="0"/></radialGradient></defs>
+<circle class="glow" cx="32" cy="32" r="30" fill="url(#lg)"/>
+<g class="orbit"><circle cx="32" cy="32" r="27" fill="none" stroke="#A5B4FC" stroke-width="1.5" stroke-dasharray="3 6"/><circle cx="59" cy="32" r="3.5" fill="#22D3EE"/></g>
+<path class="star" d="M32 10 L36.5 27.5 L54 32 L36.5 36.5 L32 54 L27.5 36.5 L10 32 L27.5 27.5Z" fill="#fff"/>
+</svg>
+<div class="brand">JB NOVA<span>DIGITAL SOLUTIONS</span></div>
+</div>
+
+<div class="heroGrid">
+<div class="heroText">
+<div class="xmas"><svg width="16" height="16" aria-hidden="true"><use href="#gift"/></svg>OFERTA DE NAVIDAD · 20% OFF</div>
+<h1>Tu negocio con sistema propio, <em>a precio de Navidad</em></h1>
+<p class="lead">Paneles de ventas, inventario y turnos, y páginas web para negocios en Venezuela. Pagas una sola vez la instalación y el mantenimiento cada 2 meses. El sistema es tuyo.</p>
+<div class="btns">
+<a class="btn main" href="#panel">Ver planes de panel</a>
+<a class="btn" href="#web">Ver planes de web</a>
+<a class="btn" href="#combos">Ver combos</a>
+</div>
+</div>
+<div class="heroNovi">
+<div class="heroBubble" id="heroBubble">¡Hola! Soy Novi</div>
+<svg class="novi" viewBox="0 0 120 150" role="img" aria-label="Novi, el robot asistente de JB Nova">
+<g class="float">
+<ellipse cx="60" cy="146" rx="30" ry="4" fill="#000" opacity=".2"/>
+<g class="hat"><path d="M30 34 Q48 2 84 12 L90 34Z" fill="#DC2626"/><circle cx="86" cy="12" r="7" fill="#fff"/><rect x="24" y="28" width="72" height="11" rx="5.5" fill="#fff"/></g>
+<rect x="20" y="36" width="80" height="62" rx="24" fill="#3B82F6"/>
+<rect x="30" y="47" width="60" height="38" rx="15" fill="#0F1535"/>
+<rect class="eye" x="42" y="57" width="10" height="14" rx="5" fill="#67E8F9"/>
+<rect class="eye" x="68" y="57" width="10" height="14" rx="5" fill="#67E8F9"/>
+<path d="M50 76 Q60 82 70 76" stroke="#67E8F9" stroke-width="3" fill="none" stroke-linecap="round"/>
+<rect x="12" y="58" width="9" height="18" rx="4.5" fill="#2563EB"/>
+<rect x="99" y="58" width="9" height="18" rx="4.5" fill="#2563EB"/>
+<rect x="36" y="100" width="48" height="36" rx="14" fill="#2563EB"/>
+<circle class="light" cx="60" cy="116" r="6" fill="#A5B4FC"/>
+<rect x="22" y="104" width="12" height="24" rx="6" fill="#3B82F6"/>
+<rect class="arm" x="86" y="88" width="12" height="26" rx="6" fill="#3B82F6"/>
+</g>
+</svg>
+</div>
+</div>
+</div>
+</header>
+
+<main>
+<section class="strip">
+<div><b>Pago único de instalación</b><p>Sin suscripción mensual obligatoria. El sistema es tuyo.</p></div>
+<div><b>Mantenimiento cada 2 meses</b><p>Soporte, ajustes, respaldo y publicación incluidos.</p></div>
+<div><b>Precios en $ y Bs</b><p>Con tasa BCV en todos los sistemas.</p></div>
+<div><b>En computadora y celular</b><p>Bodegas y tiendas, o consultorios, manicuristas y barberías.</p></div>
+</section>
+
+<section id="panel">
+<div class="head">
+<div class="kicker">PANEL</div>
+<h2>Panel de ventas, inventario y turnos</h2>
+<p>Todos los paneles vienen en versión Comercio (ventas e inventario) o Turnos (agenda de citas por profesional). Entras con clave desde el celular o la computadora.</p>
+</div>
+<div class="grid">
+<div class="card">
+<div class="tags"><span class="off">-20% NAVIDAD</span></div>
+<div class="name">Panel Inicio</div>
+<div class="desc">Deja el cuaderno y lleva las cuentas claras desde el primer día.</div>
+<div class="ideal">Ideal para: bodegas, kioscos y emprendedores que empiezan.</div>
+<div class="priceRow"><span class="price">$20</span><span class="old">$25</span><small>pago único</small></div>
+<div class="maint">+ $5 de mantenimiento cada 2 meses</div>
+<ul>
+<li class="star"><svg width="18" height="18" aria-hidden="true"><use href="#ok"/></svg>Instalación y capacitación incluidas</li>
+<li><svg width="18" height="18" aria-hidden="true"><use href="#ok"/></svg>Funciona en computadora y celular</li>
+<li><svg width="18" height="18" aria-hidden="true"><use href="#ok"/></svg>Registro de ventas o citas</li>
+<li><svg width="18" height="18" aria-hidden="true"><use href="#ok"/></svg>Inventario con fotos de tus productos</li>
+<li><svg width="18" height="18" aria-hidden="true"><use href="#ok"/></svg>Precios en $ y Bs con tasa BCV del día</li>
+<li><svg width="18" height="18" aria-hidden="true"><use href="#ok"/></svg>Reporte de ventas del día</li>
+<li><svg width="18" height="18" aria-hidden="true"><use href="#ok"/></svg>Tu logo y tus colores</li>
+<li><svg width="18" height="18" aria-hidden="true"><use href="#ok"/></svg>Soporte por WhatsApp</li>
+</ul>
+<a class="cardBtn" href="https://wa.me/584245760145?text=Hola%2C%20quiero%20el%20Panel%20Inicio%20con%20la%20oferta%20de%20Navidad">Lo quiero</a>
+</div>
+<div class="card feat">
+<div class="tags"><span class="tag">MÁS ELEGIDO</span><span class="off">-20% NAVIDAD</span></div>
+<div class="name">Panel Negocio</div>
+<div class="desc">Para negocios con movimiento diario que quieren control total.</div>
+<div class="ideal">Ideal para: abastos, tiendas, barberías y consultorios.</div>
+<div class="priceRow"><span class="price">$28</span><span class="old">$35</span><small>pago único</small></div>
+<div class="maint">+ $7 de mantenimiento cada 2 meses</div>
+<ul>
+<li><svg width="18" height="18" aria-hidden="true"><use href="#ok"/></svg>Todo lo del Panel Inicio</li>
+<li class="star"><svg width="18" height="18" aria-hidden="true"><use href="#ok"/></svg>Gráficos de ventas y ganancias</li>
+<li><svg width="18" height="18" aria-hidden="true"><use href="#ok"/></svg>Caja mixta: efectivo, Pago Móvil, Zelle y más</li>
+<li><svg width="18" height="18" aria-hidden="true"><use href="#ok"/></svg>Cierre de caja diario</li>
+<li><svg width="18" height="18" aria-hidden="true"><use href="#ok"/></svg>Productos más vendidos y alertas de stock bajo</li>
+<li><svg width="18" height="18" aria-hidden="true"><use href="#ok"/></svg>Fiados y cuentas por cobrar</li>
+<li><svg width="18" height="18" aria-hidden="true"><use href="#ok"/></svg>Recordatorio de citas y cobros por WhatsApp</li>
+<li><svg width="18" height="18" aria-hidden="true"><use href="#ok"/></svg>Reportes semanales y mensuales automáticos</li>
+<li><svg width="18" height="18" aria-hidden="true"><use href="#ok"/></svg>Hasta 3 usuarios</li>
+</ul>
+<a class="cardBtn" href="https://wa.me/584245760145?text=Hola%2C%20quiero%20el%20Panel%20Negocio%20con%20la%20oferta%20de%20Navidad">Lo quiero</a>
+</div>
+<div class="card">
+<div class="tags"><span class="off">-20% NAVIDAD</span></div>
+<div class="name">Panel Pro</div>
+<div class="desc">Para negocios con equipo, varias sedes o muchos profesionales.</div>
+<div class="ideal">Ideal para: negocios con empleados, sucursales o varias agendas.</div>
+<div class="priceRow"><span class="price">$36</span><span class="old">$45</span><small>pago único</small></div>
+<div class="maint">+ $10 de mantenimiento cada 2 meses</div>
+<ul>
+<li><svg width="18" height="18" aria-hidden="true"><use href="#ok"/></svg>Todo lo del Panel Negocio</li>
+<li class="star"><svg width="18" height="18" aria-hidden="true"><use href="#ok"/></svg>Novi, tu asistente virtual en el panel</li>
+<li><svg width="18" height="18" aria-hidden="true"><use href="#ok"/></svg>Usuarios ilimitados con roles (dueño, cajero, profesional)</li>
+<li><svg width="18" height="18" aria-hidden="true"><use href="#ok"/></svg>Varias sucursales o agendas</li>
+<li><svg width="18" height="18" aria-hidden="true"><use href="#ok"/></svg>Ganancia real por producto</li>
+<li><svg width="18" height="18" aria-hidden="true"><use href="#ok"/></svg>Historial de clientes</li>
+<li><svg width="18" height="18" aria-hidden="true"><use href="#ok"/></svg>Conciliación de pagos recibidos</li>
+<li><svg width="18" height="18" aria-hidden="true"><use href="#ok"/></svg>Reportes automáticos a tu correo y en Excel o PDF</li>
+<li><svg width="18" height="18" aria-hidden="true"><use href="#ok"/></svg>Soporte prioritario</li>
+</ul>
+<a class="cardBtn" href="https://wa.me/584245760145?text=Hola%2C%20quiero%20el%20Panel%20Pro%20con%20la%20oferta%20de%20Navidad">Lo quiero</a>
+</div>
+</div>
+</section>
+
+<section id="web">
+<div class="head">
+<div class="kicker">WEB</div>
+<h2>Páginas web y tiendas en línea</h2>
+<p>Desde una página para que te encuentren hasta una tienda conectada a tu panel, con el inventario al día.</p>
+</div>
+<div class="grid">
+<div class="card">
+<div class="tags"><span class="off">-20% NAVIDAD</span></div>
+<div class="name">Web Presencia</div>
+<div class="desc">Para que te encuentren en Google y te escriban.</div>
+<div class="ideal">Ideal para: negocios que hoy solo están en Instagram.</div>
+<div class="priceRow"><span class="price">$16</span><span class="old">$20</span><small>pago único</small></div>
+<div class="maint">+ $5 de mantenimiento cada 2 meses</div>
+<ul>
+<li class="star"><svg width="18" height="18" aria-hidden="true"><use href="#ok"/></svg>Lista en 7 días</li>
+<li><svg width="18" height="18" aria-hidden="true"><use href="#ok"/></svg>Se ve bien en computadora y celular</li>
+<li><svg width="18" height="18" aria-hidden="true"><use href="#ok"/></svg>Tu logo, colores y galería de fotos</li>
+<li><svg width="18" height="18" aria-hidden="true"><use href="#ok"/></svg>Botón de WhatsApp</li>
+<li><svg width="18" height="18" aria-hidden="true"><use href="#ok"/></svg>Horario de atención y ubicación en Google Maps</li>
+<li><svg width="18" height="18" aria-hidden="true"><use href="#ok"/></svg>Enlaces a tus redes sociales</li>
+</ul>
+<a class="cardBtn" href="https://wa.me/584245760145?text=Hola%2C%20quiero%20la%20Web%20Presencia%20con%20la%20oferta%20de%20Navidad">La quiero</a>
+</div>
+<div class="card feat">
+<div class="tags"><span class="tag">MÁS ELEGIDO</span><span class="off">-20% NAVIDAD</span></div>
+<div class="name">Web Catálogo</div>
+<div class="desc">Muestra tus productos o servicios y recibe pedidos todos los días.</div>
+<div class="ideal">Ideal para: tiendas de ropa, comida, repuestos y servicios.</div>
+<div class="priceRow"><span class="price">$24</span><span class="old">$30</span><small>pago único</small></div>
+<div class="maint">+ $7 de mantenimiento cada 2 meses</div>
+<ul>
+<li><svg width="18" height="18" aria-hidden="true"><use href="#ok"/></svg>Todo lo de Web Presencia</li>
+<li class="star"><svg width="18" height="18" aria-hidden="true"><use href="#ok"/></svg>Carrito con pedido directo a tu WhatsApp</li>
+<li><svg width="18" height="18" aria-hidden="true"><use href="#ok"/></svg>Catálogo de hasta 50 productos o servicios</li>
+<li><svg width="18" height="18" aria-hidden="true"><use href="#ok"/></svg>Buscador y categorías</li>
+<li><svg width="18" height="18" aria-hidden="true"><use href="#ok"/></svg>Sección de ofertas y productos destacados</li>
+<li><svg width="18" height="18" aria-hidden="true"><use href="#ok"/></svg>Precios en $ y Bs con tasa BCV</li>
+<li><svg width="18" height="18" aria-hidden="true"><use href="#ok"/></svg>Botón para compartir cada producto</li>
+</ul>
+<a class="cardBtn" href="https://wa.me/584245760145?text=Hola%2C%20quiero%20la%20Web%20Cat%C3%A1logo%20con%20la%20oferta%20de%20Navidad">La quiero</a>
+</div>
+<div class="card">
+<div class="tags"><span class="off">-20% NAVIDAD</span></div>
+<div class="name">Tienda Pro</div>
+<div class="desc">Tu tienda en línea conectada a tu panel, vendiendo 24/7.</div>
+<div class="ideal">Ideal para: negocios que quieren vender en línea en serio.</div>
+<div class="priceRow"><span class="price">$32</span><span class="old">$40</span><small>pago único</small></div>
+<div class="maint">+ $10 de mantenimiento cada 2 meses</div>
+<ul>
+<li><svg width="18" height="18" aria-hidden="true"><use href="#ok"/></svg>Todo lo de Web Catálogo</li>
+<li class="star"><svg width="18" height="18" aria-hidden="true"><use href="#ok"/></svg>Novi atiende a tus clientes en tu web</li>
+<li><svg width="18" height="18" aria-hidden="true"><use href="#ok"/></svg>Productos ilimitados</li>
+<li><svg width="18" height="18" aria-hidden="true"><use href="#ok"/></svg>Inventario en vivo desde tu panel</li>
+<li><svg width="18" height="18" aria-hidden="true"><use href="#ok"/></svg>Pagos locales: Pago Móvil, Zelle, Binance</li>
+<li><svg width="18" height="18" aria-hidden="true"><use href="#ok"/></svg>Cupones de descuento</li>
+<li><svg width="18" height="18" aria-hidden="true"><use href="#ok"/></svg>Reserva de citas en línea (versión turnos)</li>
+<li><svg width="18" height="18" aria-hidden="true"><use href="#ok"/></svg>Optimizada para aparecer en Google</li>
+</ul>
+<a class="cardBtn" href="https://wa.me/584245760145?text=Hola%2C%20quiero%20la%20Tienda%20Pro%20con%20la%20oferta%20de%20Navidad">La quiero</a>
+</div>
+</div>
+</section>
+
+<section class="noviBand">
+<svg class="novi" viewBox="0 0 120 150" aria-hidden="true">
+<g class="float">
+<g class="hat"><path d="M30 34 Q48 2 84 12 L90 34Z" fill="#DC2626"/><circle cx="86" cy="12" r="7" fill="#fff"/><rect x="24" y="28" width="72" height="11" rx="5.5" fill="#fff"/></g>
+<rect x="20" y="36" width="80" height="62" rx="24" fill="#60A5FA"/>
+<rect x="30" y="47" width="60" height="38" rx="15" fill="#0F1535"/>
+<rect class="eye" x="42" y="57" width="10" height="14" rx="5" fill="#67E8F9"/>
+<rect class="eye" x="68" y="57" width="10" height="14" rx="5" fill="#67E8F9"/>
+<path d="M50 76 Q60 82 70 76" stroke="#67E8F9" stroke-width="3" fill="none" stroke-linecap="round"/>
+<rect x="12" y="58" width="9" height="18" rx="4.5" fill="#3B82F6"/>
+<rect x="99" y="58" width="9" height="18" rx="4.5" fill="#3B82F6"/>
+<rect x="36" y="100" width="48" height="36" rx="14" fill="#3B82F6"/>
+<circle class="light" cx="60" cy="116" r="6" fill="#A5B4FC"/>
+<rect x="22" y="104" width="12" height="24" rx="6" fill="#60A5FA"/>
+<rect class="arm" x="86" y="88" width="12" height="26" rx="6" fill="#60A5FA"/>
+</g>
+</svg>
+<div>
+<span class="soon">EN PANEL PRO Y TIENDA PRO</span>
+<h2 style="margin-top:12px">Conoce a Novi, tu asistente virtual</h2>
+<p>Novi vive dentro de tu panel y de tu web. Te ayuda con el día a día del negocio y atiende a tus clientes cuando tú no puedes.</p>
+<ul>
+<li>Te avisa la tasa BCV del día y te pregunta si la actualizas</li>
+<li>Responde dudas sobre tus ventas, inventario y citas</li>
+<li>Atiende a tus clientes en la web a cualquier hora</li>
+<li>Habla como venezolano, claro y con energía</li>
+</ul>
+</div>
+</section>
+
+<section id="combos">
+<div class="head">
+<div class="kicker">COMBOS PANEL + WEB</div>
+<h2>Llévate los dos y ahorra todavía más</h2>
+<p>El panel y la web trabajando juntos, con el 20% de Navidad y descuento en el mantenimiento.</p>
+</div>
+<div class="grid">
+<div class="card">
+<div class="tags"><span class="off">-20% NAVIDAD</span></div>
+<div class="name">Combo Arranque</div>
+<div class="desc">Panel Inicio + Web Presencia</div>
+<div class="priceRow"><span class="price">$32</span><span class="old">$40</span></div>
+<div class="maint">+ $8 de mantenimiento cada 2 meses <s>$10</s></div>
+<div class="save">Ahorras $13 frente a comprarlos separados sin oferta</div>
+<a class="cardBtn" href="https://wa.me/584245760145?text=Hola%2C%20quiero%20el%20Combo%20Arranque%20con%20la%20oferta%20de%20Navidad">Lo quiero</a>
+</div>
+<div class="card feat">
+<div class="tags"><span class="tag">MEJOR VALOR</span><span class="off">-20% NAVIDAD</span></div>
+<div class="name">Combo Crecimiento</div>
+<div class="desc">Panel Negocio + Web Catálogo</div>
+<div class="priceRow"><span class="price">$44</span><span class="old">$55</span></div>
+<div class="maint">+ $12 de mantenimiento cada 2 meses <s>$14</s></div>
+<div class="save">Ahorras $21 frente a comprarlos separados sin oferta</div>
+<a class="cardBtn" href="https://wa.me/584245760145?text=Hola%2C%20quiero%20el%20Combo%20Crecimiento%20con%20la%20oferta%20de%20Navidad">Lo quiero</a>
+</div>
+<div class="card">
+<div class="tags"><span class="off">-20% NAVIDAD</span></div>
+<div class="name">Combo Pro Total</div>
+<div class="desc">Panel Pro + Tienda Pro, con Novi en los dos</div>
+<div class="priceRow"><span class="price">$60</span><span class="old">$75</span></div>
+<div class="maint">+ $18 de mantenimiento cada 2 meses <s>$20</s></div>
+<div class="save">Ahorras $25 frente a comprarlos separados sin oferta</div>
+<a class="cardBtn" href="https://wa.me/584245760145?text=Hola%2C%20quiero%20el%20Combo%20Pro%20Total%20con%20la%20oferta%20de%20Navidad">Lo quiero</a>
+</div>
+</div>
+</section>
+
+<section class="box">
+<h2>¿Qué incluye el mantenimiento?</h2>
+<div class="inc">
+<div><b>Soporte por WhatsApp</b><p>Te ayudamos con dudas y problemas de uso.</p></div>
+<div><b>Ajustes menores</b><p>Cambios de textos, precios, fotos o datos.</p></div>
+<div><b>Respaldo de datos</b><p>Tu información guardada y protegida.</p></div>
+<div><b>Publicación en línea</b><p>El sistema y la web siempre activos.</p></div>
+</div>
+<p class="note">Oferta válida del 1 al 31 de diciembre sobre la instalación. Dominio propio (.com) y funciones nuevas a medida se cotizan aparte. Precios en dólares; puedes pagar en bolívares a tasa BCV.</p>
+</section>
+
+<section class="cta">
+<div>
+<h2>Aparta tu plan con precio de Navidad</h2>
+<p>Escríbenos, te mostramos una demo y te recomendamos el plan que va con tu negocio.</p>
+</div>
+<!-- Cambia 584245760145 en toda la página por el número con código de país, sin + ni espacios. Ej: 584121234567 -->
+<a href="https://wa.me/584245760145?text=Hola%2C%20quiero%20aprovechar%20la%20oferta%20de%20Navidad">Escribir por WhatsApp</a>
+</section>
+</main>
+<footer>© JB Nova Digital Solutions</footer>
+
+<a class="noviFab" href="https://wa.me/584245760145?text=Hola%20Novi%2C%20quiero%20informaci%C3%B3n%20de%20los%20planes" aria-label="Habla con Novi por WhatsApp">
+<span class="fabBubble" id="fabBubble">¿Te ayudo a elegir tu plan?</span>
+<svg class="novi" viewBox="0 0 120 150" aria-hidden="true">
+<g class="float">
+<g class="hat"><path d="M30 34 Q48 2 84 12 L90 34Z" fill="#DC2626"/><circle cx="86" cy="12" r="7" fill="#fff"/><rect x="24" y="28" width="72" height="11" rx="5.5" fill="#fff"/></g>
+<rect x="20" y="36" width="80" height="62" rx="24" fill="#3B82F6"/>
+<rect x="30" y="47" width="60" height="38" rx="15" fill="#0F1535"/>
+<rect class="eye" x="42" y="57" width="10" height="14" rx="5" fill="#67E8F9"/>
+<rect class="eye" x="68" y="57" width="10" height="14" rx="5" fill="#67E8F9"/>
+<path d="M50 76 Q60 82 70 76" stroke="#67E8F9" stroke-width="3" fill="none" stroke-linecap="round"/>
+<rect x="12" y="58" width="9" height="18" rx="4.5" fill="#2563EB"/>
+<rect x="99" y="58" width="9" height="18" rx="4.5" fill="#2563EB"/>
+<rect x="36" y="100" width="48" height="36" rx="14" fill="#2563EB"/>
+<circle class="light" cx="60" cy="116" r="6" fill="#A5B4FC"/>
+<rect x="22" y="104" width="12" height="24" rx="6" fill="#3B82F6"/>
+<rect class="arm" x="86" y="88" width="12" height="26" rx="6" fill="#3B82F6"/>
+</g>
+</svg>
+</a>
+
+<script>
+(function(){
+  // Nieve
+  var s=document.getElementById('snow');
+  if(s && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    for(var i=0;i<40;i++){
+      var f=document.createElement('i');
+      var size=2+Math.random()*5;
+      f.style.left=Math.random()*100+'%';
+      f.style.width=f.style.height=size+'px';
+      f.style.opacity=(.3+Math.random()*.6).toFixed(2);
+      f.style.animationDuration=(6+Math.random()*8)+'s';
+      f.style.animationDelay=(-Math.random()*12)+'s';
+      s.appendChild(f);
+    }
+  }
+  // Mensajes de Novi
+  function rotate(id,msgs,ms){
+    var el=document.getElementById(id),i=0;if(!el)return;
+    setInterval(function(){i=(i+1)%msgs.length;el.style.opacity=0;setTimeout(function(){el.textContent=msgs[i];el.style.opacity=1},300)},ms);
+  }
+  rotate('heroBubble',['¡Hola! Soy Novi','20% OFF todo diciembre','Tu sistema, en tu celular','¡Aprovecha la Navidad!'],3000);
+  rotate('fabBubble',['¿Te ayudo a elegir tu plan?','20% OFF en Navidad','Escríbeme por WhatsApp'],4000);
+  // Cuenta regresiva (hora de Venezuela)
+  var cd=document.getElementById('cd');
+  var start=new Date('2026-12-01T00:00:00-04:00'), end=new Date('2026-12-31T23:59:59-04:00');
+  function tick(){
+    var now=new Date();
+    if(now<start){cd.textContent='Del 1 al 31 de diciembre';return}
+    var d=end-now;
+    if(d<=0){cd.textContent='Oferta terminada';return}
+    var dd=Math.floor(d/864e5),hh=Math.floor(d/36e5)%24,mm=Math.floor(d/6e4)%60,ss=Math.floor(d/1e3)%60;
+    cd.textContent='Termina en '+dd+'d '+String(hh).padStart(2,'0')+'h '+String(mm).padStart(2,'0')+'m '+String(ss).padStart(2,'0')+'s';
+  }
+  tick();setInterval(tick,1000);
+})();
+</script>
+</body>
+</html>
