@@ -123,6 +123,38 @@ li.star{font-weight:700;color:#3730A3}
 footer{text-align:center;font-size:13px;color:var(--muted);padding:0 24px 110px}
 @media (max-width:600px){.noviFab svg{width:66px}.fabBubble{display:none}.heroNovi svg{width:180px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+/* Chat de Novi */
+.noviFab{border:0;background:none;cursor:pointer;font:inherit}
+.noviFab.hid{display:none}
+.noviChat{position:fixed;right:18px;bottom:18px;z-index:30;width:370px;max-width:calc(100vw - 24px);height:560px;max-height:calc(100vh - 36px);background:#fff;border-radius:20px;box-shadow:0 24px 60px rgba(15,21,53,.35);display:none;flex-direction:column;overflow:hidden;font-family:Inter,system-ui,sans-serif}
+.noviChat.on{display:flex;animation:pop .25s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.96)}}
+.ncHead{background:linear-gradient(120deg,#1E3A8A,#4F46E5);color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px}
+.ncHead svg{width:42px;height:auto;flex:none}
+.ncHead b{display:block;font-family:'Space Grotesk',sans-serif;font-size:17px}
+.ncHead small{display:flex;align-items:center;gap:6px;font-size:12px;color:#C7D2FE}
+.ncHead small:before{content:"";width:8px;height:8px;border-radius:50%;background:#4ADE80}
+.ncHead button{margin-left:auto;background:rgba(255,255,255,.15);border:0;color:#fff;width:32px;height:32px;border-radius:50%;font-size:18px;cursor:pointer}
+.ncBody{flex:1;overflow-y:auto;padding:14px;background:#F5F6FA;display:flex;flex-direction:column;gap:10px}
+.ncMsg{max-width:86%;padding:10px 13px;border-radius:16px;font-size:14px;line-height:1.5;animation:pop .2s ease-out}
+.ncMsg.bot{background:#fff;color:var(--ink);border:1px solid #E5E7EB;border-bottom-left-radius:4px;align-self:flex-start}
+.ncMsg.me{background:var(--accent);color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+.ncMsg s{color:#6B7280}
+.dots{display:inline-flex;gap:4px}.dots i{width:7px;height:7px;border-radius:50%;background:#A5B4FC;animation:dot 1s infinite}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes dot{50%{transform:translateY(-4px);background:#4F46E5}}
+.ncChips{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px;background:#F5F6FA;max-height:150px;overflow-y:auto}
+.ncChips:empty{display:none}
+.ncChips button{border:1.5px solid var(--accent);background:#fff;color:#3730A3;border-radius:999px;padding:7px 11px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;text-align:left}
+.ncChips button:hover{background:var(--accent);color:#fff}
+.ncForm{display:flex;gap:8px;padding:10px 12px;border-top:1px solid #E5E7EB;background:#fff}
+.ncForm input{flex:1;border:1.5px solid #E5E7EB;border-radius:999px;padding:10px 14px;font-size:14px;font-family:inherit;outline:none}
+.ncForm input:focus{border-color:var(--accent)}
+.ncForm button{background:var(--accent);color:#fff;border:0;border-radius:50%;width:42px;height:42px;font-size:17px;cursor:pointer}
+.confe{position:fixed;top:-12px;width:9px;height:14px;z-index:40;pointer-events:none;animation:confe linear forwards}
+@keyframes confe{to{top:105vh;transform:rotate(720deg) translateX(40px)}}
+.bandBtn{display:inline-block;margin-top:18px;background:#fff;color:#3730A3;padding:12px 20px;border-radius:10px;font-weight:700;text-decoration:none}
+@media (max-width:600px){.noviChat{right:12px;bottom:12px;height:calc(100vh - 24px)}}
 </style>
 </head>
 <body>
@@ -152,6 +184,7 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 24px 110px}
 <a class="btn main" href="#panel">Ver planes de panel</a>
 <a class="btn" href="#web">Ver planes de web</a>
 <a class="btn" href="#combos">Ver combos</a>
+<a class="btn" href="#" data-novi="reco">🤖 Pregúntale a Novi</a>
 </div>
 </div>
 <div class="heroNovi">
@@ -346,6 +379,7 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 24px 110px}
 <li>Atiende a tus clientes en la web a cualquier hora</li>
 <li>Habla como venezolano, claro y con energía</li>
 </ul>
+<a class="bandBtn" href="#" data-novi="">💬 Hablar con Novi ahora</a>
 </div>
 </section>
 
@@ -353,7 +387,7 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 24px 110px}
 <div class="head">
 <div class="kicker">COMBOS PANEL + WEB</div>
 <h2>Llévate los dos y ahorra todavía más</h2>
-<p>El panel y la web trabajando juntos, con el 20% de Navidad y descuento en el mantenimiento.</p>
+<p>El panel y la web trabajando juntos, con 20% de descuento de Navidad en la instalación y hasta 50% de descuento en el mantenimiento.</p>
 </div>
 <div class="grid">
 <div class="card">
@@ -361,7 +395,7 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 24px 110px}
 <div class="name">Combo Arranque</div>
 <div class="desc">Panel Inicio + Web Presencia</div>
 <div class="priceRow"><span class="price">$32</span><span class="old">$40</span></div>
-<div class="maint">+ $8 de mantenimiento cada 2 meses <s>$10</s></div>
+<div class="maint">+ $6 de mantenimiento cada 2 meses <s>$10</s> <span class="off">-40%</span></div>
 <div class="save">Ahorras $13 frente a comprarlos separados sin oferta</div>
 <a class="cardBtn" href="https://wa.me/584245760145?text=Hola%2C%20quiero%20el%20Combo%20Arranque%20con%20la%20oferta%20de%20Navidad">Lo quiero</a>
 </div>
@@ -370,7 +404,7 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 24px 110px}
 <div class="name">Combo Crecimiento</div>
 <div class="desc">Panel Negocio + Web Catálogo</div>
 <div class="priceRow"><span class="price">$44</span><span class="old">$55</span></div>
-<div class="maint">+ $12 de mantenimiento cada 2 meses <s>$14</s></div>
+<div class="maint">+ $8 de mantenimiento cada 2 meses <s>$14</s> <span class="off">-43%</span></div>
 <div class="save">Ahorras $21 frente a comprarlos separados sin oferta</div>
 <a class="cardBtn" href="https://wa.me/584245760145?text=Hola%2C%20quiero%20el%20Combo%20Crecimiento%20con%20la%20oferta%20de%20Navidad">Lo quiero</a>
 </div>
@@ -379,7 +413,7 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 24px 110px}
 <div class="name">Combo Pro Total</div>
 <div class="desc">Panel Pro + Tienda Pro, con Novi en los dos</div>
 <div class="priceRow"><span class="price">$60</span><span class="old">$75</span></div>
-<div class="maint">+ $18 de mantenimiento cada 2 meses <s>$20</s></div>
+<div class="maint">+ $10 de mantenimiento cada 2 meses <s>$20</s> <span class="off">-50%</span></div>
 <div class="save">Ahorras $25 frente a comprarlos separados sin oferta</div>
 <a class="cardBtn" href="https://wa.me/584245760145?text=Hola%2C%20quiero%20el%20Combo%20Pro%20Total%20con%20la%20oferta%20de%20Navidad">Lo quiero</a>
 </div>
@@ -408,7 +442,7 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 24px 110px}
 </main>
 <footer>© JB Nova Digital Solutions</footer>
 
-<a class="noviFab" href="https://wa.me/584245760145?text=Hola%20Novi%2C%20quiero%20informaci%C3%B3n%20de%20los%20planes" aria-label="Habla con Novi por WhatsApp">
+<a class="noviFab" id="noviFab" href="#" data-novi="" aria-label="Habla con Novi">
 <span class="fabBubble" id="fabBubble">¿Te ayudo a elegir tu plan?</span>
 <svg class="novi" viewBox="0 0 120 150" aria-hidden="true">
 <g class="float">
@@ -428,7 +462,244 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 24px 110px}
 </svg>
 </a>
 
+<div class="noviChat" id="noviChat" role="dialog" aria-label="Chat con Novi">
+<div class="ncHead"><svg viewBox="0 0 120 150" aria-hidden="true"><g class="hat"><path d="M30 34 Q48 2 84 12 L90 34Z" fill="#DC2626"/><circle cx="86" cy="12" r="7" fill="#fff"/><rect x="24" y="28" width="72" height="11" rx="5.5" fill="#fff"/></g><rect x="20" y="36" width="80" height="62" rx="24" fill="#60A5FA"/><rect x="30" y="47" width="60" height="38" rx="15" fill="#0F1535"/><rect x="42" y="57" width="10" height="14" rx="5" fill="#67E8F9"/><rect x="68" y="57" width="10" height="14" rx="5" fill="#67E8F9"/><path d="M50 76 Q60 82 70 76" stroke="#67E8F9" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="36" y="100" width="48" height="36" rx="14" fill="#3B82F6"/><circle cx="60" cy="116" r="6" fill="#A5B4FC"/></svg><div><b>Novi</b><small>Asistente de JB Nova · en línea</small></div><button type="button" id="ncClose" aria-label="Cerrar chat">✕</button></div>
+<div class="ncBody" id="ncBody" aria-live="polite"></div>
+<div class="ncChips" id="ncChips"></div>
+<form class="ncForm" id="ncForm"><input id="ncInput" autocomplete="off" placeholder="Escribe tu pregunta..." aria-label="Escribe tu pregunta"><button type="submit" aria-label="Enviar">➤</button></form>
+</div>
 <script>
+var NOVI_KB=(function(){
+var WA='584245760145';
+function wa(t){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(t)}
+var P={
+ inicio:{n:'Panel Inicio',tipo:'panel',lv:1,p:20,o:25,m:5,t:'2 a 3 días hábiles',
+  f:'registro de ventas o citas, inventario con fotos de tus productos, precios en $ y Bs con la tasa BCV del día, reporte de ventas del día, tu logo y tus colores, y soporte por WhatsApp',
+  w:'Te lo recomiendo si estás empezando o manejas el negocio tú solo: dejas el cuaderno y llevas las cuentas claras desde el primer día.'},
+ negocio:{n:'Panel Negocio',tipo:'panel',lv:2,p:28,o:35,m:7,t:'4 a 5 días hábiles',
+  f:'todo lo del Panel Inicio, más gráficos de ventas y ganancias, caja mixta (efectivo, Pago Móvil, Zelle y más), cierre de caja diario, productos más vendidos, alertas de stock bajo, fiados y cuentas por cobrar, recordatorios de citas y cobros por WhatsApp, reportes semanales y mensuales automáticos, y hasta 3 usuarios',
+  w:'Es el más elegido. Te lo recomiendo si tienes movimiento todos los días y quieres control total de la caja, el inventario y lo que te deben.'},
+ pro:{n:'Panel Pro',tipo:'panel',lv:3,p:36,o:45,m:10,t:'6 a 8 días hábiles',
+  f:'todo lo del Panel Negocio, más Novi como asistente en tu panel, usuarios ilimitados con roles (dueño, cajero, profesional), varias sucursales o agendas, ganancia real por producto, historial de clientes, conciliación de pagos recibidos, reportes automáticos a tu correo en Excel o PDF, y soporte prioritario',
+  w:'Te lo recomiendo si tienes empleados, varias sedes o varios profesionales: cada quien entra con su usuario y tú ves todo desde un solo lugar.'},
+ presencia:{n:'Web Presencia',tipo:'web',lv:1,p:16,o:20,m:5,t:'2 a 3 días hábiles',
+  f:'página que se ve bien en computadora y celular, tu logo, colores y galería de fotos, botón de WhatsApp, horario y ubicación en Google Maps, y enlaces a tus redes',
+  w:'Te la recomiendo si hoy solo estás en Instagram y quieres que te encuentren y te escriban.'},
+ catalogo:{n:'Web Catálogo',tipo:'web',lv:2,p:24,o:30,m:7,t:'4 a 5 días hábiles',
+  f:'todo lo de Web Presencia, más carrito con pedido directo a tu WhatsApp, catálogo de hasta 50 productos o servicios, buscador y categorías, ofertas y destacados, precios en $ y Bs con tasa BCV, y botón para compartir cada producto',
+  w:'Es la más elegida. Te la recomiendo si quieres mostrar tus productos o servicios y recibir pedidos todos los días por WhatsApp.'},
+ tiendapro:{n:'Tienda Pro',tipo:'web',lv:3,p:32,o:40,m:10,t:'6 a 8 días hábiles',
+  f:'todo lo de Web Catálogo, más Novi atendiendo a tus clientes en tu web, productos ilimitados, inventario en vivo desde tu panel, pagos locales (Pago Móvil, Zelle, Binance), cupones de descuento, reserva de citas en línea y optimización para aparecer en Google',
+  w:'Te la recomiendo si quieres vender en línea en serio: tu tienda abierta 24/7, conectada a tu inventario.'},
+ arranque:{n:'Combo Arranque',tipo:'combo',lv:1,p:32,o:40,m:6,mo:10,t:'2 a 3 días hábiles',
+  f:'Panel Inicio + Web Presencia',
+  w:'Te lo recomiendo para empezar con todo: controlas tus ventas y además te encuentran en internet. Ahorras $13 frente a comprarlos por separado sin oferta.'},
+ crecimiento:{n:'Combo Crecimiento',tipo:'combo',lv:2,p:44,o:55,m:8,mo:14,t:'4 a 5 días hábiles',
+  f:'Panel Negocio + Web Catálogo',
+  w:'Es el de mejor valor. Te lo recomiendo si tienes movimiento diario y quieres recibir pedidos por WhatsApp desde tu catálogo. Ahorras $21 frente a comprarlos por separado sin oferta.'},
+ protal:{n:'Combo Pro Total',tipo:'combo',lv:3,p:60,o:75,m:10,mo:20,t:'6 a 8 días hábiles',
+  f:'Panel Pro + Tienda Pro, con Novi en los dos',
+  w:'Es lo más completo. Te lo recomiendo si tienes equipo o sucursales y quieres vender en línea 24/7 con todo conectado. Ahorras $25 frente a comprarlos por separado sin oferta.'}
+};
+var COMBO={1:'arranque',2:'crecimiento',3:'protal'};
+function plan(k){var x=P[k];
+ return '<b>'+x.n+'</b> 💙<br>💰 Instalación: <b>$'+x.p+'</b> <s>$'+x.o+'</s> (precio de Navidad)<br>🔧 Mantenimiento: <b>$'+x.m+'</b> cada 2 meses'+(x.mo?' <s>$'+x.mo+'</s>':'')+
+ '<br>✅ Incluye: '+x.f+'.<br>🎯 '+x.w+'<br>⏱️ Listo en '+x.t+' después de recibir tu información.'}
+function planChips(k){return [['✅ Lo quiero',{url:wa('Hola, quiero el '+P[k].n+' con la oferta de Navidad')}],['🎯 Recomiéndame un plan','reco'],['💰 Ver todos los precios','precios']]}
+
+var I=[
+{id:'inicio',t:'Panel Inicio',k:['panel inicio','plan inicio','inicio','basico','el mas barato','economico'],w:3,a:function(){return plan('inicio')},o:function(){return planChips('inicio')}},
+{id:'negocio',t:'Panel Negocio',k:['panel negocio','plan negocio','intermedio'],w:3,a:function(){return plan('negocio')},o:function(){return planChips('negocio')}},
+{id:'pro',t:'Panel Pro',k:['panel pro','plan pro'],w:3,a:function(){return plan('pro')},o:function(){return planChips('pro')}},
+{id:'presencia',t:'Web Presencia',k:['web presencia','presencia'],w:3,a:function(){return plan('presencia')},o:function(){return planChips('presencia')}},
+{id:'catalogo',t:'Web Catálogo',k:['web catalogo','catalogo'],w:3,a:function(){return plan('catalogo')},o:function(){return planChips('catalogo')}},
+{id:'tiendapro',t:'Tienda Pro',k:['tienda pro'],w:3,a:function(){return plan('tiendapro')},o:function(){return planChips('tiendapro')}},
+{id:'arranque',t:'Combo Arranque',k:['arranque','combo arranque'],w:3,a:function(){return plan('arranque')},o:function(){return planChips('arranque')}},
+{id:'crecimiento',t:'Combo Crecimiento',k:['crecimiento','combo crecimiento'],w:3,a:function(){return plan('crecimiento')},o:function(){return planChips('crecimiento')}},
+{id:'protal',t:'Combo Pro Total',k:['pro total','combo pro','el mas completo','completo'],w:3,a:function(){return plan('protal')},o:function(){return planChips('protal')}},
+
+{id:'quienes',t:'¿Quiénes son?',k:['quienes son','quienes','jb nova','jbnova','empresa','ustedes','de donde son','son confiables','confiable'],
+ a:'Somos <b>JB Nova Digital Solutions</b> 💙. Creamos sistemas para negocios en Venezuela: paneles de ventas, inventario y caja, agendas de turnos, y páginas web y tiendas en línea.<br>Nos encargamos de todo: armamos tu sistema con tu información, lo probamos, te enseñamos a usarlo y te damos soporte por WhatsApp 24/7.'},
+{id:'panel',t:'¿Qué es el panel y para qué sirve?',k:['que es el panel','panel','para que sirve','sirve','que hace','beneficio','ventaja','por que lo necesito','para que me sirve','vale la pena'],
+ a:'El <b>panel</b> es tu sistema para manejar el negocio desde el celular o la computadora, entrando con tu clave. Sirve para:<br>🛒 Registrar cada venta o cita<br>📦 Saber cuánto inventario te queda<br>💵 Ver los precios en $ y Bs con la tasa BCV<br>📊 Saber cuánto vendiste y ganaste en el día, la semana o el mes<br>En pocas palabras: dejas el cuaderno y la calculadora, y sabes en todo momento cómo va tu negocio.',
+ o:[['💡 Dame un ejemplo','ejemplo'],['⚙️ ¿Cómo funciona?','como'],['🎯 Recomiéndame un plan','reco']]},
+{id:'como',t:'¿Cómo funciona?',k:['como funciona','como se usa','como lo uso','como entro','funciona','celular','computadora','telefono','app','aplicacion','descargar','instalar','instalacion'],
+ a:'Así funciona 👇<br>1️⃣ Nos escribes y nos pasas la información de tu negocio (productos, precios, logo...).<br>2️⃣ Armamos tu sistema con tu logo y tus colores.<br>3️⃣ Te lo entregamos con un enlace y una clave: entras desde el celular o la computadora, sin descargar nada.<br>4️⃣ Te enseñamos a usarlo y te acompañamos los primeros 7 días.<br>📶 Funciona con internet (wifi o datos).',
+ o:[['📝 ¿Qué información necesitan?','info'],['⏱️ ¿Cuánto tarda?','tiempo'],['🎯 Recomiéndame un plan','reco']]},
+{id:'ejemplo',t:'Ejemplo de uso',k:['ejemplo','por ejemplo','como seria','dia a dia','en la practica','caso'],
+ a:'Un ejemplo 🍕: tienes una pizzería. Cada vez que vendes, la registras en el panel en segundos. El panel descuenta del inventario, te calcula el monto en $ y Bs, y en la noche te muestra cuánto vendiste, cuánto ganaste y qué pizza se vendió más. Si se te está acabando algo, te avisa.<br>Con la web, tus clientes ven el menú, arman su pedido y te lo mandan ya escrito a tu WhatsApp.<br>💈 En una barbería: cada barbero tiene su agenda, registras las citas y cobros, y sabes cuánto produjo cada uno.'},
+{id:'rubros',t:'¿Sirve para mi negocio?',k:['mi negocio','sirve para','bodega','abasto','kiosco','ropa','comida','restaurant','pizzeria','hamburgues','arepera','repuesto','ferreteria','farmacia','panaderia','licoreria','emprend','zapateria','cosmetico','perfumeria','libreria','floristeria','dulceria','charcuteria','carniceria','tipo de negocio','cualquier negocio'],
+ a:'¡Sí! Nuestros sistemas se adaptan a casi cualquier negocio 💪:<br>🛒 Bodegas, abastos y kioscos<br>👗 Tiendas de ropa, repuestos, cosméticos y más<br>🍕 Comida: pizzerías, hamburgueserías, areperas<br>💈 Con citas: barberías, manicuristas, consultorios<br>Lo armamos con tus productos, tus precios y tu forma de trabajar.',
+ o:[['🎯 Recomiéndame un plan','reco'],['💡 Dame un ejemplo','ejemplo']]},
+{id:'turnos',t:'Versión Turnos (citas)',k:['turno','cita','agenda','reserva','barber','manicur','unas','peluqueria','salon','consultorio','medico','doctor','odontolog','dentista','spa','estetica','psicolog','nutricion','profesional'],
+ a:'Para negocios con citas tenemos la <b>versión Turnos</b> 📅: una agenda por profesional donde registras citas, servicios y cobros.<br>• Desde el <b>Panel Inicio</b>: registro de citas y reporte del día.<br>• Desde el <b>Panel Negocio</b>: recordatorios de citas y cobros por WhatsApp.<br>• Con el <b>Panel Pro</b>: varias agendas y un usuario por profesional.<br>• Con la <b>Tienda Pro</b>: tus clientes reservan en línea.<br>Sirve para barberías, manicuristas, consultorios y más.',
+ o:[['🎯 Recomiéndame un plan','reco'],['💰 Ver precios','precios']]},
+{id:'precios',t:'Precios',k:['precio','cuanto','cuesta','costo','vale','tarifa','planes','plan','lista','presupuesto','cotiza'],
+ a:'🎄 Precios de Navidad (instalación, pago único) + mantenimiento cada 2 meses:<br><br><b>🖥️ Paneles</b><br>• Inicio: <b>$20</b> <s>$25</s> + $5<br>• Negocio: <b>$28</b> <s>$35</s> + $7<br>• Pro: <b>$36</b> <s>$45</s> + $10<br><br><b>🌐 Webs</b><br>• Presencia: <b>$16</b> <s>$20</s> + $5<br>• Catálogo: <b>$24</b> <s>$30</s> + $7<br>• Tienda Pro: <b>$32</b> <s>$40</s> + $10<br><br><b>🎁 Combos panel + web</b><br>• Arranque: <b>$32</b> <s>$40</s> + $6<br>• Crecimiento: <b>$44</b> <s>$55</s> + $8<br>• Pro Total: <b>$60</b> <s>$75</s> + $10<br><br>Puedes pagar en $ o en Bs a tasa BCV.',
+ o:[['🎯 ¿Cuál me conviene?','reco'],['🎁 Ver combos','combos'],['🔧 ¿Qué es el mantenimiento?','mant']]},
+{id:'combos',t:'Combos',k:['combo','los dos','ambos','panel y web','web y panel','paquete','juntos'],
+ a:'Los <b>combos</b> juntan un panel y una web, y salen más baratos 🎁:<br>• <b>Arranque</b> (Panel Inicio + Web Presencia): $32 + $6 cada 2 meses<br>• <b>Crecimiento</b> (Panel Negocio + Web Catálogo): $44 + $8 cada 2 meses<br>• <b>Pro Total</b> (Panel Pro + Tienda Pro, con Novi en los dos): $60 + $10 cada 2 meses<br>Con un combo, tu panel y tu web trabajan juntos, y el mantenimiento te sale hasta 50% más barato.',
+ o:[['🚀 Arranque','arranque'],['📈 Crecimiento','crecimiento'],['🏆 Pro Total','protal'],['🎯 ¿Cuál me conviene?','reco']]},
+{id:'reco',t:'¿Qué plan me conviene?',k:['cual es mejor','cual me conviene','que plan','cual elijo','cual escojo','recomienda','recomiendas','recomendacion','no se cual','ayudame a elegir','elegir'],w:2,go:'reco'},
+{id:'web',t:'Páginas web y tiendas',k:['web','pagina','diferencia','tienda en linea','tienda online','tienda virtual','vender en linea','vender por internet','sitio','internet para vender','online'],
+ a:'El <b>panel</b> es para ti: manejas el negocio por dentro. La <b>web</b> es para tus clientes: te encuentran, ven tus productos y te piden 🌐.<br>• <b>Presencia ($16)</b>: tu página con fotos, horario, ubicación y botón de WhatsApp.<br>• <b>Catálogo ($24)</b>: hasta 50 productos con carrito y pedido directo a tu WhatsApp.<br>• <b>Tienda Pro ($32)</b>: productos ilimitados, inventario en vivo, pagos locales, cupones, citas en línea y Novi atendiendo.',
+ o:[['📸 Presencia','presencia'],['🛍️ Catálogo','catalogo'],['🚀 Tienda Pro','tiendapro']]},
+{id:'mant',t:'Mantenimiento',k:['mantenimiento','cada 2 meses','cada dos meses','mensualidad','mensual','bimestral','que incluye el mantenimiento'],w:2,
+ a:'El <b>mantenimiento</b> se paga cada 2 meses y mantiene tu sistema activo y al día 🔧. Incluye:<br>💬 Soporte por WhatsApp 24/7<br>✏️ Ajustes menores: textos, precios, fotos y datos<br>🌐 Tu sistema publicado y funcionando<br><br>Precios: Inicio y Presencia $5 · Negocio y Catálogo $7 · Pro y Tienda Pro $10.<br>En combos: Arranque $6 · Crecimiento $8 · Pro Total $10.',
+ o:[['❓ ¿Y si no lo pago?','nopago'],['🎁 Ver combos','combos']]},
+{id:'nopago',t:'¿Qué pasa si no pago el mantenimiento?',k:['no pago','dejo de pagar','si no pago','no pagar','sin pagar','vence','se vence','se corta','se cae','atraso'],w:3,
+ a:'El mantenimiento es lo que mantiene tu sistema publicado y funcionando. Si no se paga, el sistema falla y deja de funcionar, y no podrás vender con él hasta ponerte al día 🙏. Por eso te recomendamos tenerlo siempre al día.'},
+{id:'oferta',t:'Oferta de Navidad',k:['oferta','descuento','navidad','promocion','promo','diciembre','rebaja','20%','barato'],
+ a:'🎄 <b>Oferta de Navidad</b>: 20% de descuento en la instalación de todos los planes, del 1 al 31 de diciembre.<br>🎁 Y en los combos, el mantenimiento también baja: hasta 50% menos.<br>¡Aprovecha!',
+ o:[['💰 Ver precios','precios'],['🎯 Recomiéndame un plan','reco']]},
+{id:'tiempo',t:'Tiempo de entrega',k:['cuanto tarda','tarda','tiempo','dias','cuando esta listo','cuando lo tengo','cuando me lo entregan','entrega','demora','rapido','urgente','pronto'],w:2,
+ a:'Una vez que tengamos toda tu información ⏱️:<br>• Inicio, Presencia o Combo Arranque: <b>2 a 3 días hábiles</b><br>• Negocio, Catálogo o Combo Crecimiento: <b>4 a 5 días hábiles</b><br>• Pro, Tienda Pro o Combo Pro Total: <b>6 a 8 días hábiles</b><br>Ese tiempo incluye el armado y las pruebas. Después de la entrega te acompañamos <b>7 días</b> para que todo quede en orden.',
+ o:[['📝 ¿Qué información necesitan?','info'],['🎯 Recomiéndame un plan','reco']]},
+{id:'capacita',t:'Capacitación',k:['capacitacion','ensenan','aprender','dificil','facil','complicado','explican','curso','videollamada','en persona','no se usar','como aprendo','tutorial'],w:2,
+ a:'¡Claro que te enseñamos! 👩‍🏫 La capacitación puede ser por <b>videollamada, con videos o en persona</b>, como te quede mejor. Es fácil: si usas WhatsApp, puedes usar el panel. Y los primeros 7 días te acompañamos para resolver cualquier duda.'},
+{id:'info',t:'¿Qué información necesitan?',k:['que necesito','que necesitan','informacion','que datos','requisito','que debo enviar','que les mando','que les envio','que hay que enviar','menu','lista de productos','fotos'],w:2,
+ a:'Para armar tu sistema necesitamos 📝:<br>🏪 Nombre del negocio, logo, colores, dirección, horario y redes<br>📦 Tus productos o servicios: nombre, categoría, precio, costo y fotos (en comida, tu menú con tamaños, sabores y extras)<br>📊 Stock inicial de cada producto<br>💳 Métodos de pago que aceptas y si haces delivery (zonas y costo)<br>👥 Usuarios y sus roles (en Negocio y Pro)<br>📅 En turnos: servicios, duración, profesionales y horarios<br>📧 Un Gmail del negocio, donde vivirá tu sistema<br>Mientras más completa la información, más rápido queda listo.'},
+{id:'pago',t:'Formas de pago',k:['como pago','como se paga','forma de pago','formas de pago','metodo de pago','donde pago','pago movil','zelle','binance','transferencia','dolares','anticipo','abono','cuotas','pagar'],w:2,
+ a:'Los precios están en dólares y puedes pagar en <b>dólares o en bolívares a tasa BCV</b> 💵. Los datos de pago te los pasamos por WhatsApp cuando elijas tu plan.',
+ o:[['💬 Pedir datos de pago',{url:wa('Hola, quiero los datos de pago para contratar un plan de JB Nova')}],['🎯 Recomiéndame un plan','reco']]},
+{id:'bcv',t:'Tasa BCV y bolívares',k:['bcv','tasa','bolivar','bs','dolar del dia','cambio del dia'],w:2,
+ a:'Todos nuestros sistemas manejan precios en <b>$ y Bs con la tasa BCV</b> 📈. Así tus precios en bolívares siempre están al día. En el Panel Pro, Novi te avisa la tasa del día y te pregunta si la quieres actualizar.'},
+{id:'internet',t:'¿Necesita internet?',k:['internet','sin internet','offline','sin conexion','datos moviles','wifi','conexion','se va la luz'],w:2,
+ a:'Sí, por ahora el sistema necesita internet para funcionar 📶. Funciona con wifi o con los datos del celular.'},
+{id:'propio',t:'¿El sistema es mío?',k:['es mio','propio','tuyo','dueno','suscripcion','pago unico','una sola vez','google','gmail','planilla','sheets','excel'],w:2,
+ a:'¡El sistema es tuyo! 🔐 Se instala en una planilla de Google en <b>el Gmail de tu negocio</b> y se adapta a tu forma de trabajar.<br>Pagas la instalación una sola vez y luego solo el mantenimiento cada 2 meses. No hay mensualidad.'},
+{id:'whatsapp',t:'¿Funciona con WhatsApp?',k:['whatsapp','whats','wasap','guasap','wsp','contesta solo','responde solo','automatico','chatbot','bot'],w:2,
+ a:'Con nuestras webs, los pedidos llegan a tu WhatsApp 📲: el cliente arma su pedido y, con un botón, se abre WhatsApp con el mensaje ya escrito para que él lo envíe. Tú lo respondes desde tu WhatsApp.<br>El sistema no contesta WhatsApp solo, pero te ahorra tiempo y te llegan los pedidos ordenados. Y desde el Panel Negocio, el sistema te prepara los recordatorios de citas y cobros para enviarlos por WhatsApp.'},
+{id:'novi',t:'¿Qué es Novi?',k:['novi','asistente','robot','quien eres','que eres','como te llamas','inteligencia artificial','eres real','eres humano'],w:2,
+ a:'¡Soy <b>Novi</b>! 🤖 El asistente virtual de JB Nova.<br>• En el <b>Panel Pro</b> te ayudo con el día a día: te aviso la tasa BCV del día y respondo dudas de tus ventas, inventario y citas.<br>• En la <b>Tienda Pro</b> atiendo a tus clientes a cualquier hora.<br>• Y aquí te ayudo a elegir tu plan 😉.'},
+{id:'seguridad',t:'Seguridad',k:['seguro','seguridad','hackear','robar','perder','se pierde','privacidad','quien ve'],w:2,
+ a:'Tu sistema vive en tu propia cuenta de Google y solo entras con tu clave 🔐. Cada usuario tiene su acceso, y en el Panel Pro cada uno ve solo lo que le toca según su rol.'},
+{id:'cambio',t:'Cambiar de plan',k:['cambiar de plan','cambio de plan','mejorar','subir de plan','pasar a','upgrade','despues quiero','mas adelante','crecer'],w:2,
+ a:'¡Claro! 🔄 Si empiezas con un plan y luego necesitas más, lo cambiamos y se te hace un descuento por el cambio. Así puedes empezar pequeño y crecer cuando quieras.'},
+{id:'soporte',t:'Soporte',k:['soporte','ayuda','problema','falla','error','horario','atienden','24','fin de semana','domingo'],
+ a:'Nuestro soporte por WhatsApp es <b>24/7</b> 💬. Si tienes un problema o una duda, nos escribes y te ayudamos.',
+ o:[['💬 Escribir por WhatsApp',{url:wa('Hola, necesito ayuda con mi sistema JB Nova')}]]},
+{id:'demo',t:'Demo',k:['demo','prueba gratis','probar','muestra','ver como es','ver el sistema','capturas','fotos del sistema'],w:2,
+ a:'Escríbenos por WhatsApp y te explicamos cómo funciona el sistema con tu tipo de negocio 🎥.',
+ o:[['💬 Escribir por WhatsApp',{url:wa('Hola, quiero saber cómo funciona el sistema para mi negocio')}]]},
+{id:'inventario',t:'Inventario',k:['inventario','stock','existencia','mercancia','productos','se me acaba'],w:2,
+ a:'📦 <b>Inventario</b>: desde el Panel Inicio cargas tus productos con fotos y el sistema descuenta cada venta. Desde el Panel Negocio te avisa cuando hay stock bajo y te muestra lo más vendido. Con la Tienda Pro, tu web muestra el inventario en vivo.'},
+{id:'caja',t:'Caja',k:['caja','cierre','cuadre','cuadrar','efectivo','vuelto'],w:2,
+ a:'💵 <b>Caja</b>: desde el Panel Negocio tienes caja mixta (efectivo, Pago Móvil, Zelle y otros) y cierre de caja diario, para que todo cuadre al final del día.'},
+{id:'fiado',t:'Fiados',k:['fiado','credito','me deben','cuentas por cobrar','deuda','cobrar'],w:2,
+ a:'📒 <b>Fiados</b>: desde el Panel Negocio llevas los fiados y las cuentas por cobrar, y el sistema te prepara recordatorios de cobro por WhatsApp.'},
+{id:'reportes',t:'Reportes',k:['reporte','grafico','ganancia','estadistica','pdf','correo','cuanto vendi','cuanto gane','resumen'],w:2,
+ a:'📊 <b>Reportes</b>:<br>• Inicio: reporte de ventas del día.<br>• Negocio: gráficos de ventas y ganancias, y reportes semanales y mensuales automáticos.<br>• Pro: ganancia real por producto y reportes automáticos a tu correo en Excel o PDF.'},
+{id:'usuarios',t:'Usuarios y sucursales',k:['usuario','empleado','cajero','trabajador','vendedor','sucursal','sede','roles','varias personas','mi socio'],w:2,
+ a:'👥 <b>Usuarios</b>: el Panel Negocio permite hasta 3 usuarios. El Panel Pro tiene usuarios ilimitados con roles (dueño, cajero, profesional) y maneja varias sucursales o agendas.'},
+{id:'concilia',t:'Conciliación de pagos',k:['conciliacion','conciliar','verificar pagos','pagos recibidos','comprobante'],w:2,
+ a:'🔄 <b>Conciliación de pagos</b> (Panel Pro): te ayuda a revisar que los pagos que recibes cuadren con tus ventas, para que no se te escape ninguno.'},
+{id:'tiendafx',t:'Funciones de la tienda',k:['cupon','buscador','carrito','pedido','aparecer en google','posicionamiento','delivery','envio'],w:2,
+ a:'🛍️ En la web, tus clientes buscan productos, los agregan al carrito y te mandan el pedido por WhatsApp (desde Catálogo). En la Tienda Pro también hay cupones de descuento, pagos locales, citas en línea y optimización para aparecer en Google. Si haces delivery, armamos tus zonas y costos.'},
+{id:'medida',t:'Funciones a medida',k:['a medida','personaliz','funcion nueva','agregar algo','algo especial','adaptar'],w:2,
+ a:'Tu sistema se arma con tu logo, tus colores y tus productos 🎨. Los ajustes menores (textos, precios, fotos, datos) van incluidos en el mantenimiento. Las funciones nuevas a medida se cotizan aparte por WhatsApp.'},
+{id:'humano',t:'Hablar con una persona',k:['hablar con','persona','asesor','humano','llamar','llamada','contactar','numero'],w:2,
+ a:'¡Claro! El equipo de JB Nova te atiende por WhatsApp 💬.',
+ o:[['💬 Escribir por WhatsApp',{url:wa('Hola, quiero información de los planes de JB Nova')}]]},
+{id:'gracias',t:'Gracias',k:['gracias','chevere','excelente','genial','perfecto','ok','dale','listo','bueno'],w:0.5,
+ a:'¡Con gusto! 💙 ¿Te puedo ayudar con algo más?'},
+{id:'chao',t:'Despedida',k:['chao','adios','hasta luego','bye','nos vemos'],w:1,
+ a:'¡Hasta pronto! 👋 Aquí estoy cuando me necesites.'},
+{id:'saludo',t:'Saludo',k:['hola','buenas','buenos dias','buenas tardes','buenas noches','saludos','hey','epa'],w:0.5,
+ a:'¡Hola! Soy Novi 🤖. ¿En qué te puedo ayudar?'}
+];
+return {WA:WA,wa:wa,P:P,COMBO:COMBO,plan:plan,I:I};
+})();
+if(typeof module!=='undefined')module.exports=NOVI_KB;
+
+(function(){
+var KB=NOVI_KB,P=KB.P;
+var box=document.getElementById('noviChat'),body=document.getElementById('ncBody'),chipsEl=document.getElementById('ncChips'),form=document.getElementById('ncForm'),input=document.getElementById('ncInput');
+var last=Date.now(),started=false,busy=0,R={};
+var MENU=[['🎯 Recomiéndame un plan','reco'],['💰 Precios','precios'],['⚙️ ¿Cómo funciona?','como'],['🖥️ ¿Para qué sirve?','panel'],['⏱️ Tiempo de entrega','tiempo'],['🔧 Mantenimiento','mant'],['💬 WhatsApp',{url:KB.wa('Hola, quiero información de los planes de JB Nova')}]];
+var MORE=[['🎯 Recomiéndame un plan','reco'],['📋 Ver opciones','menu'],['💬 WhatsApp',{url:KB.wa('Hola, quiero información de los planes de JB Nova')}]];
+
+function norm(s){return (' '+s+' ').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9% ]/g,' ').replace(/\s+/g,' ')}
+var IDX=KB.I.map(function(it){return {it:it,k:it.k.map(function(k){return norm(k).trim()})}});
+function find(id){for(var i=0;i<KB.I.length;i++)if(KB.I[i].id===id)return KB.I[i]}
+function match(t){t=norm(t);var best=null,bs=0;
+ IDX.forEach(function(x){var s=0;x.k.forEach(function(k){if(t.indexOf(' '+k)>=0)s+=k.split(' ').length});s*=(x.it.w||1);if(s>bs){bs=s;best=x.it}});
+ return best}
+
+function scroll(){body.scrollTop=body.scrollHeight}
+function add(html,who){var d=document.createElement('div');d.className='ncMsg '+(who||'bot');d.innerHTML=html;body.appendChild(d);scroll();return d}
+function setChips(list){chipsEl.innerHTML='';(list||[]).forEach(function(c){var b=document.createElement('button');b.type='button';b.textContent=c[0];b.onclick=function(){act(c[1],c[0])};chipsEl.appendChild(b)});scroll()}
+function say(html,chips,cb){busy++;setChips([]);var t=add('<span class="dots"><i></i><i></i><i></i></span>','bot typing');
+ setTimeout(function(){t.remove();add(html);busy--;setChips(chips);cb&&cb()},Math.min(1300,450+html.length*1.5))}
+
+function act(a,label){last=Date.now();
+ if(a&&a.url){window.open(a.url,'_blank');return}
+ if(label)add(label.replace(/</g,'&lt;'),'me');
+ if(a==='menu')return say('Pregúntame lo que quieras o elige una opción 👇',MENU);
+ if(a==='reco')return reco(0);
+ if(typeof a==='function')return a();
+ var it=find(a);if(it)answer(it)}
+function answer(it){if(it.go==='reco')return reco(0);
+ var h=typeof it.a==='function'?it.a():it.a,o=typeof it.o==='function'?it.o():it.o;say(h,o||MORE)}
+
+function ask(text){last=Date.now();add(text.replace(/</g,'&lt;'),'me');var it=match(text);
+ if(it)answer(it);
+ else say('Esa no me la sé todavía 😅, pero el equipo de JB Nova te responde por WhatsApp. También puedes preguntarme por precios, planes, cómo funciona o cuánto tarda.',MENU)}
+
+/* Recomendador */
+function reco(step){
+ if(step===0){R={};return say('¡Vamos! 🎯 Te hago unas preguntas rápidas y te digo qué plan te conviene.<br><br><b>¿Qué estás buscando?</b>',[
+  ['🖥️ Un panel para controlar mi negocio',function(){R.panel=1;R.web=0;R.bus='Panel';reco(1)}],
+  ['🌐 Una página web o tienda en línea',function(){R.panel=0;R.web=1;R.bus='Web';reco(1)}],
+  ['🚀 Las dos cosas',function(){R.panel=1;R.web=1;R.bus='Panel y web';reco(1)}]])}
+ if(step===1)return say('<b>¿Qué tipo de negocio tienes?</b>',[
+  ['🛒 Vendo productos',function(){R.tipo='c';R.tipoT='vendo productos';reco(R.panel?2:3)}],
+  ['💈 Atiendo con citas o turnos',function(){R.tipo='t';R.tipoT='atiendo con citas';reco(R.panel?2:3)}]])
+ if(step===2)return say('<b>¿Cuántas personas van a usar el panel?</b>',[
+  ['👤 Solo yo',function(){R.p='inicio';R.pT='solo yo';reco(R.web?3:9)}],
+  ['👥 2 o 3 personas',function(){R.p='negocio';R.pT='2 o 3 personas';reco(R.web?3:9)}],
+  ['🏢 Más de 3 o varias sucursales',function(){R.p='pro';R.pT='más de 3 o varias sucursales';reco(R.web?3:9)}]])
+ if(step===3){var o=R.tipo==='t'?[
+  ['📸 Que me encuentren y me escriban','presencia','que me encuentren'],
+  ['📋 Mostrar mis servicios y precios','catalogo','mostrar mis servicios'],
+  ['📅 Que reserven citas en línea','tiendapro','reservas en línea']]:[
+  ['📸 Que me encuentren y me escriban','presencia','que me encuentren'],
+  ['🛍️ Mostrar mis productos y recibir pedidos por WhatsApp','catalogo','catálogo con pedidos'],
+  ['🚀 Tienda completa: muchos productos y pagos','tiendapro','tienda completa']];
+  return say('<b>¿Qué quieres que haga tu web?</b>',o.map(function(x){return [x[0],function(){R.w=x[1];R.wT=x[2];reco(9)}]}))}
+ if(step===9)return result()}
+
+function result(){var k,h,extra='',det=[];
+ if(R.panel&&R.web){var lp=P[R.p].lv,lw=P[R.w].lv;
+  if(lp===lw){k=KB.COMBO[lp];h='Por lo que me cuentas, tu plan ideal es el <b>'+P[k].n+'</b> 🎯 ('+P[k].f+').'}
+  else{var mx=Math.max(lp,lw),c=KB.COMBO[mx],sum=P[R.p].p+P[R.w].p;k=c;
+   h='Por lo que me cuentas, te sirven el <b>'+P[R.p].n+'</b> y la <b>'+P[R.w].n+'</b> 🎯. Por separado suman <b>$'+sum+'</b> + $'+(P[R.p].m+P[R.w].m)+' de mantenimiento cada 2 meses.<br><br>💡 Mi recomendación: el <b>'+P[c].n+'</b> ('+P[c].f+'), por <b>$'+P[c].p+'</b> + $'+P[c].m+' cada 2 meses. '+(P[c].p<=sum?'¡Te sale más barato y con más funciones!':'Por $'+(P[c].p-sum)+' más tienes todo al mismo nivel y pagas menos mantenimiento.');
+   extra='x'}}
+ else k=R.panel?R.p:R.w;
+ if(!extra&&!(R.panel&&R.web))h='Por lo que me cuentas, tu plan ideal es el <b>'+P[k].n+'</b> 🎯.';
+ if(R.tipo==='t'&&R.panel)h+='<br>📅 Lo armamos en <b>versión Turnos</b>, con agenda por profesional.';
+ det.push('Busco: '+R.bus,'Negocio: '+R.tipoT);if(R.pT)det.push('Usuarios: '+R.pT);if(R.wT)det.push('Web: '+R.wT);
+ var msg='Hola, Novi me recomendó el '+P[k].n+'. '+det.join('. ')+'. Quiero aprovechar la oferta de Navidad.';
+ say(h,null,function(){confetti();say(KB.plan(k),[['✅ Lo quiero',{url:KB.wa(msg)}],['🔁 Volver a empezar','reco'],['💰 Ver todos los precios','precios'],['❓ Tengo otra pregunta','menu']])})}
+
+function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var cs=['#4F46E5','#22D3EE','#DC2626','#15803D','#FACC15','#3B82F6'];
+ for(var i=0;i<60;i++){var c=document.createElement('i');c.className='confe';c.style.left=Math.random()*100+'vw';c.style.background=cs[i%cs.length];c.style.animationDuration=(1.6+Math.random()*1.4)+'s';c.style.animationDelay=(Math.random()*.4)+'s';c.style.transform='rotate('+Math.random()*360+'deg)';document.body.appendChild(c);setTimeout(function(e){e.remove()}.bind(null,c),3500)}}
+
+function greet(){started=true;last=Date.now();say('¡Hola! Soy <b>Novi</b> 🤖, el asistente de JB Nova.<br>Te ayudo a elegir tu plan o respondo tus dudas sobre nuestros sistemas. ¿En qué te puedo ayudar?',MENU)}
+function open(a){box.classList.add('on');document.getElementById('noviFab').classList.add('hid');
+ if(!started){greet();if(a==='reco')setTimeout(function(){act('reco','🎯 Recomiéndame un plan')},1400)}
+ else if(a)act(a,a==='reco'?'🎯 Recomiéndame un plan':null);
+ setTimeout(function(){if(innerWidth>600)input.focus()},300)}
+function close(){box.classList.remove('on');document.getElementById('noviFab').classList.remove('hid')}
+function reset(){body.innerHTML='';setChips([]);started=false;if(box.classList.contains('on'))greet()}
+
+document.addEventListener('click',function(e){var t=e.target.closest('[data-novi]');if(!t)return;e.preventDefault();open(t.getAttribute('data-novi')||null)});
+document.getElementById('ncClose').onclick=close;
+form.onsubmit=function(e){e.preventDefault();var v=input.value.trim();if(!v)return;input.value='';ask(v)};
+input.addEventListener('input',function(){last=Date.now()});
+setInterval(function(){if(started&&!busy&&Date.now()-last>300000)reset()},15000);
+})();
+
 (function(){
   // Nieve
   var s=document.getElementById('snow');
@@ -450,7 +721,7 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 24px 110px}
     setInterval(function(){i=(i+1)%msgs.length;el.style.opacity=0;setTimeout(function(){el.textContent=msgs[i];el.style.opacity=1},300)},ms);
   }
   rotate('heroBubble',['¡Hola! Soy Novi','20% OFF todo diciembre','Tu sistema, en tu celular','¡Aprovecha la Navidad!'],3000);
-  rotate('fabBubble',['¿Te ayudo a elegir tu plan?','20% OFF en Navidad','Escríbeme por WhatsApp'],4000);
+  rotate('fabBubble',['¿Te ayudo a elegir tu plan?','20% OFF en Navidad','Pregúntame lo que quieras'],4000);
   // Cuenta regresiva (hora de Venezuela)
   var cd=document.getElementById('cd');
   var start=new Date('2026-12-01T00:00:00-04:00'), end=new Date('2026-12-31T23:59:59-04:00');
