@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bodega La Bendición · Puerto Ordaz · Pide en línea</title>
+<meta name="description" content="Víveres, charcutería, bebidas y limpieza en Puerto Ordaz. Pide por la web, retira o recibe en casa. Demo JB NOVA.">
+<meta name="theme-color" content="#08070c">
+<link rel="icon" href="icon-nav.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#08070c;--bg2:#0e0c14;--sf:#14111c;--sf2:#1d1928;--ln:#ffffff10;--ln2:#ffffff22;--tx:#f4f1fb;--mt:#9a93ad;--ac:#ffb627;--ac2:#9b7bff;--ok:#2ee59d;--bad:#ff5c7a;--ink:#1a1000;
+--disp:"Bricolage Grotesque",system-ui,sans-serif;--body:"Bricolage Grotesque",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 var(--body);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--ac);outline-offset:3px}::selection{background:var(--ac);color:var(--ink)}
+.mono{font:500 11px/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mt)}
+.dots{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:radial-gradient(#ffffff0d 1px,transparent 1px);background-size:26px 26px;mask-image:linear-gradient(#000,transparent 80%)}
+#loader{position:fixed;inset:0;z-index:200;background:var(--bg);display:grid;place-items:center;transition:opacity .6s,visibility .6s}#loader.out{opacity:0;visibility:hidden}
+#loader .bag{width:90px;height:90px;animation:hop .7s ease-in-out infinite alternate}@keyframes hop{to{transform:translateY(-16px) rotate(-6deg)}}
+nav.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:20px;padding:14px clamp(16px,4vw,48px);transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+nav.nav.solid{background:#08070ce8;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--ln)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}.brand img{width:40px;height:40px}
+.brand b{font:800 20px/1 var(--disp);display:block;letter-spacing:-.02em}.brand small{font:500 9.5px var(--mono);letter-spacing:.2em;color:var(--ac);display:block;margin-top:4px}
+.links{display:flex;gap:24px;margin-left:auto}.links a{text-decoration:none;font-size:15px;font-weight:600;color:#cfc9de;transition:color .2s;white-space:nowrap}.links a:hover{color:var(--ac)}
+.rate{flex:none;font:500 11px var(--mono);color:var(--mt);border:1px solid var(--ln2);padding:7px 11px;border-radius:99px;white-space:nowrap}.rate b{color:var(--ac);font-weight:700}
+.cartb{flex:none;position:relative;background:var(--ac);color:var(--ink);border:0;border-radius:99px;padding:10px 18px;font-weight:800;font-size:15px;white-space:nowrap;transition:transform .2s}.cartb:hover{transform:translateY(-2px)}
+.cartb i{position:absolute;top:-6px;right:-6px;background:var(--ac2);color:#fff;font:700 11px var(--mono);font-style:normal;min-width:22px;height:22px;border-radius:99px;display:none;place-items:center;padding:0 5px;border:2px solid var(--bg)}.cartb i.on{display:grid}
+.cartb.bump{animation:bump .4s}@keyframes bump{40%{transform:scale(1.18)}}
+.burger{display:none;background:none;border:1px solid var(--ln2);border-radius:50%;width:44px;height:44px;color:var(--tx);font-size:17px}
+/* hero */
+.hero{position:relative;z-index:2;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:40px;padding:120px clamp(16px,5vw,80px) 70px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 50% at 80% 40%,#9b7bff26,transparent 70%),radial-gradient(40% 40% at 20% 85%,#ffb62718,transparent 70%);z-index:-1}
+.hero h1{font:800 clamp(52px,7.6vw,120px)/.92 var(--disp);margin:18px 0 0;letter-spacing:-.045em}
+.hero h1 em{font-style:normal;color:var(--ac);position:relative;white-space:nowrap}.hero h1 em::after{content:"";position:absolute;left:0;right:0;bottom:.06em;height:.12em;background:var(--ac2);border-radius:9px;transform:scaleX(0);transform-origin:left;animation:ul 1s .9s cubic-bezier(.2,.9,.2,1) forwards;z-index:-1}
+@keyframes ul{to{transform:none}}
+.hero p.lead{max-width:30em;color:#d2cce0;font-size:18px;margin:22px 0 28px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.btn{border:0;border-radius:14px;padding:14px 24px;font:800 15px var(--body);background:var(--ac);color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:10px;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px #ffb62744}
+.btn.gh{background:transparent;color:var(--tx);box-shadow:inset 0 0 0 1.5px var(--ln2)}.btn.gh:hover{box-shadow:inset 0 0 0 1.5px var(--ac)}
+.btn.vi{background:var(--ac2);color:#fff}.btn.sm{padding:9px 14px;font-size:13px;border-radius:11px}.btn:disabled{opacity:.35;cursor:not-allowed;transform:none;box-shadow:none}
+.chipsH{display:flex;gap:8px;flex-wrap:wrap;margin-top:30px}.chipsH span{border:1px solid var(--ln2);border-radius:99px;padding:7px 13px;font-size:13px;color:#d2cce0}.chipsH span b{color:var(--ac)}
+.shelf{position:relative;background:linear-gradient(180deg,#1a1624,#100d17);border:1px solid var(--ln2);border-radius:28px;padding:22px 20px 14px;box-shadow:0 40px 80px #000a}
+.shelf .row{display:flex;justify-content:space-around;align-items:flex-end;height:118px;border-bottom:10px solid #2b2538;border-radius:0 0 4px 4px;margin-bottom:22px;position:relative}
+.shelf .row::after{content:"";position:absolute;left:0;right:0;bottom:-14px;height:4px;background:#00000080;filter:blur(3px)}
+.shelf .it{position:relative;width:19%;height:100%;display:flex;align-items:flex-end;justify-content:center;cursor:pointer;transition:transform .25s}.shelf .it svg{width:100%;max-height:100%}
+.shelf .it:hover{transform:translateY(-8px) rotate(-3deg)}
+.shelf .it .tag{position:absolute;top:-6px;left:50%;transform:translate(-50%,-6px) rotate(-6deg);background:var(--ac);color:var(--ink);font:700 11px var(--mono);padding:3px 7px;border-radius:6px;opacity:0;transition:all .25s;white-space:nowrap;pointer-events:none}
+.shelf .it:hover .tag,.shelf .it.flash .tag{opacity:1;transform:translate(-50%,-14px) rotate(-6deg)}
+.shelf .it.in{animation:drop .6s cubic-bezier(.3,1.6,.5,1) both}@keyframes drop{from{opacity:0;transform:translateY(-60px)}}
+.ticker{position:absolute;right:-14px;bottom:-26px;background:var(--ac2);color:#fff;border-radius:18px;padding:12px 16px;box-shadow:0 20px 40px #000a;transform:rotate(3deg)}.ticker b{font:800 26px/1 var(--disp);display:block}.ticker small{font:500 11px var(--mono)}
+.ticker2{position:absolute;left:-14px;top:-20px;background:var(--sf);border:1px solid var(--ln2);border-radius:16px;padding:10px 14px;box-shadow:0 20px 40px #000a;transform:rotate(-3deg);font-size:13px}.ticker2 b{color:var(--ok)}
+/* sections */
+section.blk{position:relative;z-index:2;padding:clamp(80px,10vw,120px) clamp(16px,5vw,80px)}
+.wrap{max-width:1260px;margin:0 auto}
+.shead{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:34px}
+.shead h2{font:800 clamp(40px,5.6vw,76px)/1 var(--disp);margin:10px 0 0;letter-spacing:-.04em}.shead h2 em{font-style:normal;color:var(--ac)}
+.shead p{max-width:28em;color:var(--mt);margin:0}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}
+/* lista rápida */
+.lista{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:stretch}
+.note{position:relative;background:#fff8d6;color:#2a2210;border-radius:6px 22px 6px 6px;padding:24px 22px 20px 54px;box-shadow:0 30px 60px #000a;transform:rotate(-1deg);background-image:linear-gradient(#e9dfa9 1px,transparent 1px);background-size:100% 30px;background-position:0 52px}
+.note::before{content:"";position:absolute;left:38px;top:0;bottom:0;width:2px;background:#ff8a8a}
+.note h3{font:800 24px var(--disp);margin:0 0 6px}.note textarea{width:100%;min-height:210px;border:0;background:transparent;resize:vertical;font:500 18px/30px "Bricolage Grotesque";color:#2a2210;outline:none;padding:0}
+.note .bt{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}.note .btn.gh{color:#2a2210;box-shadow:inset 0 0 0 1.5px #2a221044}
+.match{background:var(--sf);border:1px solid var(--ln);border-radius:22px;padding:22px;display:flex;flex-direction:column}
+.match .ln{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--ln);animation:fadeIn .4s both}.match .ln svg{width:40px;height:40px;flex:none}.match .ln .n{flex:1;font-weight:600;font-size:14px}.match .ln .n small{display:block;color:var(--mt);font-weight:400}
+.match .miss{color:var(--bad);font-size:13px;margin-top:10px}@keyframes fadeIn{from{opacity:0;transform:translateX(10px)}}
+/* catálogo */
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:20px}
+.cats{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;flex:1;min-width:0}.cats::-webkit-scrollbar{display:none}
+.cats button{flex:none;border:1px solid var(--ln2);background:transparent;border-radius:99px;padding:9px 15px;font-size:14px;font-weight:600;white-space:nowrap}.cats button.on{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+.srch{position:relative;flex:0 1 300px;min-width:220px}.srch input{width:100%;background:var(--sf);border:1px solid var(--ln2);border-radius:99px;padding:11px 16px 11px 40px;outline:none}.srch input:focus{border-color:var(--ac)}.srch::before{content:"⌕";position:absolute;left:15px;top:50%;transform:translateY(-52%);color:var(--mt);font-size:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.pc{position:relative;background:var(--sf);border:1px solid var(--ln);border-radius:20px;padding:14px;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}.pc:hover{transform:translateY(-4px);border-color:#ffb62755}
+.pc .art{height:120px;display:flex;align-items:flex-end;justify-content:center;margin-bottom:10px;background:radial-gradient(circle at 50% 75%,#ffffff0a,transparent 60%)}.pc .art svg{height:100%;max-width:70%}
+.pc .cat{font:500 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ac2)}.pc h3{font:600 15px/1.25 var(--disp);margin:4px 0 2px;min-height:2.5em}.pc .u{font-size:12px;color:var(--mt)}
+.pc .ft{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin-top:10px}.pc .pr b{font:800 22px var(--disp);display:block;line-height:1}.pc .pr small{font:500 10.5px var(--mono);color:var(--mt)}
+.step{display:flex;align-items:center;background:var(--ac);border-radius:12px;overflow:hidden}.step button{width:34px;height:36px;border:0;background:transparent;color:var(--ink);font:800 18px var(--disp)}.step b{min-width:22px;text-align:center;color:var(--ink);font:800 15px var(--mono)}
+.addb{width:40px;height:40px;border:0;border-radius:12px;background:var(--ac);color:var(--ink);font:800 22px var(--disp)}.addb:disabled{background:#2a2633;color:#666;cursor:not-allowed}
+.stk{position:absolute;top:12px;right:12px;font:700 10px var(--mono);padding:3px 7px;border-radius:6px}.stk.lo{background:#ffb62722;color:var(--ac)}.stk.out{background:#ff5c7a22;color:var(--bad)}
+.pc.soon{opacity:.55}
+.empty{grid-column:1/-1;text-align:center;color:var(--mt);padding:40px 0}
+/* fiado */
+.fi{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:20px;align-items:start}
+.how{display:grid;gap:12px}.how div{display:flex;gap:16px;align-items:flex-start;background:var(--sf);border:1px solid var(--ln);border-radius:20px;padding:18px}.how b{font:800 34px/1 var(--disp);color:var(--ac2);flex:none;width:40px}.how h3{font:700 18px var(--disp);margin:0 0 4px}.how p{margin:0;color:var(--mt);font-size:14px}
+.acct{background:linear-gradient(160deg,#211a33,#14111c 55%);border:1px solid var(--ln2);border-radius:26px;padding:24px;box-shadow:0 30px 70px #000a}
+.acct form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}.acct input{min-width:0;width:100%;background:#06050a;border:1px solid var(--ln2);border-radius:14px;padding:13px 14px;outline:none}.acct input:focus{border-color:var(--ac2)}
+.acct .res{margin-top:18px;min-height:150px}
+.book{background:#fff8d6;color:#2a2210;border-radius:16px;padding:18px 18px 12px;position:relative;overflow:hidden}
+.book .hd{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;border-bottom:2px solid #2a2210;padding-bottom:10px;margin-bottom:8px}.book .hd b{font:800 22px/1.1 var(--disp)}.book .sal{font:800 38px/1 var(--disp);text-align:right}.book .sal small{display:block;font:500 11px var(--mono);color:#6b5d3a}
+.book .ln{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed #2a221033;font-size:14px}.book .ln .ab{color:#0f7a4a;font-weight:700}
+.book .meter{height:10px;border-radius:9px;background:#2a221018;overflow:hidden;margin:8px 0 4px}.book .meter i{display:block;height:100%;background:linear-gradient(90deg,var(--ac2),#e04a8c)}
+.stamp{position:absolute;right:16px;top:62px;transform:rotate(-14deg);border:3px solid;border-radius:10px;padding:4px 10px;font:800 15px var(--mono);letter-spacing:.1em;opacity:.8}
+.stamp.ok{color:#0f7a4a}.stamp.late{color:#c4213f}.stamp.pause{color:#555}
+.pm{margin-top:14px;background:var(--sf);border:1px dashed var(--ln2);border-radius:16px;padding:14px;font-size:14px}.pm b{font-family:var(--mono);color:var(--ac)}
+/* info */
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.ibox{border:1px solid var(--ln2);border-radius:22px;padding:24px;background:var(--bg2)}.ibox h3{font:800 24px var(--disp);margin:6px 0 12px}
+.ibox ul{list-style:none;margin:0;padding:0}.ibox li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--ln);font-size:14px}.ibox li:last-child{border:0}.ibox li span:last-child{color:var(--mt);font:500 12px var(--mono);text-align:right}
+.pays{display:flex;gap:8px;flex-wrap:wrap}.pays span{border:1px solid var(--ln2);border-radius:99px;padding:7px 13px;font-size:13px}
+.openst{display:inline-flex;align-items:center;gap:8px}.openst i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok)}.openst.off i{background:var(--bad);box-shadow:0 0 10px var(--bad)}
+footer{position:relative;z-index:2;border-top:1px solid var(--ln);padding:60px clamp(16px,5vw,80px) 110px;overflow:hidden}
+footer .big{font:800 clamp(56px,12vw,190px)/.9 var(--disp);letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1px #9b7bff55;white-space:nowrap;margin-bottom:30px;user-select:none}
+footer .cols{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;color:var(--mt);font-size:14px}
+.credit{display:inline-flex;align-items:center;gap:8px;cursor:pointer;margin-top:10px}.credit img{height:26px;background:#0b1220;padding:4px 10px;border-radius:8px}
+/* drawer */
+#drawer{position:fixed;inset:0;z-index:120;display:none}#drawer.open{display:block}#drawer .sh{position:absolute;inset:0;background:#000a}
+#drawer .pn{position:absolute;right:0;top:0;bottom:0;width:min(440px,100vw);background:var(--bg2);border-left:1px solid var(--ln2);display:flex;flex-direction:column;animation:sl .3s cubic-bezier(.2,.9,.3,1)}@keyframes sl{from{transform:translateX(100%)}}
+#drawer .ph{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--ln)}#drawer .ph b{font:800 24px var(--disp)}
+#drawer .pb{flex:1;overflow:auto;padding:14px 20px}#drawer .pf{padding:14px 20px;border-top:1px solid var(--ln)}
+.li{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--ln)}.li svg{width:36px;height:36px;flex:none}.li .n{flex:1;font-weight:600;font-size:14px;min-width:0}.li .n small{display:block;color:var(--mt);font-weight:400}
+.qty{display:flex;align-items:center;gap:6px}.qty button{width:30px;height:30px;border-radius:8px;border:1px solid var(--ln2);background:transparent}
+.sum{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px}.sum b{font:800 30px var(--disp)}
+.fld{display:grid;gap:10px;margin-bottom:12px}.fld input,.fld select,.fld textarea{width:100%;background:#06050a;border:1px solid var(--ln2);border-radius:12px;padding:12px 14px;color:var(--tx);outline:none}.fld input:focus,.fld textarea:focus{border-color:var(--ac)}
+.lab{font:500 10.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mt);margin:12px 0 8px;display:block}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg button{border:1px solid var(--ln2);background:transparent;border-radius:99px;padding:8px 13px;font-size:13px}.seg button.on{background:var(--ac);color:var(--ink);border-color:var(--ac);font-weight:700}
+.seg button.fia{border-color:#9b7bff88}.seg button.fia.on{background:var(--ac2);color:#fff;border-color:var(--ac2)}
+.fmsg{font-size:13px;border-radius:12px;padding:10px 12px;margin-top:10px}.fmsg.ok{background:#2ee59d18;color:var(--ok)}.fmsg.no{background:#ff5c7a18;color:var(--bad)}
+#toast{position:fixed;left:50%;top:84px;transform:translate(-50%,-20px);z-index:150;background:var(--ac);color:var(--ink);padding:12px 22px;border-radius:99px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:all .3s;max-width:92vw;text-align:center}#toast.show{opacity:1;transform:translate(-50%,0)}
+.demo{position:fixed;top:0;left:0;right:0;z-index:60;background:var(--ac);color:var(--ink);font:500 11px var(--mono);letter-spacing:.05em;text-align:center;padding:5px 8px;display:none}.demo a{color:var(--ink);margin:0 6px}
+body.hasdemo nav.nav{top:26px}body.hasdemo .demo{display:block}
+#confetti{position:fixed;inset:0;z-index:140;pointer-events:none}
+/* Novi */
+#novi{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0));z-index:80;--nv:var(--ac2)}
+#novi .fab{width:70px;height:70px;border-radius:50%;border:0;background:#14111c;box-shadow:0 0 0 2px var(--nv),0 0 30px #9b7bff44,0 14px 34px #000a;display:grid;place-items:center;padding:0;animation:flt 4s ease-in-out infinite;position:relative}
+@keyframes flt{50%{transform:translateY(-8px)}}
+#novi .fab .dot{position:absolute;top:2px;right:2px;width:14px;height:14px;border-radius:50%;background:var(--ok);border:3px solid #08070c}
+#novi .bub{position:absolute;right:82px;bottom:18px;background:var(--tx);color:var(--bg);font-size:13px;font-weight:700;padding:9px 14px;border-radius:16px 16px 4px 16px;white-space:nowrap;cursor:pointer;animation:bubIn .5s both}
+@keyframes bubIn{from{opacity:0;transform:translateX(10px)}}
+#novi .box{position:absolute;right:0;bottom:84px;width:min(380px,calc(100vw - 24px));height:min(560px,calc(100svh - 120px));background:#0e0c14;border:1px solid var(--nv);border-radius:22px;display:none;flex-direction:column;overflow:hidden;box-shadow:0 30px 80px #000c;transform-origin:bottom right;animation:pop .3s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes pop{from{opacity:0;transform:scale(.85)}}
+#novi.open .box{display:flex}#novi.open .bub{display:none}
+.nvh{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--ac2);color:#fff}.nvh b{display:block;font:800 18px/1 var(--disp)}.nvh small{font-size:12px;font-weight:500}.nvh .x{margin-left:auto;width:34px;height:34px;border-radius:50%;border:1px solid #fff5;background:transparent;color:#fff}
+.nvm{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:86%;padding:10px 13px;border-radius:16px;font-size:14px;line-height:1.45;white-space:pre-line;animation:bubIn .3s both}
+.msg.n{background:var(--sf2);border-top-left-radius:4px;align-self:flex-start}.msg.u{background:var(--nv);color:#fff;font-weight:500;border-top-right-radius:4px;align-self:flex-end}
+.qrb{display:flex;flex-wrap:wrap;gap:6px;align-self:flex-start}.qrb button{border:1px solid var(--nv);background:transparent;border-radius:99px;padding:6px 12px;font-size:13px}.qrb button:hover{background:#9b7bff22}
+.nvi{display:flex;gap:8px;padding:10px;border-top:1px solid var(--ln)}.nvi input{flex:1;background:#06050a;border:1px solid var(--ln2);border-radius:99px;padding:10px 15px;outline:none}
+.nvi button{width:44px;height:44px;border-radius:50%;border:0;background:var(--nv);color:#fff;font-size:16px}
+.tdots span{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--mt);margin:0 2px;animation:dt 1s infinite}.tdots span:nth-child(2){animation-delay:.15s}.tdots span:nth-child(3){animation-delay:.3s}
+@keyframes dt{50%{transform:translateY(-4px);opacity:.4}}
+@media (max-width:1180px){.rate{display:none}.links{gap:16px}}
+@media (max-width:1000px){
+  .links{display:none}.burger{display:block}.cartb{margin-left:auto}
+  .links.open{display:flex;position:fixed;top:72px;left:12px;right:12px;flex-direction:column;gap:0;background:#0e0c14f5;border:1px solid var(--ac);border-radius:18px;padding:8px 20px}.links.open a{padding:14px 0;border-bottom:1px solid var(--ln)}
+  .hero,.lista,.fi{grid-template-columns:minmax(0,1fr)}.hero{padding-top:130px}.hero>*,.lista>*,.fi>*{min-width:0}
+}
+@media (max-width:560px){.acct{padding:18px}.acct .btn{padding:12px 14px}.brand b{font-size:16px}.brand small{display:none}#novi .bub{display:none}.demo .lng{display:none}.demo{white-space:nowrap;overflow:hidden;font-size:10px;letter-spacing:0}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pc{padding:12px}.pc .art{height:92px}.pc h3{font-size:14px}.pc .pr b{font-size:19px}.step button{width:28px}
+  .shelf .row{height:86px}.ticker{right:0}.ticker2{left:0}.srch{flex:1 1 100%}.cartb span{display:none}.note{padding-left:46px}.note::before{left:32px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="demo">DEMO JB NOVA · <a href="index.html">🛒 Web Pro</a>|<a href="panel/index.html#panel">📊 Panel de la bodega</a><span class="lng">· datos inventados, solo en este navegador</span></div>
+<div id="loader"><svg class="bag" viewBox="0 0 100 100"><path d="M22 34h56l-5 56H27z" fill="#ffb627"/><path d="M36 34v-8a14 14 0 0 1 28 0v8" fill="none" stroke="#9b7bff" stroke-width="6" stroke-linecap="round"/><path d="M40 60q10 8 20 0" stroke="#1a1000" stroke-width="5" fill="none" stroke-linecap="round"/></svg></div>
+<div class="dots"></div>
+<canvas id="confetti"></canvas>
+
+<nav class="nav" id="nav">
+  <a class="brand" href="#top"><img src="icon-nav.png" alt=""><span><b>La Bendición</b><small>BODEGA · PTO. ORDAZ</small></span></a>
+  <div class="links" id="links"><a href="#lista">Lista rápida</a><a href="#productos">Productos</a><a href="#fiado">Mi fiado</a><a href="#info">Horario</a></div>
+  <div class="rate">BCV <b id="tasa">—</b></div>
+  <button class="cartb" id="cartBtn" data-a="cart" aria-label="Ver carrito">🛍 <span>Mi pedido · </span><span id="cartT">$0</span><i id="cartN">0</i></button>
+  <button class="burger" id="burgerBtn" aria-label="Abrir menú">☰</button>
+</nav>
+
+<header class="hero" id="top">
+  <div>
+    <div class="mono"><span id="openHero" class="openst"><i></i>…</span> · Unare, Puerto Ordaz</div>
+    <h1>Todo lo de la casa, <em>a una cuadra.</em></h1>
+    <p class="lead">Harina, café, queso, charcutería y lo de limpieza. Arma tu pedido aquí, pégalo como lista o pídeselo a Novi. Lo retiras o te lo llevamos. Y si eres de la casa, te fiamos. 💜</p>
+    <div class="ctas"><a class="btn" href="#productos">Hacer mi pedido →</a><a class="btn gh" href="#lista">Pegar mi lista</a></div>
+    <div class="chipsH"><span>🛵 Delivery desde <b>$1</b></span><span>📒 Fiado para clientes de la casa</span><span>💱 Precios en $ y Bs.</span></div>
+  </div>
+  <div style="position:relative">
+    <div class="shelf" id="shelf"></div>
+    <div class="ticker"><small>TASA BCV HOY</small><b id="tasaBig">—</b><small id="tasaEj"></small></div>
+    <div class="ticker2" id="tk2">🛵 Último pedido: <b>hace 6 min</b></div>
+  </div>
+</header>
+
+<section class="blk" id="lista"><div class="wrap">
+  <div class="shead"><div><span class="mono rv">01 · Lista rápida</span><h2 class="rv d1">Pega tu lista,<br><em>nosotros la armamos.</em></h2></div><p class="rv d2">Escribe como le escribirías al bodeguero: «2 harina, 1 arroz, café, 3 maltas». Buscamos cada cosa y la metemos en tu pedido.</p></div>
+  <div class="lista">
+    <div class="note rv"><h3>📝 Lista del mercado</h3><textarea id="lsT" placeholder="2 harina&#10;1 kilo de arroz&#10;café&#10;queso blanco&#10;6 maltas&#10;papel higiénico"></textarea><div class="bt"><button class="btn" data-a="lsGo">Buscar en la bodega</button><button class="btn gh" data-a="lsEj">Usar ejemplo</button></div></div>
+    <div class="match rv d1" id="lsR"><span class="mono">Resultado</span><p style="color:var(--mt);margin:auto;text-align:center">Aquí aparece lo que encontramos 🛒</p></div>
+  </div>
+</div></section>
+
+<section class="blk" id="productos" style="padding-top:20px"><div class="wrap">
+  <div class="shead"><div><span class="mono rv">02 · Productos</span><h2 class="rv d1">La <em>bodega</em> en tu teléfono</h2></div><p class="rv d2">Precios del día en dólares y en bolívares a tasa BCV. El stock es real: si dice que quedan 3, quedan 3.</p></div>
+  <div class="tools rv"><div class="cats" id="cats"></div><label class="srch"><input id="q" placeholder="Buscar: harina, queso, cloro…" aria-label="Buscar producto"></label></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="blk" id="fiado" style="padding-top:20px"><div class="wrap">
+  <div class="shead"><div><span class="mono rv">03 · Fiado</span><h2 class="rv d1">El cuaderno del fiado,<br><em>ahora en tu teléfono.</em></h2></div><p class="rv d2">Si eres cliente de la casa, puedes pedir fiado por la web y ver cuánto debes cuando quieras. Sin papelitos, sin discusiones.</p></div>
+  <div class="fi">
+    <div class="how rv"><div><b>1</b><div><h3>Pide tu cuenta en la bodega</h3><p>Te anotamos con tu teléfono y te damos un cupo según lo que compras.</p></div></div><div><b>2</b><div><h3>Pide fiado por la web</h3><p>En tu pedido escoge «Fiado». Lo aprobamos al momento si estás dentro de tu cupo.</p></div></div><div><b>3</b><div><h3>Abona cuando cobres</h3><p>Tienes 15 días. Abona por Pago Móvil o en efectivo y lo ves reflejado aquí.</p></div></div></div>
+    <div class="acct rv d1"><span class="mono">Mi cuenta de fiado</span><h3 style="font:800 26px var(--disp);margin:6px 0 14px">¿Cuánto debo?</h3><form id="acF"><input id="acQ" placeholder="Tu teléfono, ej. 0414 551 0001" inputmode="tel"><button class="btn vi">Ver mi cuenta</button></form><p class="mono" style="margin:10px 0 0">Prueba: 04145510001 · 04165510003 · 04125510005</p><div class="res" id="acR"></div></div>
+  </div>
+</div></section>
+
+<section class="blk" id="info" style="padding-top:20px"><div class="wrap">
+  <div class="info">
+    <div class="ibox rv"><div class="mono">Horario</div><h3 id="openT"></h3><ul id="horario"></ul></div>
+    <div class="ibox rv d1"><div class="mono">Delivery</div><h3>Te lo llevamos</h3><ul id="zonas"></ul></div>
+    <div class="ibox rv d2"><div class="mono">Pagos</div><h3>Como te quede mejor</h3><div class="pays" id="pays"></div><p style="color:var(--mt);font-size:13px;margin:14px 0 0" id="dirTxt"></p></div>
+  </div>
+</div></section>
+
+<footer><div class="big">La Bendición</div><div class="cols"><div id="legal"></div><div><a href="panel/index.html#panel">Acceso de la bodega</a><br><span class="credit" data-a="jb">Web y sistema creados por <img src="jbnova.png" alt="JB NOVA"></span></div></div></footer>
+<div id="drawer"><div class="sh" data-a="cartX"></div><div class="pn" role="dialog" aria-label="Mi pedido"><div class="ph"><b>Mi pedido</b><button class="btn gh sm" data-a="cartX">✕</button></div><div class="pb" id="cartB"></div><div class="pf" id="cartF"></div></div></div>
+<div id="toast" role="status"></div>
+<div id="novi"></div>
+
+<script src="datos-demo.js"></script>
+<script src="fiado-core.js"></script>
+<script src="novi-avatar.js"></script>
+<script>
+"use strict";
+/* ================= JB NOVA · Web Pro (rubro: bodega · con fiado) ================= */
+const RUBRO = "bodega";
+const NEG = { direccion:"Calle Upata con carrera Guárico, local 3, Unare II · Puerto Ordaz",
+  horario:[["Lunes",[7,21]],["Martes",[7,21]],["Miércoles",[7,21]],["Jueves",[7,21]],["Viernes",[7,21]],["Sábado",[7,21]],["Domingo",[8,14]]],
+  zonas:[["Unare I y II", 1], ["Castillito", 1.5], ["Villa Asia", 1.5], ["Alta Vista", 2], ["Los Olivos", 2.5]],
+  pm:{banco:"0000 · Banco Demo", tel:"0424-000-0000", rif:"J-50456123-8"} };
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const r2 = n => Math.round(n * 100) / 100;
+const usd = n => "$" + Number(n || 0).toFixed(2);
+let D = DB_DEMO.load(), C = D.config, P = D.products;
+const bsN = n => (Number(n || 0) * C.tasa).toLocaleString("es-VE", {minimumFractionDigits:2, maximumFractionDigits:2});
+const bsF = n => "Bs. " + bsN(n);
+const isBs = p => /Pago Móvil|Transferencia|Efectivo Bs|Biopago|Punto/.test(p || "");
+const unit = (p, pago) => isBs(pago) ? p.bcv : p.precio;
+function toast(m){ const t = $("toast"); t.textContent = m; t.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("show"), 2800); }
+const waLink = t => "https://wa.me/" + (C.whatsapp || "") + "?text=" + encodeURIComponent(t);
+const pById = id => P.find(p => p.id === id);
+const VIS = () => P.filter(p => p.activo);
+function refresh(){ D = DB_DEMO.load(); C = D.config; P = D.products; }
+const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9ñ ]/g, " ").replace(/\s+/g, " ").trim();
+
+/* ================= EMPAQUES (SVG genéricos, sin marcas) ================= */
+const PK = {harina:["bag","#ffd84a","#c0392b","MAÍZ"], arroz:["bag","#f4f4f4","#2e86de","ARROZ"], pasta:["bag","#ffcf5a","#1e5bb8","PASTA"], caraotas:["bag","#2b2b2b","#e8e8e8","CARAOTAS"], azucar:["bag","#ffffff","#e84393","AZÚCAR"], sal:["bag","#e7f3ff","#2e86de","SAL"], cafe:["bag","#5a3a22","#ffb627","CAFÉ"], leche:["bag","#eaf6ff","#1e88e5","LECHE"], detergente:["bag","#3fa9f5","#ffffff","DETERG."], galletas:["bag","#ffe6a8","#d35400","SODA"], tostones:["bag","#2ecc71","#ffe14d","TOSTONES"],
+  aceite:["bottle","#ffd23f","#e67e22","ACEITE"], refresco:["bottle","#5a1f14","#e74c3c","COLA"], malta:["can","#3b2412","#ffb627","MALTA"], agua:["bottle","#bfe9ff","#2e86de","AGUA"], cloro:["bottle","#ffffff","#16a085","CLORO"], jugo:["carton","#ff9f1a","#ffffff","NARANJA"],
+  huevos:["eggs"], queso:["cheese"], mantequilla:["tub","#ffe066","#e67e22","MANTEQ."], mortadela:["log","#f3a6a6","#c0392b"], jamon:["log","#f7b7a3","#a93226"], pan:["bread"], canilla:["baguette"], panela:["soap","#2e86de"], jabon:["soap","#ff9ff3"], papel:["roll"], dental:["tube","#ffffff","#2e86de"], chocolate:["bar","#5a3a22","#c0392b"], cesta:["basket"]};
+function art(p, h){ const k = PK[p.arte] || ["bag", "#ccc", "#333", ""], t = k[0], a = k[1], b = k[2], L = k[3] || "";
+  const lbl = (y, sz) => L ? '<text x="50" y="' + y + '" text-anchor="middle" font-family="Bricolage Grotesque,Arial" font-weight="800" font-size="' + (sz || 11) + '" fill="' + b + '">' + L + '</text>' : "";
+  let s = "";
+  if (t === "bag") s = '<path d="M24 26l4-10h44l4 10v62a6 6 0 0 1-6 6H30a6 6 0 0 1-6-6z" fill="' + a + '"/><path d="M28 16h44l2 6H26z" fill="#00000022"/><rect x="24" y="44" width="52" height="26" fill="' + b + '22"/>' + lbl(62) + '<ellipse cx="50" cy="82" rx="12" ry="5" fill="' + b + '44"/>';
+  else if (t === "bottle") s = '<rect x="43" y="6" width="14" height="10" rx="2" fill="' + b + '"/><path d="M42 16h16l4 12v62a6 6 0 0 1-6 6H44a6 6 0 0 1-6-6V28z" fill="' + a + '" opacity=".95"/><rect x="38" y="46" width="24" height="26" fill="' + b + '"/>' + (L ? '<text x="50" y="63" text-anchor="middle" font-family="Bricolage Grotesque,Arial" font-weight="800" font-size="7.5" fill="#fff">' + L + '</text>' : "");
+  else if (t === "can") s = '<rect x="34" y="30" width="32" height="64" rx="6" fill="' + a + '"/><rect x="34" y="30" width="32" height="6" rx="3" fill="#bbb"/><rect x="34" y="52" width="32" height="20" fill="' + b + '"/><text x="50" y="66" text-anchor="middle" font-family="Bricolage Grotesque,Arial" font-weight="800" font-size="8" fill="' + a + '">' + L + '</text>';
+  else if (t === "carton") s = '<path d="M30 30l10-14h20l10 14v64H30z" fill="' + a + '"/><path d="M40 16h20l-4 14H36z" fill="#00000022"/><circle cx="50" cy="60" r="12" fill="#ffffff55"/>' + lbl(86, 8);
+  else if (t === "eggs") s = '<rect x="10" y="56" width="80" height="34" rx="6" fill="#c9a77c"/>' + [0, 1, 2, 3, 4].map(i => '<ellipse cx="' + (18 + i * 16) + '" cy="54" rx="7" ry="9" fill="#f6e3c6"/>').join("") + '<rect x="10" y="64" width="80" height="6" fill="#b08d5f"/>';
+  else if (t === "cheese") s = '<path d="M14 60l60-24 14 14v34H14z" fill="#fff7dd"/><path d="M14 60l60-24 14 14-60 10z" fill="#ffffff"/><circle cx="40" cy="72" r="4" fill="#efe3b8"/><circle cx="64" cy="76" r="3" fill="#efe3b8"/>';
+  else if (t === "tub") s = '<path d="M22 46h56l-4 44H26z" fill="' + a + '"/><rect x="20" y="38" width="60" height="10" rx="4" fill="' + b + '"/>' + lbl(74, 9);
+  else if (t === "log") s = '<rect x="12" y="50" width="70" height="34" rx="17" fill="' + a + '"/><ellipse cx="82" cy="67" rx="10" ry="17" fill="' + b + '"/><ellipse cx="82" cy="67" rx="7" ry="13" fill="' + a + '"/><circle cx="80" cy="62" r="1.5" fill="#fff"/><circle cx="84" cy="70" r="1.5" fill="#fff"/>';
+  else if (t === "bread") s = '<path d="M14 80q0-30 36-32t36 32z" fill="#d38b3a"/><path d="M30 62l8 10M46 58l6 12M62 60l6 10" stroke="#a5651f" stroke-width="3" stroke-linecap="round"/><rect x="14" y="78" width="72" height="10" rx="5" fill="#b8742b"/>';
+  else if (t === "baguette") s = '<rect x="8" y="64" width="84" height="20" rx="10" fill="#e0a052" transform="rotate(-14 50 74)"/><path d="M26 74l6-6M44 70l6-6M62 66l6-6" stroke="#b3772e" stroke-width="3" stroke-linecap="round"/>';
+  else if (t === "soap") s = '<rect x="18" y="56" width="64" height="30" rx="8" fill="' + a + '"/><rect x="18" y="56" width="64" height="8" rx="4" fill="#ffffff44"/><circle cx="74" cy="48" r="5" fill="#ffffff66"/><circle cx="64" cy="42" r="3" fill="#ffffff55"/>';
+  else if (t === "roll") s = [0, 1].map(i => '<rect x="' + (18 + i * 32) + '" y="44" width="30" height="46" rx="5" fill="#ffffff"/><ellipse cx="' + (33 + i * 32) + '" cy="44" rx="15" ry="5" fill="#e6e6e6"/><ellipse cx="' + (33 + i * 32) + '" cy="44" rx="4" ry="2" fill="#b5a68a"/>').join("");
+  else if (t === "tube") s = '<path d="M20 70l56-30 8 6-56 34z" fill="' + a + '"/><path d="M76 40l10 2 2 8-4 2z" fill="' + b + '"/><path d="M30 70l40-22" stroke="' + b + '" stroke-width="5"/>';
+  else if (t === "bar") s = '<rect x="18" y="52" width="64" height="30" rx="4" fill="' + b + '"/><rect x="18" y="52" width="40" height="30" rx="4" fill="' + a + '"/>' + [0, 1, 2].map(i => '<rect x="' + (22 + i * 12) + '" y="56" width="9" height="22" rx="2" fill="#7a5233"/>').join("");
+  else if (t === "basket") s = '<path d="M16 56h68l-8 34H24z" fill="#b07a3c"/><path d="M30 56q20-36 40 0" fill="none" stroke="#8a5a28" stroke-width="5"/><circle cx="38" cy="52" r="8" fill="#e74c3c"/><circle cx="56" cy="50" r="9" fill="#2ecc71"/>';
+  return '<svg viewBox="0 0 100 100"' + (h ? ' style="height:' + h + '"' : "") + ' aria-hidden="true">' + s + '</svg>'; }
+
+/* ================= HERO (anaquel) ================= */
+function renderShelf(){ const pick = ["harina", "cafe", "aceite", "arroz", "malta", "queso", "refresco", "huevos", "pan", "panela", "leche", "chocolate", "pasta", "cloro", "mortadela"];
+  const L = pick.map(a => P.find(p => p.arte === a)).filter(Boolean); let h = "";
+  for (let r = 0; r < 3; r++) { h += '<div class="row">' + L.slice(r * 5, r * 5 + 5).map((p, i) => '<div class="it" style="animation-delay:' + (r * .15 + i * .08) + 's" data-a="add" data-id="' + p.id + '" title="' + esc(p.nombre) + '"><span class="tag">' + usd(p.precio) + '</span>' + art(p) + '</div>').join("") + '</div>'; }
+  $("shelf").innerHTML = h; requestAnimationFrame(() => $("shelf").querySelectorAll(".it").forEach(e => e.classList.add("in")));
+  let i = 0; setInterval(() => { const its = $("shelf").querySelectorAll(".it"); its.forEach(e => e.classList.remove("flash")); if (its.length) its[(i++ * 7) % its.length].classList.add("flash"); }, 1600); }
+
+/* ================= CATÁLOGO ================= */
+const CK = "jbnova_bd_cart"; let cart = []; try { cart = JSON.parse(localStorage.getItem(CK)) || []; } catch(e){}
+const saveCart = () => { try { localStorage.setItem(CK, JSON.stringify(cart)); } catch(e){} };
+const inCart = id => (cart.find(l => l.id === id) || {q:0}).q;
+let cat = "Todo", q = "";
+function renderCats(){ const cs = ["Todo", ...new Set(VIS().map(p => p.categoria))]; $("cats").innerHTML = cs.map(c => '<button class="' + (c === cat ? "on" : "") + '" data-a="cat" data-v="' + esc(c) + '">' + esc(c) + '</button>').join(""); }
+function renderGrid(){
+  const t = norm(q), L = VIS().filter(p => (cat === "Todo" || p.categoria === cat) && (!t || norm(p.nombre + " " + (p.claves || "")).includes(t)));
+  $("grid").innerHTML = L.map(p => { const n = inCart(p.id), left = p.stock - n;
+    return '<article class="pc' + (p.proximo ? " soon" : "") + '">' + (p.proximo ? '<span class="stk lo">DICIEMBRE</span>' : p.stock <= 0 ? '<span class="stk out">AGOTADO</span>' : p.stock <= p.minimo ? '<span class="stk lo">QUEDAN ' + p.stock + '</span>' : "") + '<div class="art">' + art(p) + '</div><span class="cat">' + esc(p.categoria) + '</span><h3>' + esc(p.nombre) + '</h3><span class="u">' + esc(p.unidad || p.descripcion) + '</span><div class="ft"><div class="pr">' + (p.proximo ? '<b style="font-size:16px">Por encargo</b>' : '<b>' + usd(p.precio) + '</b><small>' + bsF(p.bcv) + '</small>') + '</div>' +
+      (p.proximo ? '<a class="btn sm gh" target="_blank" rel="noopener" href="' + esc(waLink("Hola, quiero encargar la cesta navideña")) + '">Encargar</a>' : n ? '<div class="step"><button data-a="q" data-id="' + p.id + '" data-v="-1" aria-label="Quitar">−</button><b>' + n + '</b><button data-a="q" data-id="' + p.id + '" data-v="1" aria-label="Agregar"' + (left <= 0 ? " disabled" : "") + '>+</button></div>' : '<button class="addb" data-a="add" data-id="' + p.id + '" aria-label="Agregar ' + esc(p.nombre) + '"' + (p.stock <= 0 ? " disabled" : "") + '>+</button>') + '</div></article>'; }).join("") || '<div class="empty">No encontramos «' + esc(q) + '». Pregúntale a Novi o escríbenos por WhatsApp.</div>';
+}
+function addItem(id, n, silent){ refresh(); const p = pById(id); if (!p || p.proximo) return 0; const have = inCart(id), can = Math.max(0, Math.min(n, p.stock - have)); if (!can) { if (!silent) toast(p.stock <= 0 ? "Agotado: " + p.nombre : "No hay más stock de " + p.nombre); return 0; }
+  const l = cart.find(x => x.id === id); if (l) l.q += can; else cart.push({id, q:can}); saveCart(); if (!silent) { toast("🛍 " + p.nombre); bump(); } if (ck.step === "done") ck.step = "cart"; return can; }
+function bump(){ const b = $("cartBtn"); b.classList.remove("bump"); void b.offsetWidth; b.classList.add("bump"); }
+
+/* ================= LISTA RÁPIDA ================= */
+const NUMW = {un:1, una:1, uno:1, dos:2, tres:3, cuatro:4, cinco:5, seis:6, siete:7, ocho:8, nueve:9, diez:10, media:1, medio:1};
+function parseLista(txt){
+  const parts = String(txt || "").split(/\n|,|;| y (?=\d)/).map(s => s.trim()).filter(Boolean), ok = [], miss = [];
+  parts.forEach(raw => { let t = norm(raw), qn = 1; const m = /^(\d+)\s*(x\s*)?/.exec(t); if (m) { qn = +m[1]; t = t.slice(m[0].length); } else { const w = t.split(" ")[0]; if (NUMW[w]) { qn = NUMW[w]; t = t.slice(w.length).trim(); } }
+    t = t.replace(/^(kilos?|kg|paquetes?|bolsas?|botellas?|litros?|cartones?|carton|unidades?|und|de|del|la|el|los|las)\s+/g, "").replace(/^(de|del)\s+/, "").trim();
+    if (!t) return; let best = null, bs = 0;
+    VIS().filter(p => !p.proximo).forEach(p => { const ks = (p.claves || "").split(",").map(norm).concat([norm(p.nombre)]); ks.forEach(k => { let s = 0; if (t === k) s = 100; else if (t.includes(k) && k.length > 2) s = 50 + k.length; else if (k.includes(t) && t.length > 2) s = 40 + t.length; else { const sing = t.replace(/(es|s)$/, ""); if (sing.length > 2 && k.includes(sing)) s = 30 + sing.length; } if (s > bs) { bs = s; best = p; } }); });
+    if (best) { const ex = ok.find(x => x.p.id === best.id); if (ex) ex.q += qn; else ok.push({p:best, q:Math.min(qn, 99), raw}); } else miss.push(raw); });
+  return {ok, miss};
+}
+let lastLista = null;
+function renderLista(){ const r = parseLista($("lsT").value); lastLista = r;
+  if (!r.ok.length && !r.miss.length) { $("lsR").innerHTML = '<span class="mono">Resultado</span><p style="color:var(--mt);margin:auto;text-align:center">Escribe algo en la lista 📝</p>'; return; }
+  const tot = r2(r.ok.reduce((a, x) => a + x.p.precio * Math.min(x.q, x.p.stock), 0));
+  $("lsR").innerHTML = '<span class="mono">Encontramos ' + r.ok.length + ' de ' + (r.ok.length + r.miss.length) + '</span>' + r.ok.map((x, i) => '<div class="ln" style="animation-delay:' + i * .05 + 's">' + art(x.p) + '<div class="n">' + x.q + ' × ' + esc(x.p.nombre) + '<small>«' + esc(x.raw) + '» · ' + (x.p.stock <= 0 ? '<span style="color:var(--bad)">agotado</span>' : x.p.stock < x.q ? '<span style="color:var(--ac)">solo quedan ' + x.p.stock + '</span>' : usd(x.p.precio) + " c/u") + '</small></div><b>' + usd(x.p.precio * Math.min(x.q, x.p.stock)) + '</b></div>').join("") +
+    (r.miss.length ? '<div class="miss">No encontramos: ' + r.miss.map(esc).join(", ") + '. Pregúntale a Novi o escríbenos.</div>' : "") +
+    '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:16px"><div><span class="mono">Total aprox.</span><div style="font:800 28px var(--disp)">' + usd(tot) + '</div></div><button class="btn" data-a="lsAdd"' + (r.ok.some(x => x.p.stock > 0) ? "" : " disabled") + '>Meter todo al pedido</button></div>'; }
+
+/* ================= CARRITO Y PEDIDO ================= */
+let ck = {nom:"", tel:"", ent:"Retiro en la bodega", zona:NEG.zonas[0][0], dir:"", pago:"", step:"cart"}, lastWa = "", lastId = "", lastFiado = false;
+const sub = pago => r2(cart.reduce((a, l) => { const p = pById(l.id); return a + (p ? unit(p, pago) * l.q : 0); }, 0));
+const PAGOS = () => (C.pagos || []).concat(["Fiado"]);
+function fiadoCheck(){ const c = FIADO.cuenta(D.orders, ck.tel, D.clientes); return {c, r:FIADO.puede(c, sub(""))}; }
+function renderCart(){
+  const n = cart.reduce((a, l) => a + l.q, 0); $("cartN").textContent = n; $("cartN").classList.toggle("on", n > 0); $("cartT").textContent = usd(sub(""));
+  const B = $("cartB"), F = $("cartF"); if (!ck.pago) ck.pago = (C.pagos || [])[0];
+  if (ck.step === "done") { B.innerHTML = '<div style="text-align:center;padding:30px 0"><div style="font-size:60px">' + (lastFiado ? "📒" : "🛍") + '</div><b style="font:800 26px var(--disp)">Pedido ' + esc(lastId) + '</b><p style="color:var(--mt)">' + (lastFiado ? "Tu fiado quedó por aprobar. Te avisamos por WhatsApp en un momentico." : "¡Recibido! Ya lo estamos preparando.") + '</p></div>'; F.innerHTML = '<a class="btn" style="width:100%;justify-content:center;background:#25d366;color:#04201a" target="_blank" rel="noopener" href="' + esc(lastWa) + '">Avisar por WhatsApp</a><button class="btn gh" style="width:100%;justify-content:center;margin-top:10px" data-a="cartReset">Seguir comprando</button>'; return; }
+  if (!n) { B.innerHTML = '<div style="text-align:center;padding:40px 0;color:var(--mt)"><div style="font-size:48px">🛍</div>Tu pedido está vacío.<br>Agrega productos o pega tu lista.</div>'; F.innerHTML = '<a class="btn gh" style="width:100%;justify-content:center" href="#lista" data-a="cartX">📝 Pegar mi lista</a>'; return; }
+  if (ck.step === "cart") { B.innerHTML = cart.map(l => { const p = pById(l.id); return p ? '<div class="li">' + art(p) + '<div class="n">' + esc(p.nombre) + '<small>' + usd(p.precio) + ' c/u · ' + bsF(p.bcv) + '</small></div><div class="qty"><button data-a="q" data-id="' + p.id + '" data-v="-1">−</button><b>' + l.q + '</b><button data-a="q" data-id="' + p.id + '" data-v="1">+</button></div></div>' : ""; }).join("");
+    F.innerHTML = '<div class="sum"><span class="mono">Subtotal</span><b>' + usd(sub("")) + '</b></div><p style="margin:0 0 10px;color:var(--mt);font-size:13px">' + bsF(sub("Pago Móvil")) + ' a tasa BCV</p><button class="btn" style="width:100%;justify-content:center" data-a="ckGo">Continuar</button>'; return; }
+  const z = NEG.zonas.find(x => x[0] === ck.zona), fia = ck.pago === "Fiado", fc = fia ? fiadoCheck() : null;
+  B.innerHTML = '<span class="lab" style="margin-top:0">Entrega</span><div class="seg">' + (C.entregas || []).map(e => '<button class="' + (e === ck.ent ? "on" : "") + '" data-a="ent" data-v="' + esc(e) + '">' + esc(e) + '</button>').join("") + '</div>' +
+    '<div class="fld" style="margin-top:12px"><input id="cNom" placeholder="Tu nombre" value="' + esc(ck.nom) + '" autocomplete="name"><input id="cTel" placeholder="Teléfono (WhatsApp)" inputmode="tel" value="' + esc(ck.tel) + '" autocomplete="tel">' + (ck.ent === "Delivery" ? '<select id="cZona">' + NEG.zonas.map(x => '<option' + (x[0] === ck.zona ? " selected" : "") + ' value="' + esc(x[0]) + '">' + esc(x[0]) + ' · ' + usd(x[1]) + '</option>').join("") + '</select><textarea id="cDir" rows="2" placeholder="Dirección y punto de referencia">' + esc(ck.dir) + '</textarea>' : "") + '</div>' +
+    '<span class="lab">Pago</span><div class="seg">' + PAGOS().map(p => '<button class="' + (p === ck.pago ? "on" : "") + (p === "Fiado" ? " fia" : "") + '" data-a="pago" data-v="' + esc(p) + '">' + (p === "Fiado" ? "📒 Fiado (a mi cuenta)" : esc(p)) + '</button>').join("") + '</div>' +
+    (fia ? '<div class="fmsg ' + (fc.r.ok ? "ok" : "no") + '">' + (FIADO.telK(ck.tel).length < 7 ? "Escribe tu teléfono para revisar tu cuenta de fiado." : fc.r.ok ? "✓ " + esc(fc.c.cliente.split(" ")[0]) + ", tienes " + usd(fc.c.disp) + " de cupo. Queda por aprobar y lo pagas en " + FIADO.DIAS + " días." : "✗ " + esc(fc.r.why)) + '</div>' : "");
+  const t = sub(fia ? "" : ck.pago), bs = !fia && isBs(ck.pago);
+  F.innerHTML = '<div class="sum"><span class="mono">' + (fia ? "A tu cuenta" : "Total") + '</span><b>' + (bs ? "Bs. " + bsN(t) : usd(t)) + '</b></div>' + (ck.ent === "Delivery" && z ? '<p style="color:var(--mt);font-size:12px;margin:0 0 10px">+ delivery ' + usd(z[1]) + ' al motorizado</p>' : '<div style="height:10px"></div>') + '<div style="display:flex;gap:10px"><button class="btn gh" data-a="back">←</button><button class="btn' + (fia ? " vi" : "") + '" style="flex:1;justify-content:center" data-a="confirm"' + (fia && !(fc.r.ok) ? " disabled" : "") + '>' + (fia ? "Pedir fiado" : "Confirmar pedido") + '</button></div>';
+}
+function readCk(){ ["nom:cNom","tel:cTel","zona:cZona","dir:cDir"].forEach(x => { const [k, id] = x.split(":"); if ($(id)) ck[k] = $(id).value.trim(); }); }
+function placeOrder(){
+  readCk(); if (!ck.nom) { toast("Escribe tu nombre"); return $("cNom").focus(); } if (!/\d{7,}/.test(ck.tel.replace(/\D/g, ""))) { toast("Escribe un teléfono válido"); return $("cTel").focus(); } if (ck.ent === "Delivery" && !ck.dir) { toast("Escribe la dirección"); return $("cDir").focus(); }
+  refresh(); const fia = ck.pago === "Fiado"; if (fia) { const fc = fiadoCheck(); if (!fc.r.ok) { toast(fc.r.why); return renderCart(); } }
+  for (const l of cart) { const p = pById(l.id); if (!p || p.stock < l.q) { toast("Sin stock suficiente: " + (p ? p.nombre : "")); return; } }
+  const bs = !fia && isBs(ck.pago), items = cart.map(l => { const p = pById(l.id); p.stock -= l.q; return {id:p.id, n:p.nombre, q:l.q, p:fia ? p.precio : unit(p, ck.pago), c:p.costo, m:p.marca || ""}; });
+  const id = "PED-" + (D.orders.reduce((m, x) => Math.max(m, +(/^PED-(\d+)$/.exec(x.id) || [0, 0])[1]), 1000) + 1), total = r2(items.reduce((a, i) => a + i.p * i.q, 0));
+  D.orders.push({id, fecha:new Date().toISOString(), cliente:ck.nom.slice(0, 80), telefono:ck.tel.slice(0, 30), entrega:ck.ent, direccion:ck.ent === "Delivery" ? (ck.zona + " · " + ck.dir).slice(0, 160) : "", pago:ck.pago, tipo:fia ? "Fiado · Web" : (bs ? "Detal · Bs (BCV)" : "Detal · Divisas") + " · Web", items, total, estado:"Pendiente", fecha_pago:""});
+  DB_DEMO.save(D);
+  lastWa = waLink("Hola " + C.negocio + ", hice el pedido *" + id + "*" + (fia ? " (FIADO, a mi cuenta)" : "") + ":\n" + items.map(i => "• " + i.q + " × " + i.n).join("\n") + "\nTotal: " + (bs ? "Bs. " + bsN(total) : usd(total)) + "\nEntrega: " + ck.ent + (ck.ent === "Delivery" ? " · " + ck.zona + "\n" + ck.dir : "") + "\nPago: " + ck.pago + "\nNombre: " + ck.nom);
+  lastId = id; lastFiado = fia; cart = []; saveCart(); ck.step = "done"; renderCart(); renderGrid(); confetti();
+}
+
+/* ================= MI CUENTA DE FIADO ================= */
+function fd(v){ return new Date(String(v).length === 10 ? v + "T12:00:00" : v).toLocaleDateString("es-VE", {day:"numeric", month:"short"}); }
+function showAcct(tel){
+  refresh(); const c = FIADO.cuenta(D.orders, tel, D.clientes), R = $("acR");
+  if (FIADO.telK(tel).length < 7) { R.innerHTML = '<p style="color:var(--bad)">Escribe tu teléfono completo.</p>'; return; }
+  if (!c || !c.habilitado) { R.innerHTML = '<div class="book"><div class="hd"><b>Sin cuenta de fiado</b></div><p style="margin:6px 0 10px">Este teléfono no tiene cuenta todavía. Si eres cliente de la casa, pídela en la bodega: es rápido y sin papeleo.</p><a class="btn sm" style="background:#2a2210;color:#fff8d6" target="_blank" rel="noopener" href="' + esc(waLink("Hola, quiero abrir mi cuenta de fiado. Mi teléfono es " + tel)) + '">Pedir mi cuenta por WhatsApp</a></div>'; return; }
+  const pct = c.cupo ? Math.min(100, (c.saldo + c.porAprobar) / c.cupo * 100) : 0, st = c.bloqueado ? ["pause", "EN PAUSA"] : c.vencido && c.saldo > 0 ? ["late", "ATRASADO"] : c.saldo > 0 ? ["ok", "AL DÍA"] : ["ok", "SIN DEUDA"];
+  const L = c.abiertos.map(o => { const v = (o.venc || [])[0]; return '<div class="ln"><span>' + fd(o.fecha) + ' · ' + o.items.length + (o.items.length === 1 ? " producto" : " productos") + (v ? '<br><small style="color:#6b5d3a">pagar antes del ' + fd(v.f) + '</small>' : "") + '</span><b>' + usd(FIADO.saldo(o)) + '</b></div>'; }).join("") +
+    c.pendientes.map(o => '<div class="ln"><span>' + fd(o.fecha) + ' · 🌐 pedido web<br><small style="color:#6b5d3a">por aprobar</small></span><b>' + usd(o.total) + '</b></div>').join("") +
+    c.pagos.slice(0, 4).map(p => '<div class="ln"><span>' + fd(p.f) + ' · abono ' + esc(p.mt || "") + '</span><span class="ab">−' + usd(p.m) + '</span></div>').join("");
+  R.innerHTML = '<div class="book"><span class="stamp ' + st[0] + '">' + st[1] + '</span><div class="hd"><div><b>' + esc(c.cliente) + '</b><div class="mono" style="color:#6b5d3a;margin-top:4px">Cuenta ' + esc(c.tel.slice(-4)) + ' · ' + FIADO.DIAS + ' días para pagar</div></div><div class="sal">' + usd(c.saldo) + '<small>Bs. ' + bsN(c.saldo) + '</small></div></div>' +
+    '<div class="meter"><i style="width:' + pct + '%"></i></div><div style="display:flex;justify-content:space-between;font-size:12px;color:#6b5d3a"><span>Usado ' + usd(c.saldo + c.porAprobar) + '</span><span>Cupo ' + usd(c.cupo) + ' · disponible <b style="color:#2a2210">' + usd(c.disp) + '</b></span></div>' +
+    '<div style="margin-top:8px">' + (L || '<p style="margin:8px 0">Nada pendiente. ¡Gracias por estar al día! 🙌</p>') + '</div></div>' +
+    (c.saldo > 0 ? '<div class="pm">💸 <b>Abona por Pago Móvil</b><br>Banco ' + esc(NEG.pm.banco) + ' · Tel <b>' + esc(NEG.pm.tel) + '</b> · RIF <b>' + esc(NEG.pm.rif) + '</b><br><a class="btn sm vi" style="margin-top:10px" target="_blank" rel="noopener" href="' + esc(waLink("Hola " + C.negocio + ", soy " + c.cliente + ". Hice un abono a mi cuenta de fiado (debo " + usd(c.saldo) + "). Aquí va el comprobante:")) + '">Enviar comprobante</a></div>' : "") +
+    (c.bloqueado ? '<p style="color:var(--mt);font-size:13px;margin-top:10px">Tu fiado está en pausa. Ponte al día en la bodega y lo reactivamos.</p>' : "");
+}
+
+/* ================= INFO ================= */
+const fmtH = h => h === 12 ? "12:00 m" : h < 12 ? h + ":00 am" : (h - 12) + ":00 pm";
+const DN = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
+function openNow(){ const n = new Date(), h = NEG.horario[(n.getDay() + 6) % 7][1], hr = n.getHours() + n.getMinutes() / 60; return !!(h && hr >= h[0] && hr < h[1]); }
+function abreTxt(){ const n = new Date(); for (let i = 0; i < 8; i++) { const d = new Date(n); d.setDate(d.getDate() + i); const h = NEG.horario[(d.getDay() + 6) % 7][1]; if (h && (i > 0 || n.getHours() < h[0])) return (i === 0 ? "hoy" : i === 1 ? "mañana" : DN[d.getDay()]) + " a las " + fmtH(h[0]); } return "pronto"; }
+function renderInfo(){
+  const o = openNow(), hoy = (new Date().getDay() + 6) % 7, h = P.find(p => p.arte === "harina");
+  $("openT").innerHTML = '<span class="openst' + (o ? "" : " off") + '"><i></i>' + (o ? "Abierto ahora" : "Cerrado ahora") + '</span>';
+  $("openHero").outerHTML = '<span class="openst' + (o ? "" : " off") + '" id="openHero"><i></i>' + (o ? "Abierto ahora" : "Cerrado · abrimos " + abreTxt() + " · pide igual") + '</span>';
+  $("horario").innerHTML = NEG.horario.map((d, i) => '<li' + (i === hoy ? ' style="color:var(--ac)"' : "") + '><span>' + d[0] + '</span><span>' + (d[1] ? fmtH(d[1][0]) + " – " + fmtH(d[1][1]) : "Cerrado") + '</span></li>').join("");
+  $("zonas").innerHTML = NEG.zonas.map(z => '<li><span>' + esc(z[0]) + '</span><span>' + usd(z[1]) + '</span></li>').join("");
+  $("pays").innerHTML = (C.pagos || []).map(p => '<span>' + esc(p) + '</span>').join("") + '<span style="border-color:var(--ac2)">📒 Fiado</span>'; $("dirTxt").textContent = "📍 " + NEG.direccion;
+  $("legal").innerHTML = esc(C.legal) + " · RIF " + esc(C.rif) + '<br>Instagram <a href="https://instagram.com/' + esc(C.instagram) + '" target="_blank" rel="noopener">@' + esc(C.instagram) + '</a> · Tasa BCV: Bs. ' + Number(C.tasa).toLocaleString("es-VE", {minimumFractionDigits:2});
+  const tz = "Bs. " + Number(C.tasa).toLocaleString("es-VE", {minimumFractionDigits:2}); $("tasa").textContent = tz; $("tasaBig").textContent = tz; if (h) $("tasaEj").textContent = "1 harina = " + bsF(h.bcv);
+}
+
+/* ================= NOVI (reglas, sin IA) ================= */
+const NV = {open:false, last:Date.now()};
+function lev(a, b){ const m = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { let p = m[0]; m[0] = i; for (let j = 1; j <= b.length; j++) { const t = m[j]; m[j] = Math.min(m[j] + 1, m[j - 1] + 1, p + (a[i - 1] === b[j - 1] ? 0 : 1)); p = t; } } return m[b.length]; }
+const MENU_BTNS = [["🔎 ¿Tienen…?","buscar"],["📝 Pegar mi lista","lista"],["📒 Mi fiado","fiado"],["🛵 Delivery","delivery"],["🕒 Horario","horario"],["💱 Tasa del día","tasa"],["💳 Pagos","pagos"],["💬 Hablar con la bodega","humano"]];
+const INTENTS = [
+  ["saludo",["hola","buenas","buenos dias","buenas tardes","que tal","saludos","epa","mi amor"]],["gracias",["gracias","perfecto","excelente","listo","chevere","fino","dios te bendiga"]],
+  ["fiado",["fiado","fiar","fiao","me fias","credito","cuanto debo","mi cuenta","debo","abonar","abono","cupo","deuda"]],
+  ["lista",["lista","mi lista","lista de mercado","varias cosas"]],
+  ["delivery",["delivery","envio","llevan","traen","domicilio","motorizado","zona","zonas"]],
+  ["horario",["horario","abren","cierran","abierto","cerrado","domingo","hora"]],["ubicacion",["donde quedan","direccion","ubicacion","como llego"]],
+  ["tasa",["tasa","bcv","dolar","cambio","bolivares a como"]],["pagos",["pago","pagar","pago movil","zelle","punto","biopago","efectivo","transferencia"]],
+  ["navidad",["cesta","navidad","navideña","hallacas","pan de jamon","encargo"]],
+  ["buscar",["tienen","hay","venden","precio","cuanto cuesta","cuanto vale","a como","a cuanto","queda","quedan"]],
+  ["humano",["persona","humano","hablar con","whatsapp","llamar","telefono","dueño","dueña"]],["novi",["quien eres","como te llamas","eres un robot","novi"]]
+];
+function intent(t){ let best = null, sc = 0; INTENTS.forEach(([k, ws]) => { let s = 0; ws.forEach(w => { if ((" " + t + " ").includes(" " + w + " ") || (w.length > 5 && t.includes(w))) s += w.split(" ").length + 1; else if (w.length > 5 && !w.includes(" ")) t.split(" ").forEach(x => { if (x.length > 5 && lev(x, w) <= 1) s += 1; }); }); if (s > sc) { sc = s; best = k; } }); return best; }
+function findProds(t){ const STOP = new Set(["tienen","hay","venden","precio","cuanto","cuesta","vale","a","como","cuanto","el","la","los","las","de","del","un","una","que","y","por","favor","me","quedan","queda","tiene","usted","ustedes","en","para","cual","es"]);
+  const ws = t.split(" ").filter(w => w.length > 2 && !STOP.has(w)); if (!ws.length) return [];
+  return VIS().filter(p => !p.proximo).map(p => { const hay = norm(p.nombre + " " + (p.claves || "")); let s = 0; ws.forEach(w => { const sg = w.replace(/(es|s)$/, ""); if (hay.includes(w)) s += 2; else if (sg.length > 2 && hay.includes(sg)) s += 1.5; else if (w.length > 4 && hay.split(/[ ,]/).some(x => x.length > 4 && lev(x, w) <= 1)) s += 1; }); return {p, s}; }).filter(x => x.s > 0).sort((a, b) => b.s - a.s).slice(0, 4).map(x => x.p); }
+function nvAdd(cls, html){ const m = document.createElement("div"); m.className = "msg " + cls; m.innerHTML = html; $("nvm").appendChild(m); $("nvm").scrollTop = 1e6; return m; }
+function nvBtns(list){ $("nvm").querySelectorAll(".qrb").forEach(q => q.remove()); const d = document.createElement("div"); d.className = "qrb"; d.innerHTML = list.map(b => '<button data-a="nvq" data-v="' + esc(b[1]) + '">' + esc(b[0]) + '</button>').join(""); $("nvm").appendChild(d); $("nvm").scrollTop = 1e6; }
+function nvSay(text, btns){ const t = nvAdd("n", '<span class="tdots"><span></span><span></span><span></span></span>'); setTimeout(() => { t.innerHTML = text; if (btns) nvBtns(btns); $("nvm").scrollTop = 1e6; }, 420 + Math.min(800, text.length * 5)); }
+function prodLine(p){ return "• <b>" + esc(p.nombre) + "</b>: " + usd(p.precio) + " (" + bsF(p.bcv) + ")" + (p.stock <= 0 ? " · ❌ agotado" : p.stock <= p.minimo ? " · quedan " + p.stock : " · ✅ hay"); }
+function nvReply(key, raw){
+  NV.last = Date.now(); const t = norm(raw || "");
+  if (key === "text") { const dg = t.replace(/\D/g, ""); if (dg.length >= 10) return nvReply("cuenta:" + dg);
+    if (/\b(tasa|bcv|dolar)\b/.test(t)) return nvReply("tasa");
+    const it = intent(t), ps = findProds(t);
+    if (ps.length && (!it || it === "buscar" || it === "saludo")) return nvSay((ps[0].stock > 0 ? "¡Sí hay! 🙌\n" : "Te cuento:\n") + ps.map(prodLine).join("\n"), ps.filter(p => p.stock > 0).slice(0, 3).map(p => ["🛍 Agregar " + p.nombre.split(" (")[0].split(" ").slice(0, 3).join(" "), "add:" + p.id]).concat([["🛒 Ver mi pedido","vercart"]]));
+    key = it || "nose"; if (key === "buscar") { const STOPW = ["tienen","hay","venden","precio","cuanto","cuesta","vale","como","del","que","quedan","queda","tiene","ustedes","usted","para","por","favor"], rest = t.split(" ").filter(w => w.length > 2 && !STOPW.includes(w)); if (rest.length) return nvSay("Uy, <b>" + esc(rest.join(" ")) + "</b> no lo tenemos ahorita 😕\nEscríbenos y te decimos si nos llega pronto.", [["💬 Preguntar a la bodega","humano"],["🔎 Buscar otra cosa","buscar"]]); } if (key === "buscar") return nvSay("¿Qué producto buscas? Escríbeme por ejemplo «¿tienen queso?» o «precio del café».", [["📝 Mejor pego mi lista","lista"]]); }
+  if (key.startsWith("add:")) { const p = pById(+key.slice(4)); const n = addItem(p.id, 1, true); renderCart(); renderGrid(); if (n) bump(); return nvSay(n ? "Listo, agregué <b>" + esc(p.nombre) + "</b> a tu pedido 🛍\nLlevas " + usd(sub("")) + "." : "Ya no queda más de ese 😕", [["🛒 Ver mi pedido","vercart"],["🔎 Buscar otra cosa","buscar"]]); }
+  if (key.startsWith("cuenta:")) { refresh(); const c = FIADO.cuenta(D.orders, key.slice(7), D.clientes); if (!c || !c.habilitado) return nvSay("Ese teléfono no tiene cuenta de fiado 🤔 Si eres de la casa, pídela en la bodega.", [["💬 Hablar con la bodega","humano"]]);
+    showAcct(key.slice(7)); $("acQ").value = key.slice(7);
+    return nvSay("📒 <b>" + esc(c.cliente) + "</b>\nDebes: <b>" + usd(c.saldo) + "</b> (" + bsF(c.saldo) + ")" + (c.porAprobar ? "\nPor aprobar: " + usd(c.porAprobar) : "") + "\nCupo disponible: " + usd(c.disp) + (c.vencido && c.saldo > 0 ? "\n⚠️ Tienes un fiado con más de " + FIADO.DIAS + " días." : "") + (c.bloqueado ? "\n⏸ Tu fiado está en pausa." : ""), [["👀 Ver mi cuenta","vercuenta"],["💸 Cómo abonar","abonar"]]); }
+  const R = {
+    inicio:() => nvSay("¿En qué te ayudo?", MENU_BTNS),
+    saludo:() => nvSay("¡Hola, mi vecino! 👋 Soy Novi, de " + esc(C.negocio) + ". Pregúntame si tenemos algo, pásame tu lista o revisa tu fiado.", MENU_BTNS),
+    gracias:() => nvSay("¡Amén y a la orden! 💜", [["🏠 Inicio","inicio"]]),
+    fiado:() => nvSay("📒 Para ver cuánto debes, escríbeme tu <b>teléfono</b> (ej. 04145510001).\nSi no tienes cuenta, pídela en la bodega: te damos un cupo y " + FIADO.DIAS + " días para pagar."),
+    vercuenta:() => { go("#fiado"); return nvSay("Te llevé a tu cuenta 👇", [["🏠 Inicio","inicio"]]); },
+    abonar:() => nvSay("💸 Abona por <b>Pago Móvil</b>: Banco " + esc(NEG.pm.banco) + " · Tel " + esc(NEG.pm.tel) + " · RIF " + esc(NEG.pm.rif) + ".\nLuego mándanos el comprobante por WhatsApp y lo anotamos.", [["💬 Enviar comprobante","humano"]]),
+    lista:() => { go("#lista"); setTimeout(() => $("lsT").focus(), 600); return nvSay("Pega o escribe tu lista ahí 📝 (ej. «2 harina, café, 6 maltas») y yo busco cada cosa.", [["🏠 Inicio","inicio"]]); },
+    vercart:() => { $("drawer").classList.add("open"); renderCart(); return nvSay("Ahí está tu pedido 🛍", [["🏠 Inicio","inicio"]]); },
+    delivery:() => nvSay("🛵 Llevamos a:\n" + NEG.zonas.map(z => "• " + esc(z[0]) + ": " + usd(z[1])).join("\n") + "\nSe le paga al motorizado al recibir.", [["🛒 Hacer pedido","vercart"]]),
+    horario:() => nvSay("🕒 Lunes a sábado: 7:00 am – 9:00 pm\nDomingo: 8:00 am – 2:00 pm\n\n" + (openNow() ? "Ahora estamos <b>abiertos</b> 🙌" : "Ahora estamos cerrados. Abrimos " + abreTxt() + ", pero puedes dejar tu pedido."), [["🛵 Delivery","delivery"]]),
+    ubicacion:() => nvSay("📍 " + NEG.direccion, [["🕒 Horario","horario"]]),
+    tasa:() => { const h = P.find(p => p.arte === "harina"); return nvSay("💱 Tasa BCV de hoy: <b>Bs. " + Number(C.tasa).toLocaleString("es-VE", {minimumFractionDigits:2}) + "</b>\nEjemplo: la harina sale en " + usd(h.precio) + " o " + bsF(h.bcv) + ".", [["💳 Pagos","pagos"]]); },
+    pagos:() => nvSay("💳 Aceptamos: " + (C.pagos || []).join(", ") + ".\nY si eres de la casa: 📒 fiado.", [["📒 Mi fiado","fiado"]]),
+    navidad:() => nvSay("🎄 La cesta navideña es por encargo para diciembre. Escríbenos y te apartamos la tuya.", [["💬 Encargar","humano"]]),
+    humano:() => nvSay("Te comunico con la bodega 💬\n<a href=\"" + esc(waLink("Hola " + C.negocio + ", vengo del asistente de la web.")) + "\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--ac);font-weight:700\">Abrir WhatsApp →</a>", [["🏠 Inicio","inicio"]]),
+    novi:() => nvSay("Soy <b>Novi</b> 🤖, el asistente de " + esc(C.negocio) + ". Hoy vengo con mi bolsita de mercado 🛍.", MENU_BTNS.slice(0, 4)),
+    nose:() => nvSay("Mmm, eso no lo entendí 🤔 Si buscas un producto, escríbeme su nombre (ej. «queso»). O mira:", MENU_BTNS)
+  };
+  (R[key] || R.nose)();
+}
+function buildNovi(){
+  const col = getComputedStyle(document.documentElement).getPropertyValue("--ac2").trim();
+  $("novi").innerHTML = '<div class="bub" data-a="novi">¿Qué te hace falta? 🛍</div><button class="fab" data-a="novi" aria-label="Abrir a Novi">' + NoviAvatar.svg({color:col, rubro:RUBRO, size:60}) + '<span class="dot"></span></button>' +
+    '<div class="box" role="dialog" aria-label="Novi"><div class="nvh">' + NoviAvatar.svg({color:"#ffffff", rubro:RUBRO, size:44}) + '<div><b>Novi</b><small>Asistente de ' + esc(C.negocio) + ' · en línea</small></div><button class="x" data-a="novi" aria-label="Cerrar">✕</button></div><div class="nvm" id="nvm"></div><form class="nvi" id="nvf"><input id="nvin" placeholder="Ej. ¿tienen queso?" autocomplete="off"><button aria-label="Enviar">➤</button></form></div>';
+  $("nvf").addEventListener("submit", e => { e.preventDefault(); const v = $("nvin").value.trim(); if (!v) return; nvAdd("u", esc(v)); $("nvin").value = ""; nvReply("text", v); });
+}
+function toggleNovi(on){ NV.open = on === undefined ? !NV.open : on; $("novi").classList.toggle("open", NV.open);
+  if (NV.open) { if (Date.now() - NV.last > 5 * 60e3 || !$("nvm").children.length) { $("nvm").innerHTML = ""; nvReply("saludo"); } NV.last = Date.now(); setTimeout(() => innerWidth > 700 && $("nvin").focus(), 300); } }
+setInterval(() => { if (Date.now() - NV.last > 5 * 60e3 && $("nvm") && $("nvm").children.length > 2) { $("nvm").innerHTML = ""; if (NV.open) nvReply("saludo"); } }, 30e3);
+
+/* ================= EFECTOS ================= */
+function confetti(){ const cv = $("confetti"), x = cv.getContext("2d"); cv.width = innerWidth; cv.height = innerHeight; const ps = Array.from({length:110}, () => ({x:innerWidth / 2, y:innerHeight * .4, vx:(Math.random() - .5) * 16, vy:Math.random() * -14 - 4, s:Math.random() * 8 + 4, c:["#ffb627", "#9b7bff", "#2ee59d", "#fff"][Math.floor(Math.random() * 4)], r:Math.random() * 6}));
+  let f = 0; (function a(){ x.clearRect(0, 0, cv.width, cv.height); ps.forEach(p => { p.x += p.vx; p.y += p.vy; p.vy += .45; p.r += .1; x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.fillStyle = p.c; x.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); x.restore(); }); if (++f < 140) requestAnimationFrame(a); else x.clearRect(0, 0, cv.width, cv.height); })(); }
+let io; function observe(){ io = io || new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.12}); document.querySelectorAll(".rv:not(.in)").forEach(el => io.observe(el)); }
+const go = h => { const el = document.querySelector(h); if (el) el.scrollIntoView({behavior:"smooth"}); };
+
+/* ================= EVENTOS ================= */
+document.addEventListener("click", e => {
+  const el = e.target.closest("[data-a]"); if (!el) return; const a = el.dataset.a, v = el.dataset.v, id = +el.dataset.id;
+  const A = {
+    novi:() => toggleNovi(),
+    cat:() => { cat = v; renderCats(); renderGrid(); },
+    add:() => { addItem(id, 1); renderCart(); renderGrid(); },
+    q:() => { const l = cart.find(x => x.id === id), p = pById(id); if (!l) { addItem(id, 1); } else { if (+v > 0 && p && l.q >= p.stock) toast("No hay más stock de " + p.nombre); else l.q += +v; if (l.q <= 0) cart = cart.filter(x => x !== l); saveCart(); } renderCart(); renderGrid(); },
+    cart:() => { $("drawer").classList.add("open"); renderCart(); }, cartX:() => $("drawer").classList.remove("open"),
+    ckGo:() => { ck.step = "data"; renderCart(); }, back:() => { readCk(); ck.step = "cart"; renderCart(); },
+    ent:() => { readCk(); ck.ent = v; renderCart(); }, pago:() => { readCk(); ck.pago = v; renderCart(); }, confirm:placeOrder,
+    cartReset:() => { ck.step = "cart"; $("drawer").classList.remove("open"); renderCart(); },
+    lsGo:renderLista, lsEj:() => { $("lsT").value = "2 harina\n1 kilo de arroz\ncafé\nqueso blanco\n6 maltas\npapel higiénico\naguacate"; renderLista(); },
+    lsAdd:() => { if (!lastLista) return; let n = 0; lastLista.ok.forEach(x => n += addItem(x.p.id, x.q, true)); renderCart(); renderGrid(); bump(); toast(n ? "🛍 " + n + " productos agregados a tu pedido" : "No había stock de lo que pediste"); if (n) { $("drawer").classList.add("open"); } },
+    nvq:() => { nvAdd("u", esc(el.textContent)); el.parentNode.remove(); nvReply(v); },
+    jb:() => { const l = document.createElement("a"); l.href = "https://jbnovatec.github.io/planes/"; l.target = "_blank"; l.rel = "noopener"; l.click(); }
+  };
+  if (A[a]) { e.preventDefault(); A[a](); }
+});
+$("q").addEventListener("input", e => { q = e.target.value; renderGrid(); });
+$("acF").addEventListener("submit", e => { e.preventDefault(); showAcct($("acQ").value); });
+document.addEventListener("change", e => { if (e.target.id === "cZona") { ck.zona = e.target.value; renderCart(); } });
+document.addEventListener("input", e => { if (e.target.id === "cTel" && ck.pago === "Fiado") { clearTimeout(e.target._t); e.target._t = setTimeout(() => { readCk(); const pos = e.target.selectionStart; renderCart(); const t2 = $("cTel"); if (t2) { t2.focus(); t2.setSelectionRange(pos, pos); } }, 500); } });
+$("burgerBtn").onclick = () => $("links").classList.toggle("open"); $("links").onclick = () => $("links").classList.remove("open");
+addEventListener("scroll", () => $("nav").classList.toggle("solid", scrollY > 40), {passive:true});
+addEventListener("keydown", e => { if (e.key === "Escape") { if (NV.open) toggleNovi(false); $("drawer").classList.remove("open"); } });
+addEventListener("storage", e => { if (e.key === DB_DEMO.LSK || e.key === FIADO.K) { refresh(); renderGrid(); } });
+setInterval(() => { const m = 3 + Math.floor(Math.random() * 20); $("tk2").innerHTML = "🛵 Último pedido: <b>hace " + m + " min</b>"; }, 9000);
+
+/* ================= INICIO ================= */
+(function(){
+  if (/github\.io|workers\.dev|claudeusercontent|claude\.ai|localhost|127\.0\.0\.1|^$/.test(location.hostname) || location.protocol === "file:") document.body.classList.add("hasdemo");
+  renderInfo(); renderShelf(); renderCats(); renderGrid(); renderCart(); buildNovi();
+  setTimeout(() => { $("loader").classList.add("out"); observe(); const b = document.querySelector("#novi .bub"); if (b) setTimeout(() => { b.style.transition = "opacity .5s"; b.style.opacity = 0; setTimeout(() => b.remove(), 500); }, 7500); }, 900);
+})();
+</script>
+</body>
+</html>

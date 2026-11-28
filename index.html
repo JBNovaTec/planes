@@ -155,6 +155,17 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 24px 110px}
 @keyframes confe{to{top:105vh;transform:rotate(720deg) translateX(40px)}}
 .bandBtn{display:inline-block;margin-top:18px;background:#fff;color:#3730A3;padding:12px 20px;border-radius:10px;font-weight:700;text-decoration:none}
 @media (max-width:600px){.noviChat{right:12px;bottom:12px;height:calc(100vh - 24px)}}
+/* Demos en Novi */
+.ncMsg.card{padding:0;overflow:hidden;max-width:92%;flex-shrink:0}
+.dCard img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;background:#0F1535}
+.dCard .dIn{padding:10px 13px 12px}
+.dCard .dTag{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#4F46E5}
+.dCard b.dN{display:block;font-family:'Space Grotesk',sans-serif;font-size:16px;margin:2px 0 4px}
+.dCard p{margin:0 0 9px;font-size:13px;color:#4B5563;line-height:1.45}
+.dCard .dBt{display:flex;gap:6px;flex-wrap:wrap}
+.dCard .dBt a{flex:1 1 auto;text-align:center;text-decoration:none;font-size:13px;font-weight:700;padding:8px 10px;border-radius:10px;background:#4F46E5;color:#fff}
+.dCard .dBt a.alt{background:#EEF2FF;color:#3730A3}
+.dCard small{display:block;margin-top:7px;font-size:11px;color:#9CA3AF}
 </style>
 </head>
 <body>
@@ -185,6 +196,7 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 24px 110px}
 <a class="btn" href="#web">Ver planes de web</a>
 <a class="btn" href="#combos">Ver combos</a>
 <a class="btn" href="#" data-novi="reco">🤖 Pregúntale a Novi</a>
+<a class="btn" href="#" data-novi="demos">👀 Ver demos</a>
 </div>
 </div>
 <div class="heroNovi">
@@ -379,7 +391,7 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 24px 110px}
 <li>Atiende a tus clientes en la web a cualquier hora</li>
 <li>Habla como venezolano, claro y con energía</li>
 </ul>
-<a class="bandBtn" href="#" data-novi="">💬 Hablar con Novi ahora</a>
+<a class="bandBtn" href="#" data-novi="">💬 Hablar con Novi ahora</a> <a class="bandBtn" href="#" data-novi="demos">👀 Pídele una demo</a>
 </div>
 </section>
 
@@ -501,6 +513,20 @@ var P={
   f:'Panel Pro + Tienda Pro, con Novi en los dos',
   w:'Es lo más completo. Te lo recomiendo si tienes equipo o sucursales y quieres vender en línea 24/7 con todo conectado. Ahorras $25 frente a comprarlos por separado sin oferta.'}
 };
+var DEMOS={
+ pizzeria:{n:'Forno Nero',r:'Pizzería',e:'🍕',k:['pizza','pizzeria'],d:'Arma tu pizza por mitades, combos, reserva de mesa y pedido directo al WhatsApp.'},
+ comida:{n:'Chamo Burger & Dogs',r:'Comida rápida',e:'🍔',f:'comida-rapida',k:['comida rapida','hamburgues','burger','perro caliente','perros','arepera','empanada','comida','food truck','delivery de comida'],d:'Arma tu burger, combos y delivery por zonas. En el panel ves los pedidos entrar en vivo.'},
+ restaurante:{n:'Casa Ávila',r:'Restaurante',e:'🍽️',f:'restaurante',k:['restaurant','restaurante','cocina','comida venezolana','local de comida'],d:'Carta de autor, experiencias y reservas de mesa que llegan al panel.'},
+ barberia:{n:'Navaja Club',r:'Barbería',e:'💈',f:'barberia',k:['barber','peluqueria','salon','manicur','unas','estetica','spa'],d:'Reserva de turnos por barbero y servicio, tienda de productos y agenda en el panel.'},
+ consultorio:{n:'Centro Médico Aurora',r:'Consultorio',e:'🩺',f:'consultorio',k:['consultorio','medico','doctor','clinica','odontolog','dentista','psicolog','nutricion','salud','especialista'],d:'Citas en línea por especialidad y doctor, con la agenda del día en el panel.'},
+ gym:{n:'Forja Fitness Club',r:'Gimnasio',e:'🏋️',f:'gym',k:['gym','gimnasio','crossfit','fitness','entrenador','academia','escuela de baile','membresia'],d:'Planes, inscripción con pase QR, clases y aforo. El panel avisa quién vence y cobra renovaciones.'},
+ bodega:{n:'Bodega La Bendición',r:'Bodega',e:'🛒',f:'bodega',k:['bodega','abasto','kiosco','mini market','minimarket','charcuteria','viveres','fiado'],d:'Lista rápida, catálogo con precios en $ y Bs, y fiado con cupo por cliente controlado desde el panel.'},
+ tienda:{n:'Boutique Luna',r:'Tienda de ropa',e:'👗',f:'tienda',k:['ropa','boutique','zapateria','calzado','tienda','cosmetico','perfumeria','accesorios','repuesto','ferreteria','libreria'],d:'Catálogo con categorías, carrito y pedido por WhatsApp, conectado al inventario del panel.'}
+};
+DEMOS.pizzeria.f='pizzeria';
+function demoCard(k){var x=DEMOS[k],b='demos/'+x.f+'/';
+ return '<div class="dCard"><img src="demos/img/'+x.f+'.jpg" alt="Vista de la demo '+x.n+'" width="640" height="400"><div class="dIn"><span class="dTag">'+x.e+' Demo · '+x.r+'</span><b class="dN">'+x.n+'</b><p>'+x.d+'</p><div class="dBt"><a href="'+b+'index.html" target="_blank" rel="noopener">🌐 Ver la web</a><a class="alt" href="'+b+(x.f==='tienda'?'index.html#panel':'panel/index.html#panel')+'" target="_blank" rel="noopener">📊 Ver el panel</a></div><small>Negocio de ejemplo con datos inventados. Tu sistema va con tu logo, tus colores y tus productos.</small></div></div>'}
+function demoFor(t){var best=null,bl=0;for(var k in DEMOS)DEMOS[k].k.forEach(function(w){if(t.indexOf(' '+w)>=0&&w.length>bl){bl=w.length;best=k}});return best}
 var COMBO={1:'arranque',2:'crecimiento',3:'protal'};
 function plan(k){var x=P[k];
  return '<b>'+x.n+'</b> 💙<br>💰 Instalación: <b>$'+x.p+'</b> <s>$'+x.o+'</s> (precio de Navidad)<br>🔧 Mantenimiento: <b>$'+x.m+'</b> cada 2 meses'+(x.mo?' <s>$'+x.mo+'</s>':'')+
@@ -530,10 +556,10 @@ var I=[
  a:'Un ejemplo 🍕: tienes una pizzería. Cada vez que vendes, la registras en el panel en segundos. El panel descuenta del inventario, te calcula el monto en $ y Bs, y en la noche te muestra cuánto vendiste, cuánto ganaste y qué pizza se vendió más. Si se te está acabando algo, te avisa.<br>Con la web, tus clientes ven el menú, arman su pedido y te lo mandan ya escrito a tu WhatsApp.<br>💈 En una barbería: cada barbero tiene su agenda, registras las citas y cobros, y sabes cuánto produjo cada uno.'},
 {id:'rubros',t:'¿Sirve para mi negocio?',k:['mi negocio','sirve para','bodega','abasto','kiosco','ropa','comida','restaurant','pizzeria','hamburgues','arepera','repuesto','ferreteria','farmacia','panaderia','licoreria','emprend','zapateria','cosmetico','perfumeria','libreria','floristeria','dulceria','charcuteria','carniceria','tipo de negocio','cualquier negocio'],
  a:'¡Sí! Nuestros sistemas se adaptan a casi cualquier negocio 💪:<br>🛒 Bodegas, abastos y kioscos<br>👗 Tiendas de ropa, repuestos, cosméticos y más<br>🍕 Comida: pizzerías, hamburgueserías, areperas<br>💈 Con citas: barberías, manicuristas, consultorios<br>Lo armamos con tus productos, tus precios y tu forma de trabajar.',
- o:[['🎯 Recomiéndame un plan','reco'],['💡 Dame un ejemplo','ejemplo']]},
+ o:[['👀 Ver demos','demos'],['🎯 Recomiéndame un plan','reco'],['💡 Dame un ejemplo','ejemplo']]},
 {id:'turnos',t:'Versión Turnos (citas)',k:['turno','cita','agenda','reserva','barber','manicur','unas','peluqueria','salon','consultorio','medico','doctor','odontolog','dentista','spa','estetica','psicolog','nutricion','profesional'],
  a:'Para negocios con citas tenemos la <b>versión Turnos</b> 📅: una agenda por profesional donde registras citas, servicios y cobros.<br>• Desde el <b>Panel Inicio</b>: registro de citas y reporte del día.<br>• Desde el <b>Panel Negocio</b>: recordatorios de citas y cobros por WhatsApp.<br>• Con el <b>Panel Pro</b>: varias agendas y un usuario por profesional.<br>• Con la <b>Tienda Pro</b>: tus clientes reservan en línea.<br>Sirve para barberías, manicuristas, consultorios y más.',
- o:[['🎯 Recomiéndame un plan','reco'],['💰 Ver precios','precios']]},
+ o:[['💈 Demo barbería',function(){return 'demo:barberia'}],['🩺 Demo consultorio',function(){return 'demo:consultorio'}],['🎯 Recomiéndame un plan','reco'],['💰 Ver precios','precios']]},
 {id:'precios',t:'Precios',k:['precio','cuanto','cuesta','costo','vale','tarifa','planes','plan','lista','presupuesto','cotiza'],
  a:'🎄 Precios de Navidad (instalación, pago único) + mantenimiento cada 2 meses:<br><br><b>🖥️ Paneles</b><br>• Inicio: <b>$20</b> <s>$25</s> + $5<br>• Negocio: <b>$28</b> <s>$35</s> + $7<br>• Pro: <b>$36</b> <s>$45</s> + $10<br><br><b>🌐 Webs</b><br>• Presencia: <b>$16</b> <s>$20</s> + $5<br>• Catálogo: <b>$24</b> <s>$30</s> + $7<br>• Tienda Pro: <b>$32</b> <s>$40</s> + $10<br><br><b>🎁 Combos panel + web</b><br>• Arranque: <b>$32</b> <s>$40</s> + $6<br>• Crecimiento: <b>$44</b> <s>$55</s> + $8<br>• Pro Total: <b>$60</b> <s>$75</s> + $10<br><br>Puedes pagar en $ o en Bs a tasa BCV.',
  o:[['🎯 ¿Cuál me conviene?','reco'],['🎁 Ver combos','combos'],['🔧 ¿Qué es el mantenimiento?','mant']]},
@@ -579,9 +605,7 @@ var I=[
 {id:'soporte',t:'Soporte',k:['soporte','ayuda','problema','falla','error','horario','atienden','24','fin de semana','domingo'],
  a:'Nuestro soporte por WhatsApp es <b>24/7</b> 💬. Si tienes un problema o una duda, nos escribes y te ayudamos.',
  o:[['💬 Escribir por WhatsApp',{url:wa('Hola, necesito ayuda con mi sistema JB Nova')}]]},
-{id:'demo',t:'Demo',k:['demo','prueba gratis','probar','muestra','ver como es','ver el sistema','capturas','fotos del sistema'],w:2,
- a:'Escríbenos por WhatsApp y te explicamos cómo funciona el sistema con tu tipo de negocio 🎥.',
- o:[['💬 Escribir por WhatsApp',{url:wa('Hola, quiero saber cómo funciona el sistema para mi negocio')}]]},
+{id:'demo',t:'Ver demos',k:['demo','demos','prueba gratis','probar','muestra','ejemplos','ver como es','ver el sistema','capturas','fotos del sistema','como se ve','quiero ver'],w:2,go:'demos'},
 {id:'inventario',t:'Inventario',k:['inventario','stock','existencia','mercancia','productos','se me acaba'],w:2,
  a:'📦 <b>Inventario</b>: desde el Panel Inicio cargas tus productos con fotos y el sistema descuenta cada venta. Desde el Panel Negocio te avisa cuando hay stock bajo y te muestra lo más vendido. Con la Tienda Pro, tu web muestra el inventario en vivo.'},
 {id:'caja',t:'Caja',k:['caja','cierre','cuadre','cuadrar','efectivo','vuelto'],w:2,
@@ -608,7 +632,7 @@ var I=[
 {id:'saludo',t:'Saludo',k:['hola','buenas','buenos dias','buenas tardes','buenas noches','saludos','hey','epa'],w:0.5,
  a:'¡Hola! Soy Novi 🤖. ¿En qué te puedo ayudar?'}
 ];
-return {WA:WA,wa:wa,P:P,COMBO:COMBO,plan:plan,I:I};
+return {WA:WA,wa:wa,P:P,COMBO:COMBO,plan:plan,I:I,DEMOS:DEMOS,demoCard:demoCard,demoFor:demoFor};
 })();
 if(typeof module!=='undefined')module.exports=NOVI_KB;
 
@@ -616,7 +640,7 @@ if(typeof module!=='undefined')module.exports=NOVI_KB;
 var KB=NOVI_KB,P=KB.P;
 var box=document.getElementById('noviChat'),body=document.getElementById('ncBody'),chipsEl=document.getElementById('ncChips'),form=document.getElementById('ncForm'),input=document.getElementById('ncInput');
 var last=Date.now(),started=false,busy=0,R={};
-var MENU=[['🎯 Recomiéndame un plan','reco'],['💰 Precios','precios'],['⚙️ ¿Cómo funciona?','como'],['🖥️ ¿Para qué sirve?','panel'],['⏱️ Tiempo de entrega','tiempo'],['🔧 Mantenimiento','mant'],['💬 WhatsApp',{url:KB.wa('Hola, quiero información de los planes de JB Nova')}]];
+var MENU=[['👀 Ver demos','demos'],['🎯 Recomiéndame un plan','reco'],['💰 Precios','precios'],['⚙️ ¿Cómo funciona?','como'],['🖥️ ¿Para qué sirve?','panel'],['⏱️ Tiempo de entrega','tiempo'],['🔧 Mantenimiento','mant'],['💬 WhatsApp',{url:KB.wa('Hola, quiero información de los planes de JB Nova')}]];
 var MORE=[['🎯 Recomiéndame un plan','reco'],['📋 Ver opciones','menu'],['💬 WhatsApp',{url:KB.wa('Hola, quiero información de los planes de JB Nova')}]];
 
 function norm(s){return (' '+s+' ').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9% ]/g,' ').replace(/\s+/g,' ')}
@@ -637,14 +661,23 @@ function act(a,label){last=Date.now();
  if(label)add(label.replace(/</g,'&lt;'),'me');
  if(a==='menu')return say('Pregúntame lo que quieras o elige una opción 👇',MENU);
  if(a==='reco')return reco(0);
- if(typeof a==='function')return a();
+ if(a==='demos')return demos();
+ if(typeof a==='function'){var r=a();if(typeof r==='string'&&r.indexOf('demo:')===0)return showDemo(r.slice(5));return}
  var it=find(a);if(it)answer(it)}
-function answer(it){if(it.go==='reco')return reco(0);
+function answer(it){if(it.go==='reco')return reco(0);if(it.go==='demos')return demos();
  var h=typeof it.a==='function'?it.a():it.a,o=typeof it.o==='function'?it.o():it.o;say(h,o||MORE)}
 
-function ask(text){last=Date.now();add(text.replace(/</g,'&lt;'),'me');var it=match(text);
+function ask(text){last=Date.now();add(text.replace(/</g,'&lt;'),'me');var it=match(text),dk=KB.demoFor(norm(text));
+ if(dk&&(!it||it.id==='demo'||/\b(demo|demos|ver|ejemplo|muestra|como se ve|ensena|mira)\b/.test(norm(text))))return showDemo(dk);
  if(it)answer(it);
  else say('Esa no me la sé todavía 😅, pero el equipo de JB Nova te responde por WhatsApp. También puedes preguntarme por precios, planes, cómo funciona o cuánto tarda.',MENU)}
+
+/* Demos */
+function demoChips(){var o=[];for(var k in KB.DEMOS)(function(k){var x=KB.DEMOS[k];o.push([x.e+' '+x.r,function(){showDemo(k)}])})(k);return o}
+function demos(){say('¡Claro! 👀 Tengo una demo completa por tipo de negocio: la <b>web</b> que ven tus clientes y el <b>panel</b> que manejas tú. Todo funciona con datos de ejemplo.<br><br><b>¿Qué negocio tienes?</b>',demoChips().concat([['🤷 Otro tipo de negocio',function(){say('Elige la demo que más se parezca a tu negocio y te imaginas el resto 😉. Igual el sistema se arma con tus productos y tu forma de trabajar.<br>Si quieres, cuéntale al equipo qué vendes y te muestran cómo quedaría.',demoChips().concat([['💬 Contarle al equipo',{url:KB.wa('Hola, vi las demos de JB Nova y quiero saber cómo quedaría para mi negocio')}]]))}]]))}
+function showDemo(k){var x=KB.DEMOS[k];busy++;setChips([]);var t=add('<span class="dots"><i></i><i></i><i></i></span>','bot typing');
+ setTimeout(function(){t.remove();add('Mira la demo de <b>'+x.r.toLowerCase()+'</b> '+x.e+'. Ábrela y juega con ella: haz un pedido o una reserva en la web y míralo llegar al panel.');var cd=add(KB.demoCard(k),'bot card'),im=cd.querySelector('img');if(im)im.onload=scroll;busy--;
+  setChips([['✅ Quiero uno así',{url:KB.wa('Hola, vi la demo de '+x.r.toLowerCase()+' ('+x.n+') y quiero un sistema así para mi negocio')}],['👀 Ver otra demo','demos'],['🎯 ¿Qué plan necesito?','reco'],['💰 Precios','precios']])},900)}
 
 /* Recomendador */
 function reco(step){
@@ -687,8 +720,9 @@ function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)re
 
 function greet(){started=true;last=Date.now();say('¡Hola! Soy <b>Novi</b> 🤖, el asistente de JB Nova.<br>Te ayudo a elegir tu plan o respondo tus dudas sobre nuestros sistemas. ¿En qué te puedo ayudar?',MENU)}
 function open(a){box.classList.add('on');document.getElementById('noviFab').classList.add('hid');
- if(!started){greet();if(a==='reco')setTimeout(function(){act('reco','🎯 Recomiéndame un plan')},1400)}
- else if(a)act(a,a==='reco'?'🎯 Recomiéndame un plan':null);
+ var L={reco:'🎯 Recomiéndame un plan',demos:'👀 Ver demos'};
+ if(!started){greet();if(L[a])setTimeout(function(){act(a,L[a])},1400)}
+ else if(a)act(a,L[a]||null);
  setTimeout(function(){if(innerWidth>600)input.focus()},300)}
 function close(){box.classList.remove('on');document.getElementById('noviFab').classList.remove('hid')}
 function reset(){body.innerHTML='';setChips([]);started=false;if(box.classList.contains('on'))greet()}
