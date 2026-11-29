@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>JB Nova – Planes y precios | 20% OFF en Navidad</title>
-<meta name="description" content="Paneles de ventas, inventario y turnos, y páginas web para negocios en Venezuela. 20% de descuento todo diciembre.">
+<meta name="description" content="Paneles de ventas, inventario y turnos, y páginas web para negocios de Venezuela y Argentina. 20% de descuento todo diciembre.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -26,7 +26,11 @@ header{background:radial-gradient(ellipse at 75% 30%,#27307A 0%,var(--navy) 60%)
 .snow i{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.7;animation:fall linear infinite}
 @keyframes fall{to{transform:translateY(720px) translateX(30px)}}
 .wrap{max-width:1120px;margin:0 auto;position:relative;z-index:1}
-.top{display:flex;align-items:center;gap:14px}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.pais{margin-left:auto;display:flex;gap:4px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:4px}
+.pais button{border:0;background:transparent;color:#fff;font:600 14px Inter,system-ui,sans-serif;padding:7px 12px;border-radius:999px;cursor:pointer;display:flex;align-items:center;gap:6px}
+.pais button[aria-pressed=true]{background:#fff;color:#1E1B4B}
+@media(max-width:520px){.pais span{display:none}.pais button{font-size:18px;padding:5px 10px}}
 .logo{width:58px;height:58px;flex:none}
 .logo .glow{animation:glow 2.6s ease-in-out infinite;transform-origin:32px 32px}
 .logo .orbit{animation:spin 9s linear infinite;transform-origin:32px 32px}
@@ -184,13 +188,14 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 24px 110px}
 <path class="star" d="M32 10 L36.5 27.5 L54 32 L36.5 36.5 L32 54 L27.5 36.5 L10 32 L27.5 27.5Z" fill="#fff"/>
 </svg>
 <div class="brand">JB NOVA<span>DIGITAL SOLUTIONS</span></div>
+<div class="pais" role="group" aria-label="Elige tu país"><button type="button" data-pais="ve" aria-pressed="true">🇻🇪 <span>Venezuela</span></button><button type="button" data-pais="ar" aria-pressed="false">🇦🇷 <span>Argentina</span></button></div>
 </div>
 
 <div class="heroGrid">
 <div class="heroText">
 <div class="xmas"><svg width="16" height="16" aria-hidden="true"><use href="#gift"/></svg>OFERTA DE NAVIDAD · 20% OFF</div>
 <h1>Tu negocio con sistema propio, <em>a precio de Navidad</em></h1>
-<p class="lead">Paneles de ventas, inventario y turnos, y páginas web para negocios en Venezuela. Pagas una sola vez la instalación y el mantenimiento cada 2 meses. El sistema es tuyo.</p>
+<p class="lead">Paneles de ventas, inventario y turnos, y páginas web para tu negocio, en Venezuela y Argentina. Pagas una sola vez la instalación y el mantenimiento cada 2 meses. El sistema es tuyo.</p>
 <div class="btns">
 <a class="btn main" href="#panel">Ver planes de panel</a>
 <a class="btn" href="#web">Ver planes de web</a>
@@ -243,8 +248,8 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 24px 110px}
 <div class="name">Panel Inicio</div>
 <div class="desc">Deja el cuaderno y lleva las cuentas claras desde el primer día.</div>
 <div class="ideal">Ideal para: bodegas, kioscos y emprendedores que empiezan.</div>
-<div class="priceRow"><span class="price">$20</span><span class="old">$25</span><small>pago único</small></div>
-<div class="maint">+ $5 de mantenimiento cada 2 meses</div>
+<div class="priceRow"><span class="price" data-pk="inicio">$20</span><span class="old" data-ok="inicio">$25</span><small>pago único</small></div>
+<div class="maint">+ <span data-mk="inicio">$5</span> de mantenimiento cada 2 meses</div>
 <ul>
 <li class="star"><svg width="18" height="18" aria-hidden="true"><use href="#ok"/></svg>Instalación y capacitación incluidas</li>
 <li><svg width="18" height="18" aria-hidden="true"><use href="#ok"/></svg>Funciona en computadora y celular</li>
@@ -255,15 +260,15 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 24px 110px}
 <li><svg width="18" height="18" aria-hidden="true"><use href="#ok"/></svg>Tu logo y tus colores</li>
 <li><svg width="18" height="18" aria-hidden="true"><use href="#ok"/></svg>Soporte por WhatsApp</li>
 </ul>
-<a class="cardBtn" href="https://wa.me/584245760145?text=Hola%2C%20quiero%20el%20Panel%20Inicio%20con%20la%20oferta%20de%20Navidad">Lo quiero</a>
+<a class="cardBtn" data-wa href="https://wa.me/584245760145?text=Hola%2C%20quiero%20el%20Panel%20Inicio%20con%20la%20oferta%20de%20Navidad">Lo quiero</a>
 </div>
 <div class="card feat">
 <div class="tags"><span class="tag">MÁS ELEGIDO</span><span class="off">-20% NAVIDAD</span></div>
 <div class="name">Panel Negocio</div>
 <div class="desc">Para negocios con movimiento diario que quieren control total.</div>
 <div class="ideal">Ideal para: abastos, tiendas, barberías y consultorios.</div>
-<div class="priceRow"><span class="price">$28</span><span class="old">$35</span><small>pago único</small></div>
-<div class="maint">+ $7 de mantenimiento cada 2 meses</div>
+<div class="priceRow"><span class="price" data-pk="negocio">$28</span><span class="old" data-ok="negocio">$35</span><small>pago único</small></div>
+<div class="maint">+ <span data-mk="negocio">$7</span> de mantenimiento cada 2 meses</div>
 <ul>
 <li><svg width="18" height="18" aria-hidden="true"><use href="#ok"/></svg>Todo lo del Panel Inicio</li>
 <li class="star"><svg width="18" height="18" aria-hidden="true"><use href="#ok"/></svg>Gráficos de ventas y ganancias</li>
@@ -275,15 +280,15 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 24px 110px}
 <li><svg width="18" height="18" aria-hidden="true"><use href="#ok"/></svg>Reportes semanales y mensuales automáticos</li>
 <li><svg width="18" height="18" aria-hidden="true"><use href="#ok"/></svg>Hasta 3 usuarios</li>
 </ul>
-<a class="cardBtn" href="https://wa.me/584245760145?text=Hola%2C%20quiero%20el%20Panel%20Negocio%20con%20la%20oferta%20de%20Navidad">Lo quiero</a>
+<a class="cardBtn" data-wa href="https://wa.me/584245760145?text=Hola%2C%20quiero%20el%20Panel%20Negocio%20con%20la%20oferta%20de%20Navidad">Lo quiero</a>
 </div>
 <div class="card">
 <div class="tags"><span class="off">-20% NAVIDAD</span></div>
 <div class="name">Panel Pro</div>
 <div class="desc">Para negocios con equipo, varias sedes o muchos profesionales.</div>
 <div class="ideal">Ideal para: negocios con empleados, sucursales o varias agendas.</div>
-<div class="priceRow"><span class="price">$36</span><span class="old">$45</span><small>pago único</small></div>
-<div class="maint">+ $10 de mantenimiento cada 2 meses</div>
+<div class="priceRow"><span class="price" data-pk="pro">$36</span><span class="old" data-ok="pro">$45</span><small>pago único</small></div>
+<div class="maint">+ <span data-mk="pro">$10</span> de mantenimiento cada 2 meses</div>
 <ul>
 <li><svg width="18" height="18" aria-hidden="true"><use href="#ok"/></svg>Todo lo del Panel Negocio</li>
 <li class="star"><svg width="18" height="18" aria-hidden="true"><use href="#ok"/></svg>Novi, tu asistente virtual en el panel</li>
@@ -295,7 +300,7 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 24px 110px}
 <li><svg width="18" height="18" aria-hidden="true"><use href="#ok"/></svg>Reportes automáticos a tu correo y en Excel o PDF</li>
 <li><svg width="18" height="18" aria-hidden="true"><use href="#ok"/></svg>Soporte prioritario</li>
 </ul>
-<a class="cardBtn" href="https://wa.me/584245760145?text=Hola%2C%20quiero%20el%20Panel%20Pro%20con%20la%20oferta%20de%20Navidad">Lo quiero</a>
+<a class="cardBtn" data-wa href="https://wa.me/584245760145?text=Hola%2C%20quiero%20el%20Panel%20Pro%20con%20la%20oferta%20de%20Navidad">Lo quiero</a>
 </div>
 </div>
 </section>
@@ -312,8 +317,8 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 24px 110px}
 <div class="name">Web Presencia</div>
 <div class="desc">Para que te encuentren en Google y te escriban.</div>
 <div class="ideal">Ideal para: negocios que hoy solo están en Instagram.</div>
-<div class="priceRow"><span class="price">$16</span><span class="old">$20</span><small>pago único</small></div>
-<div class="maint">+ $5 de mantenimiento cada 2 meses</div>
+<div class="priceRow"><span class="price" data-pk="presencia">$16</span><span class="old" data-ok="presencia">$20</span><small>pago único</small></div>
+<div class="maint">+ <span data-mk="presencia">$5</span> de mantenimiento cada 2 meses</div>
 <ul>
 <li class="star"><svg width="18" height="18" aria-hidden="true"><use href="#ok"/></svg>Lista en 7 días</li>
 <li><svg width="18" height="18" aria-hidden="true"><use href="#ok"/></svg>Se ve bien en computadora y celular</li>
@@ -322,15 +327,15 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 24px 110px}
 <li><svg width="18" height="18" aria-hidden="true"><use href="#ok"/></svg>Horario de atención y ubicación en Google Maps</li>
 <li><svg width="18" height="18" aria-hidden="true"><use href="#ok"/></svg>Enlaces a tus redes sociales</li>
 </ul>
-<a class="cardBtn" href="https://wa.me/584245760145?text=Hola%2C%20quiero%20la%20Web%20Presencia%20con%20la%20oferta%20de%20Navidad">La quiero</a>
+<a class="cardBtn" data-wa href="https://wa.me/584245760145?text=Hola%2C%20quiero%20la%20Web%20Presencia%20con%20la%20oferta%20de%20Navidad">La quiero</a>
 </div>
 <div class="card feat">
 <div class="tags"><span class="tag">MÁS ELEGIDO</span><span class="off">-20% NAVIDAD</span></div>
 <div class="name">Web Catálogo</div>
 <div class="desc">Muestra tus productos o servicios y recibe pedidos todos los días.</div>
 <div class="ideal">Ideal para: tiendas de ropa, comida, repuestos y servicios.</div>
-<div class="priceRow"><span class="price">$24</span><span class="old">$30</span><small>pago único</small></div>
-<div class="maint">+ $7 de mantenimiento cada 2 meses</div>
+<div class="priceRow"><span class="price" data-pk="catalogo">$24</span><span class="old" data-ok="catalogo">$30</span><small>pago único</small></div>
+<div class="maint">+ <span data-mk="catalogo">$7</span> de mantenimiento cada 2 meses</div>
 <ul>
 <li><svg width="18" height="18" aria-hidden="true"><use href="#ok"/></svg>Todo lo de Web Presencia</li>
 <li class="star"><svg width="18" height="18" aria-hidden="true"><use href="#ok"/></svg>Carrito con pedido directo a tu WhatsApp</li>
@@ -340,15 +345,15 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 24px 110px}
 <li><svg width="18" height="18" aria-hidden="true"><use href="#ok"/></svg>Precios en $ y Bs con tasa BCV</li>
 <li><svg width="18" height="18" aria-hidden="true"><use href="#ok"/></svg>Botón para compartir cada producto</li>
 </ul>
-<a class="cardBtn" href="https://wa.me/584245760145?text=Hola%2C%20quiero%20la%20Web%20Cat%C3%A1logo%20con%20la%20oferta%20de%20Navidad">La quiero</a>
+<a class="cardBtn" data-wa href="https://wa.me/584245760145?text=Hola%2C%20quiero%20la%20Web%20Cat%C3%A1logo%20con%20la%20oferta%20de%20Navidad">La quiero</a>
 </div>
 <div class="card">
 <div class="tags"><span class="off">-20% NAVIDAD</span></div>
 <div class="name">Tienda Pro</div>
 <div class="desc">Tu tienda en línea conectada a tu panel, vendiendo 24/7.</div>
 <div class="ideal">Ideal para: negocios que quieren vender en línea en serio.</div>
-<div class="priceRow"><span class="price">$32</span><span class="old">$40</span><small>pago único</small></div>
-<div class="maint">+ $10 de mantenimiento cada 2 meses</div>
+<div class="priceRow"><span class="price" data-pk="tiendapro">$32</span><span class="old" data-ok="tiendapro">$40</span><small>pago único</small></div>
+<div class="maint">+ <span data-mk="tiendapro">$10</span> de mantenimiento cada 2 meses</div>
 <ul>
 <li><svg width="18" height="18" aria-hidden="true"><use href="#ok"/></svg>Todo lo de Web Catálogo</li>
 <li class="star"><svg width="18" height="18" aria-hidden="true"><use href="#ok"/></svg>Novi atiende a tus clientes en tu web</li>
@@ -359,7 +364,7 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 24px 110px}
 <li><svg width="18" height="18" aria-hidden="true"><use href="#ok"/></svg>Reserva de citas en línea (versión turnos)</li>
 <li><svg width="18" height="18" aria-hidden="true"><use href="#ok"/></svg>Optimizada para aparecer en Google</li>
 </ul>
-<a class="cardBtn" href="https://wa.me/584245760145?text=Hola%2C%20quiero%20la%20Tienda%20Pro%20con%20la%20oferta%20de%20Navidad">La quiero</a>
+<a class="cardBtn" data-wa href="https://wa.me/584245760145?text=Hola%2C%20quiero%20la%20Tienda%20Pro%20con%20la%20oferta%20de%20Navidad">La quiero</a>
 </div>
 </div>
 </section>
@@ -406,28 +411,28 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 24px 110px}
 <div class="tags"><span class="off">-20% NAVIDAD</span></div>
 <div class="name">Combo Arranque</div>
 <div class="desc">Panel Inicio + Web Presencia</div>
-<div class="priceRow"><span class="price">$32</span><span class="old">$40</span></div>
-<div class="maint">+ $6 de mantenimiento cada 2 meses <s>$10</s> <span class="off">-40%</span></div>
-<div class="save">Ahorras $13 frente a comprarlos separados sin oferta</div>
-<a class="cardBtn" href="https://wa.me/584245760145?text=Hola%2C%20quiero%20el%20Combo%20Arranque%20con%20la%20oferta%20de%20Navidad">Lo quiero</a>
+<div class="priceRow"><span class="price" data-pk="arranque">$32</span><span class="old" data-ok="arranque">$40</span></div>
+<div class="maint">+ <span data-mk="arranque">$6</span> de mantenimiento cada 2 meses <s data-mok="arranque">$10</s> <span class="off">-40%</span></div>
+<div class="save">Ahorras <span data-sk="arranque">$13</span> frente a comprarlos separados sin oferta</div>
+<a class="cardBtn" data-wa href="https://wa.me/584245760145?text=Hola%2C%20quiero%20el%20Combo%20Arranque%20con%20la%20oferta%20de%20Navidad">Lo quiero</a>
 </div>
 <div class="card feat">
 <div class="tags"><span class="tag">MEJOR VALOR</span><span class="off">-20% NAVIDAD</span></div>
 <div class="name">Combo Crecimiento</div>
 <div class="desc">Panel Negocio + Web Catálogo</div>
-<div class="priceRow"><span class="price">$44</span><span class="old">$55</span></div>
-<div class="maint">+ $8 de mantenimiento cada 2 meses <s>$14</s> <span class="off">-43%</span></div>
-<div class="save">Ahorras $21 frente a comprarlos separados sin oferta</div>
-<a class="cardBtn" href="https://wa.me/584245760145?text=Hola%2C%20quiero%20el%20Combo%20Crecimiento%20con%20la%20oferta%20de%20Navidad">Lo quiero</a>
+<div class="priceRow"><span class="price" data-pk="crecimiento">$44</span><span class="old" data-ok="crecimiento">$55</span></div>
+<div class="maint">+ <span data-mk="crecimiento">$8</span> de mantenimiento cada 2 meses <s data-mok="crecimiento">$14</s> <span class="off">-43%</span></div>
+<div class="save">Ahorras <span data-sk="crecimiento">$21</span> frente a comprarlos separados sin oferta</div>
+<a class="cardBtn" data-wa href="https://wa.me/584245760145?text=Hola%2C%20quiero%20el%20Combo%20Crecimiento%20con%20la%20oferta%20de%20Navidad">Lo quiero</a>
 </div>
 <div class="card">
 <div class="tags"><span class="off">-20% NAVIDAD</span></div>
 <div class="name">Combo Pro Total</div>
 <div class="desc">Panel Pro + Tienda Pro, con Novi en los dos</div>
-<div class="priceRow"><span class="price">$60</span><span class="old">$75</span></div>
-<div class="maint">+ $10 de mantenimiento cada 2 meses <s>$20</s> <span class="off">-50%</span></div>
-<div class="save">Ahorras $25 frente a comprarlos separados sin oferta</div>
-<a class="cardBtn" href="https://wa.me/584245760145?text=Hola%2C%20quiero%20el%20Combo%20Pro%20Total%20con%20la%20oferta%20de%20Navidad">Lo quiero</a>
+<div class="priceRow"><span class="price" data-pk="protal">$60</span><span class="old" data-ok="protal">$75</span></div>
+<div class="maint">+ <span data-mk="protal">$10</span> de mantenimiento cada 2 meses <s data-mok="protal">$20</s> <span class="off">-50%</span></div>
+<div class="save">Ahorras <span data-sk="protal">$25</span> frente a comprarlos separados sin oferta</div>
+<a class="cardBtn" data-wa href="https://wa.me/584245760145?text=Hola%2C%20quiero%20el%20Combo%20Pro%20Total%20con%20la%20oferta%20de%20Navidad">Lo quiero</a>
 </div>
 </div>
 </section>
@@ -449,7 +454,7 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 24px 110px}
 <p>Escríbenos, te mostramos una demo y te recomendamos el plan que va con tu negocio.</p>
 </div>
 <!-- Cambia 584245760145 en toda la página por el número con código de país, sin + ni espacios. Ej: 584121234567 -->
-<a href="https://wa.me/584245760145?text=Hola%2C%20quiero%20aprovechar%20la%20oferta%20de%20Navidad">Escribir por WhatsApp</a>
+<a data-wa href="https://wa.me/584245760145?text=Hola%2C%20quiero%20aprovechar%20la%20oferta%20de%20Navidad">Escribir por WhatsApp</a>
 </section>
 </main>
 <footer>© JB Nova Digital Solutions</footer>
@@ -481,9 +486,60 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 24px 110px}
 <form class="ncForm" id="ncForm"><input id="ncInput" autocomplete="off" placeholder="Escribe tu pregunta..." aria-label="Escribe tu pregunta"><button type="submit" aria-label="Enviar">➤</button></form>
 </div>
 <script>
+/* País: Venezuela / Argentina */
+var JB_PAIS=(function(){var c=null;try{c=(new URLSearchParams(location.search).get('pais')||'').toLowerCase()}catch(e){}
+ if(c!=='ar'&&c!=='ve'){try{c=localStorage.getItem('jbPais')}catch(e){}}
+ if(c!=='ar'&&c!=='ve'){var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}c=tz.indexOf('America/Argentina')===0||tz==='America/Buenos_Aires'?'ar':'ve'}
+ return c})();
+var JB_AR_TXT=[
+ ['-20% NAVIDAD','-$10.000 NAVIDAD'],
+ ['20% OFF','$10.000 OFF'],
+ ['20% de descuento','$10.000 de descuento'],
+ ['Precios en $ y Bs con tasa BCV del día','Precios en pesos, fáciles de actualizar'],
+ ['precios en $ y Bs con la tasa BCV del día','precios en pesos, fáciles de actualizar'],
+ ['Precios en $ y Bs con tasa BCV','Precios en pesos, fáciles de actualizar'],
+ ['precios en $ y Bs con tasa BCV','precios en pesos, fáciles de actualizar'],
+ ['Ver los precios en $ y Bs con la tasa BCV','Tener tus precios siempre al día'],
+ ['catálogo con precios en $ y Bs','catálogo con precios siempre al día'],
+ ['Precios en $ y Bs','Precios en pesos'],
+ ['Con tasa BCV en todos los sistemas.','Cobros en efectivo, transferencia o Mercado Pago.'],
+ ['Caja mixta: efectivo, Pago Móvil, Zelle y más','Caja mixta: efectivo, transferencia, Mercado Pago y más'],
+ ['(efectivo, Pago Móvil, Zelle y más)','(efectivo, transferencia, Mercado Pago y más)'],
+ ['(efectivo, Pago Móvil, Zelle y otros)','(efectivo, transferencia, Mercado Pago y otros)'],
+ ['Pagos locales: Pago Móvil, Zelle, Binance','Pagos locales: Mercado Pago, transferencia y efectivo'],
+ ['(Pago Móvil, Zelle, Binance)','(Mercado Pago, transferencia y efectivo)'],
+ ['te calcula el monto en $ y Bs','te calcula el total'],
+ ['Te avisa la tasa BCV del día y te pregunta si la actualizas','Te resume cómo va el día: ventas, stock y citas'],
+ ['te aviso la tasa BCV del día y respondo','te resumo cómo va el día y respondo'],
+ ['Habla como venezolano, claro y con energía','Habla como argentino, claro y con energía'],
+ ['Precios en dólares; puedes pagar en bolívares a tasa BCV.','Precios en pesos argentinos; pagás por transferencia o Mercado Pago.'],
+ ['Bodegas, abastos y kioscos','Almacenes, kioscos y autoservicios'],
+ ['Bodegas y tiendas','Almacenes, kioscos y tiendas'],
+ ['pizzerías, hamburgueserías, areperas','pizzerías, hamburgueserías, rotiserías'],
+ ['tus precios en bolívares','tus precios'],
+ ['Por lo que me cuentas','Por lo que me contás'],
+ ['Habla con Novi','Hablá con Novi'],
+ ['Llévate los dos y ahorra','Llevate los dos y ahorrá']
+];
+var JB_VOS=[['tienes','tenés'],['puedes','podés'],['quieres','querés'],['necesitas','necesitás'],['pagas','pagás'],['escribes','escribís'],['escríbenos','escribinos'],['vendes','vendés'],['registras','registrás'],['sabes','sabés'],['dejas','dejás'],['entras','entrás'],['respondes','respondés'],['manejas','manejás'],['cargas','cargás'],['llevas','llevás'],['controlas','controlás'],['ahorras','ahorrás'],['recibes','recibís'],['haces','hacés'],['actualizas','actualizás'],['imaginas','imaginás'],['eres','sos'],['aprovecha','aprovechá'],['recomiéndame','recomendame'],['pregúntame','preguntame'],['pídele','pedile'],['pregúntale','preguntale'],['elige','elegí'],['mira','mirá'],['ábrela','abrila'],['juega','jugá'],['haz','hacé'],['míralo','miralo'],['conoce','conocé'],['aparta','apartá'],['escribe','escribí'],['tú','vos'],['ahorita','ahora'],['chévere','genial']];
+var JB_VOS_RE=JB_VOS.map(function(p){return [new RegExp('(^|[^A-Za-zÁÉÍÓÚáéíóúÑñ])('+p[0]+')(?![A-Za-zÁÉÍÓÚáéíóúÑñ])','gi'),p[1]]});
+function JBL(t){if(JB_PAIS!=='ar'||!t)return t;
+ JB_AR_TXT.forEach(function(p){t=t.split(p[0]).join(p[1])});
+ JB_VOS_RE.forEach(function(p){t=t.replace(p[0],function(m,a,w){var r=p[1];if(w[0]!==w[0].toLowerCase())r=r[0].toUpperCase()+r.slice(1);return a+r})});
+ return t}
+</script>
+<script>
 var NOVI_KB=(function(){
-var WA='584245760145';
-function wa(t){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(t)}
+var C='ve',NUM={ve:'584245760145',ar:'5491130787671'},WA=NUM.ve;
+function wa(t){return 'https://wa.me/'+NUM[C]+'?text='+encodeURIComponent(t)}
+// [instalación Navidad, instalación normal, mantenimiento, mantenimiento sin combo]
+var PR={
+ ve:{inicio:[20,25,5],negocio:[28,35,7],pro:[36,45,10],presencia:[16,20,5],catalogo:[24,30,7],tiendapro:[32,40,10],arranque:[32,40,6,10],crecimiento:[44,55,8,14],protal:[60,75,10,20]},
+ ar:{inicio:[45000,55000,10000],negocio:[70000,80000,15000],pro:[95000,105000,20000],presencia:[35000,45000,10000],catalogo:[60000,70000,15000],tiendapro:[85000,95000,20000],arranque:[80000,90000,12000,20000],crecimiento:[125000,135000,17000,30000],protal:[170000,180000,20000,40000]}};
+var PARTS={arranque:['inicio','presencia'],crecimiento:['negocio','catalogo'],protal:['pro','tiendapro']};
+function money(n){return '$'+(C==='ar'?Math.round(n).toLocaleString('es-AR'):n)}
+function setC(c){C=c==='ar'?'ar':'ve';WA=NUM[C];for(var k in PR[C]){var v=PR[C][k];P[k].p=v[0];P[k].o=v[1];P[k].m=v[2];if(v[3])P[k].mo=v[3]}}
+function getC(){return C}
 var P={
  inicio:{n:'Panel Inicio',tipo:'panel',lv:1,p:20,o:25,m:5,t:'2 a 3 días hábiles',
   f:'registro de ventas o citas, inventario con fotos de tus productos, precios en $ y Bs con la tasa BCV del día, reporte de ventas del día, tu logo y tus colores, y soporte por WhatsApp',
@@ -505,13 +561,13 @@ var P={
   w:'Te la recomiendo si quieres vender en línea en serio: tu tienda abierta 24/7, conectada a tu inventario.'},
  arranque:{n:'Combo Arranque',tipo:'combo',lv:1,p:32,o:40,m:6,mo:10,t:'2 a 3 días hábiles',
   f:'Panel Inicio + Web Presencia',
-  w:'Te lo recomiendo para empezar con todo: controlas tus ventas y además te encuentran en internet. Ahorras $13 frente a comprarlos por separado sin oferta.'},
+  w:'Te lo recomiendo para empezar con todo: controlas tus ventas y además te encuentran en internet. '},
  crecimiento:{n:'Combo Crecimiento',tipo:'combo',lv:2,p:44,o:55,m:8,mo:14,t:'4 a 5 días hábiles',
   f:'Panel Negocio + Web Catálogo',
-  w:'Es el de mejor valor. Te lo recomiendo si tienes movimiento diario y quieres recibir pedidos por WhatsApp desde tu catálogo. Ahorras $21 frente a comprarlos por separado sin oferta.'},
+  w:'Es el de mejor valor. Te lo recomiendo si tienes movimiento diario y quieres recibir pedidos por WhatsApp desde tu catálogo. '},
  protal:{n:'Combo Pro Total',tipo:'combo',lv:3,p:60,o:75,m:10,mo:20,t:'6 a 8 días hábiles',
   f:'Panel Pro + Tienda Pro, con Novi en los dos',
-  w:'Es lo más completo. Te lo recomiendo si tienes equipo o sucursales y quieres vender en línea 24/7 con todo conectado. Ahorras $25 frente a comprarlos por separado sin oferta.'}
+  w:'Es lo más completo. Te lo recomiendo si tienes equipo o sucursales y quieres vender en línea 24/7 con todo conectado. '}
 };
 var DEMOS={
  pizzeria:{n:'Forno Nero',r:'Pizzería',e:'🍕',k:['pizza','pizzeria'],d:'Arma tu pizza por mitades, combos, reserva de mesa y pedido directo al WhatsApp.'},
@@ -529,8 +585,9 @@ function demoCard(k){var x=DEMOS[k],b='demos/'+x.f+'/';
 function demoFor(t){var best=null,bl=0;for(var k in DEMOS)DEMOS[k].k.forEach(function(w){if(t.indexOf(' '+w)>=0&&w.length>bl){bl=w.length;best=k}});return best}
 var COMBO={1:'arranque',2:'crecimiento',3:'protal'};
 function plan(k){var x=P[k];
- return '<b>'+x.n+'</b> 💙<br>💰 Instalación: <b>$'+x.p+'</b> <s>$'+x.o+'</s> (precio de Navidad)<br>🔧 Mantenimiento: <b>$'+x.m+'</b> cada 2 meses'+(x.mo?' <s>$'+x.mo+'</s>':'')+
- '<br>✅ Incluye: '+x.f+'.<br>🎯 '+x.w+'<br>⏱️ Listo en '+x.t+' después de recibir tu información.'}
+ var sv=PARTS[k]?' Ahorras '+money(P[PARTS[k][0]].o+P[PARTS[k][1]].o-x.p)+' frente a comprarlos por separado sin oferta.':'';
+ return '<b>'+x.n+'</b> 💙<br>💰 Instalación: <b>'+money(x.p)+'</b> <s>'+money(x.o)+'</s> (precio de Navidad)<br>🔧 Mantenimiento: <b>'+money(x.m)+'</b> cada 2 meses'+(x.mo?' <s>'+money(x.mo)+'</s>':'')+
+ '<br>✅ Incluye: '+x.f+'.<br>🎯 '+x.w+sv+'<br>⏱️ Listo en '+x.t+' después de recibir tu información.'}
 function planChips(k){return [['✅ Lo quiero',{url:wa('Hola, quiero el '+P[k].n+' con la oferta de Navidad')}],['🎯 Recomiéndame un plan','reco'],['💰 Ver todos los precios','precios']]}
 
 var I=[
@@ -545,7 +602,7 @@ var I=[
 {id:'protal',t:'Combo Pro Total',k:['pro total','combo pro','el mas completo','completo'],w:3,a:function(){return plan('protal')},o:function(){return planChips('protal')}},
 
 {id:'quienes',t:'¿Quiénes son?',k:['quienes son','quienes','jb nova','jbnova','empresa','ustedes','de donde son','son confiables','confiable'],
- a:'Somos <b>JB Nova Digital Solutions</b> 💙. Creamos sistemas para negocios en Venezuela: paneles de ventas, inventario y caja, agendas de turnos, y páginas web y tiendas en línea.<br>Nos encargamos de todo: armamos tu sistema con tu información, lo probamos, te enseñamos a usarlo y te damos soporte por WhatsApp 24/7.'},
+ a:'Somos <b>JB Nova Digital Solutions</b> 💙. Creamos sistemas para negocios de Venezuela y Argentina: paneles de ventas, inventario y caja, agendas de turnos, y páginas web y tiendas en línea.<br>Nos encargamos de todo: armamos tu sistema con tu información, lo probamos, te enseñamos a usarlo y te damos soporte por WhatsApp 24/7.'},
 {id:'panel',t:'¿Qué es el panel y para qué sirve?',k:['que es el panel','panel','para que sirve','sirve','que hace','beneficio','ventaja','por que lo necesito','para que me sirve','vale la pena'],
  a:'El <b>panel</b> es tu sistema para manejar el negocio desde el celular o la computadora, entrando con tu clave. Sirve para:<br>🛒 Registrar cada venta o cita<br>📦 Saber cuánto inventario te queda<br>💵 Ver los precios en $ y Bs con la tasa BCV<br>📊 Saber cuánto vendiste y ganaste en el día, la semana o el mes<br>En pocas palabras: dejas el cuaderno y la calculadora, y sabes en todo momento cómo va tu negocio.',
  o:[['💡 Dame un ejemplo','ejemplo'],['⚙️ ¿Cómo funciona?','como'],['🎯 Recomiéndame un plan','reco']]},
@@ -561,7 +618,8 @@ var I=[
  a:'Para negocios con citas tenemos la <b>versión Turnos</b> 📅: una agenda por profesional donde registras citas, servicios y cobros.<br>• Desde el <b>Panel Inicio</b>: registro de citas y reporte del día.<br>• Desde el <b>Panel Negocio</b>: recordatorios de citas y cobros por WhatsApp.<br>• Con el <b>Panel Pro</b>: varias agendas y un usuario por profesional.<br>• Con la <b>Tienda Pro</b>: tus clientes reservan en línea.<br>Sirve para barberías, manicuristas, consultorios y más.',
  o:[['💈 Demo barbería',function(){return 'demo:barberia'}],['🩺 Demo consultorio',function(){return 'demo:consultorio'}],['🎯 Recomiéndame un plan','reco'],['💰 Ver precios','precios']]},
 {id:'precios',t:'Precios',k:['precio','cuanto','cuesta','costo','vale','tarifa','planes','plan','lista','presupuesto','cotiza'],
- a:'🎄 Precios de Navidad (instalación, pago único) + mantenimiento cada 2 meses:<br><br><b>🖥️ Paneles</b><br>• Inicio: <b>$20</b> <s>$25</s> + $5<br>• Negocio: <b>$28</b> <s>$35</s> + $7<br>• Pro: <b>$36</b> <s>$45</s> + $10<br><br><b>🌐 Webs</b><br>• Presencia: <b>$16</b> <s>$20</s> + $5<br>• Catálogo: <b>$24</b> <s>$30</s> + $7<br>• Tienda Pro: <b>$32</b> <s>$40</s> + $10<br><br><b>🎁 Combos panel + web</b><br>• Arranque: <b>$32</b> <s>$40</s> + $6<br>• Crecimiento: <b>$44</b> <s>$55</s> + $8<br>• Pro Total: <b>$60</b> <s>$75</s> + $10<br><br>Puedes pagar en $ o en Bs a tasa BCV.',
+ a:function(){function l(k,n){var x=P[k];return '• '+n+': <b>'+money(x.p)+'</b> <s>'+money(x.o)+'</s> + '+money(x.m)+'<br>'}
+  return '🎄 Precios de Navidad (instalación, pago único) + mantenimiento cada 2 meses:<br><br><b>🖥️ Paneles</b><br>'+l('inicio','Inicio')+l('negocio','Negocio')+l('pro','Pro')+'<br><b>🌐 Webs</b><br>'+l('presencia','Presencia')+l('catalogo','Catálogo')+l('tiendapro','Tienda Pro')+'<br><b>🎁 Combos panel + web</b><br>'+l('arranque','Arranque')+l('crecimiento','Crecimiento')+l('protal','Pro Total')+'<br>'+(C==='ar'?'Precios en pesos argentinos 🇦🇷. Puedes pagar por transferencia o Mercado Pago.':'Puedes pagar en $ o en Bs a tasa BCV.')},
  o:[['🎯 ¿Cuál me conviene?','reco'],['🎁 Ver combos','combos'],['🔧 ¿Qué es el mantenimiento?','mant']]},
 {id:'combos',t:'Combos',k:['combo','los dos','ambos','panel y web','web y panel','paquete','juntos'],
  a:'Los <b>combos</b> juntan un panel y una web, y salen más baratos 🎁:<br>• <b>Arranque</b> (Panel Inicio + Web Presencia): $32 + $6 cada 2 meses<br>• <b>Crecimiento</b> (Panel Negocio + Web Catálogo): $44 + $8 cada 2 meses<br>• <b>Pro Total</b> (Panel Pro + Tienda Pro, con Novi en los dos): $60 + $10 cada 2 meses<br>Con un combo, tu panel y tu web trabajan juntos, y el mantenimiento te sale hasta 50% más barato.',
@@ -571,7 +629,7 @@ var I=[
  a:'El <b>panel</b> es para ti: manejas el negocio por dentro. La <b>web</b> es para tus clientes: te encuentran, ven tus productos y te piden 🌐.<br>• <b>Presencia ($16)</b>: tu página con fotos, horario, ubicación y botón de WhatsApp.<br>• <b>Catálogo ($24)</b>: hasta 50 productos con carrito y pedido directo a tu WhatsApp.<br>• <b>Tienda Pro ($32)</b>: productos ilimitados, inventario en vivo, pagos locales, cupones, citas en línea y Novi atendiendo.',
  o:[['📸 Presencia','presencia'],['🛍️ Catálogo','catalogo'],['🚀 Tienda Pro','tiendapro']]},
 {id:'mant',t:'Mantenimiento',k:['mantenimiento','cada 2 meses','cada dos meses','mensualidad','mensual','bimestral','que incluye el mantenimiento'],w:2,
- a:'El <b>mantenimiento</b> se paga cada 2 meses y mantiene tu sistema activo y al día 🔧. Incluye:<br>💬 Soporte por WhatsApp 24/7<br>✏️ Ajustes menores: textos, precios, fotos y datos<br>🌐 Tu sistema publicado y funcionando<br><br>Precios: Inicio y Presencia $5 · Negocio y Catálogo $7 · Pro y Tienda Pro $10.<br>En combos: Arranque $6 · Crecimiento $8 · Pro Total $10.',
+ a:function(){return 'El <b>mantenimiento</b> se paga cada 2 meses y mantiene tu sistema activo y al día 🔧. Incluye:<br>💬 Soporte por WhatsApp 24/7<br>✏️ Ajustes menores: textos, precios, fotos y datos<br>🌐 Tu sistema publicado y funcionando<br><br>'+'Precios: Inicio y Presencia '+money(P.inicio.m)+' · Negocio y Catálogo '+money(P.negocio.m)+' · Pro y Tienda Pro '+money(P.pro.m)+'.<br>En combos: Arranque '+money(P.arranque.m)+' · Crecimiento '+money(P.crecimiento.m)+' · Pro Total '+money(P.protal.m)+'.'},
  o:[['❓ ¿Y si no lo pago?','nopago'],['🎁 Ver combos','combos']]},
 {id:'nopago',t:'¿Qué pasa si no pago el mantenimiento?',k:['no pago','dejo de pagar','si no pago','no pagar','sin pagar','vence','se vence','se corta','se cae','atraso'],w:3,
  a:'El mantenimiento es lo que mantiene tu sistema publicado y funcionando. Si no se paga, el sistema falla y deja de funcionar, y no podrás vender con él hasta ponerte al día 🙏. Por eso te recomendamos tenerlo siempre al día.'},
@@ -586,10 +644,10 @@ var I=[
 {id:'info',t:'¿Qué información necesitan?',k:['que necesito','que necesitan','informacion','que datos','requisito','que debo enviar','que les mando','que les envio','que hay que enviar','menu','lista de productos','fotos'],w:2,
  a:'Para armar tu sistema necesitamos 📝:<br>🏪 Nombre del negocio, logo, colores, dirección, horario y redes<br>📦 Tus productos o servicios: nombre, categoría, precio, costo y fotos (en comida, tu menú con tamaños, sabores y extras)<br>📊 Stock inicial de cada producto<br>💳 Métodos de pago que aceptas y si haces delivery (zonas y costo)<br>👥 Usuarios y sus roles (en Negocio y Pro)<br>📅 En turnos: servicios, duración, profesionales y horarios<br>📧 Un Gmail del negocio, donde vivirá tu sistema<br>Mientras más completa la información, más rápido queda listo.'},
 {id:'pago',t:'Formas de pago',k:['como pago','como se paga','forma de pago','formas de pago','metodo de pago','donde pago','pago movil','zelle','binance','transferencia','dolares','anticipo','abono','cuotas','pagar'],w:2,
- a:'Los precios están en dólares y puedes pagar en <b>dólares o en bolívares a tasa BCV</b> 💵. Los datos de pago te los pasamos por WhatsApp cuando elijas tu plan.',
+ a:function(){return (C==='ar'?'Los precios están en <b>pesos argentinos</b> 🇦🇷 y puedes pagar por <b>transferencia o Mercado Pago</b> 💳.':'Los precios están en dólares y puedes pagar en <b>dólares o en bolívares a tasa BCV</b> 💵.')+' Los datos de pago te los pasamos por WhatsApp cuando elijas tu plan.'},
  o:[['💬 Pedir datos de pago',{url:wa('Hola, quiero los datos de pago para contratar un plan de JB Nova')}],['🎯 Recomiéndame un plan','reco']]},
 {id:'bcv',t:'Tasa BCV y bolívares',k:['bcv','tasa','bolivar','bs','dolar del dia','cambio del dia'],w:2,
- a:'Todos nuestros sistemas manejan precios en <b>$ y Bs con la tasa BCV</b> 📈. Así tus precios en bolívares siempre están al día. En el Panel Pro, Novi te avisa la tasa del día y te pregunta si la quieres actualizar.'},
+ a:function(){return C==='ar'?'En Argentina tu sistema trabaja en <b>pesos</b> 🇦🇷: cargas tus precios y los actualizas cuando quieras desde el panel, sin tocar nada más. La tasa BCV y los bolívares son solo para Venezuela.':'Todos nuestros sistemas manejan precios en <b>$ y Bs con la tasa BCV</b> 📈. Así tus precios en bolívares siempre están al día. En el Panel Pro, Novi te avisa la tasa del día y te pregunta si la quieres actualizar.'}},
 {id:'internet',t:'¿Necesita internet?',k:['internet','sin internet','offline','sin conexion','datos moviles','wifi','conexion','se va la luz'],w:2,
  a:'Sí, por ahora el sistema necesita internet para funcionar 📶. Funciona con wifi o con los datos del celular.'},
 {id:'propio',t:'¿El sistema es mío?',k:['es mio','propio','tuyo','dueno','suscripcion','pago unico','una sola vez','google','gmail','planilla','sheets','excel'],w:2,
@@ -632,7 +690,7 @@ var I=[
 {id:'saludo',t:'Saludo',k:['hola','buenas','buenos dias','buenas tardes','buenas noches','saludos','hey','epa'],w:0.5,
  a:'¡Hola! Soy Novi 🤖. ¿En qué te puedo ayudar?'}
 ];
-return {WA:WA,wa:wa,P:P,COMBO:COMBO,plan:plan,I:I,DEMOS:DEMOS,demoCard:demoCard,demoFor:demoFor};
+return {WA:WA,wa:wa,PARTS:PARTS,money:money,setC:setC,getC:getC,P:P,COMBO:COMBO,plan:plan,I:I,DEMOS:DEMOS,demoCard:demoCard,demoFor:demoFor};
 })();
 if(typeof module!=='undefined')module.exports=NOVI_KB;
 
@@ -651,8 +709,8 @@ function match(t){t=norm(t);var best=null,bs=0;
  return best}
 
 function scroll(){body.scrollTop=body.scrollHeight}
-function add(html,who){var d=document.createElement('div');d.className='ncMsg '+(who||'bot');d.innerHTML=html;body.appendChild(d);scroll();return d}
-function setChips(list){chipsEl.innerHTML='';(list||[]).forEach(function(c){var b=document.createElement('button');b.type='button';b.textContent=c[0];b.onclick=function(){act(c[1],c[0])};chipsEl.appendChild(b)});scroll()}
+function add(html,who){var d=document.createElement('div');d.className='ncMsg '+(who||'bot');d.innerHTML=who==='me'?html:JBL(html);body.appendChild(d);scroll();return d}
+function setChips(list){chipsEl.innerHTML='';(list||[]).forEach(function(c){var b=document.createElement('button');b.type='button';b.textContent=JBL(c[0]);b.onclick=function(){act(c[1],JBL(c[0]))};chipsEl.appendChild(b)});scroll()}
 function say(html,chips,cb){busy++;setChips([]);var t=add('<span class="dots"><i></i><i></i><i></i></span>','bot typing');
  setTimeout(function(){t.remove();add(html);busy--;setChips(chips);cb&&cb()},Math.min(1300,450+html.length*1.5))}
 
@@ -706,7 +764,7 @@ function result(){var k,h,extra='',det=[];
  if(R.panel&&R.web){var lp=P[R.p].lv,lw=P[R.w].lv;
   if(lp===lw){k=KB.COMBO[lp];h='Por lo que me cuentas, tu plan ideal es el <b>'+P[k].n+'</b> 🎯 ('+P[k].f+').'}
   else{var mx=Math.max(lp,lw),c=KB.COMBO[mx],sum=P[R.p].p+P[R.w].p;k=c;
-   h='Por lo que me cuentas, te sirven el <b>'+P[R.p].n+'</b> y la <b>'+P[R.w].n+'</b> 🎯. Por separado suman <b>$'+sum+'</b> + $'+(P[R.p].m+P[R.w].m)+' de mantenimiento cada 2 meses.<br><br>💡 Mi recomendación: el <b>'+P[c].n+'</b> ('+P[c].f+'), por <b>$'+P[c].p+'</b> + $'+P[c].m+' cada 2 meses. '+(P[c].p<=sum?'¡Te sale más barato y con más funciones!':'Por $'+(P[c].p-sum)+' más tienes todo al mismo nivel y pagas menos mantenimiento.');
+   h='Por lo que me cuentas, te sirven el <b>'+P[R.p].n+'</b> y la <b>'+P[R.w].n+'</b> 🎯. Por separado suman <b>'+KB.money(sum)+'</b> + '+KB.money(P[R.p].m+P[R.w].m)+' de mantenimiento cada 2 meses.<br><br>💡 Mi recomendación: el <b>'+P[c].n+'</b> ('+P[c].f+'), por <b>'+KB.money(P[c].p)+'</b> + '+KB.money(P[c].m)+' cada 2 meses. '+(P[c].p<=sum?'¡Te sale más barato y con más funciones!':'Por '+KB.money(P[c].p-sum)+' más tienes todo al mismo nivel y pagas menos mantenimiento.');
    extra='x'}}
  else k=R.panel?R.p:R.w;
  if(!extra&&!(R.panel&&R.web))h='Por lo que me cuentas, tu plan ideal es el <b>'+P[k].n+'</b> 🎯.';
@@ -721,11 +779,12 @@ function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)re
 function greet(){started=true;last=Date.now();say('¡Hola! Soy <b>Novi</b> 🤖, el asistente de JB Nova.<br>Te ayudo a elegir tu plan o respondo tus dudas sobre nuestros sistemas. ¿En qué te puedo ayudar?',MENU)}
 function open(a){box.classList.add('on');document.getElementById('noviFab').classList.add('hid');
  var L={reco:'🎯 Recomiéndame un plan',demos:'👀 Ver demos'};
- if(!started){greet();if(L[a])setTimeout(function(){act(a,L[a])},1400)}
- else if(a)act(a,L[a]||null);
+ if(!started){greet();if(L[a])setTimeout(function(){act(a,JBL(L[a]))},1400)}
+ else if(a)act(a,L[a]?JBL(L[a]):null);
  setTimeout(function(){if(innerWidth>600)input.focus()},300)}
 function close(){box.classList.remove('on');document.getElementById('noviFab').classList.remove('hid')}
 function reset(){body.innerHTML='';setChips([]);started=false;if(box.classList.contains('on'))greet()}
+window.JBNoviReset=reset;
 
 document.addEventListener('click',function(e){var t=e.target.closest('[data-novi]');if(!t)return;e.preventDefault();open(t.getAttribute('data-novi')||null)});
 document.getElementById('ncClose').onclick=close;
@@ -752,7 +811,7 @@ setInterval(function(){if(started&&!busy&&Date.now()-last>300000)reset()},15000)
   // Mensajes de Novi
   function rotate(id,msgs,ms){
     var el=document.getElementById(id),i=0;if(!el)return;
-    setInterval(function(){i=(i+1)%msgs.length;el.style.opacity=0;setTimeout(function(){el.textContent=msgs[i];el.style.opacity=1},300)},ms);
+    setInterval(function(){i=(i+1)%msgs.length;el.style.opacity=0;setTimeout(function(){el.textContent=window.JBL?JBL(msgs[i]):msgs[i];el.style.opacity=1},300)},ms);
   }
   rotate('heroBubble',['¡Hola! Soy Novi','20% OFF todo diciembre','Tu sistema, en tu celular','¡Aprovecha la Navidad!'],3000);
   rotate('fabBubble',['¿Te ayudo a elegir tu plan?','20% OFF en Navidad','Pregúntame lo que quieras'],4000);
@@ -768,6 +827,27 @@ setInterval(function(){if(started&&!busy&&Date.now()-last>300000)reset()},15000)
     cd.textContent='Termina en '+dd+'d '+String(hh).padStart(2,'0')+'h '+String(mm).padStart(2,'0')+'m '+String(ss).padStart(2,'0')+'s';
   }
   tick();setInterval(tick,1000);
+})();
+</script>
+<script>
+/* Aplica el país a la página */
+(function(){var KB=NOVI_KB,P=KB.P,orig=[],walked=false;
+ function texts(){if(walked)return;walked=true;var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var p=n.parentNode;if(!p||/^(SCRIPT|STYLE)$/.test(p.nodeName)||p.closest('#noviChat,.pais'))return 2;return /\S/.test(n.nodeValue)?1:2}});
+  var n;while(n=w.nextNode())orig.push([n,n.nodeValue]);
+  ['placeholder','aria-label'].forEach(function(a){document.querySelectorAll('['+a+']').forEach(function(el){if(!el.closest('.pais'))orig.push([el,el.getAttribute(a),a])})})}
+ function apply(c){JB_PAIS=c;KB.setC(c);try{localStorage.setItem('jbPais',c)}catch(e){}
+  document.documentElement.setAttribute('data-pais',c);
+  texts();orig.forEach(function(o){var v=JBL(o[1]);if(o[2])o[0].setAttribute(o[2],v);else o[0].nodeValue=v});
+  document.querySelectorAll('[data-pk]').forEach(function(e){e.textContent=KB.money(P[e.dataset.pk].p)});
+  document.querySelectorAll('[data-ok]').forEach(function(e){e.textContent=KB.money(P[e.dataset.ok].o)});
+  document.querySelectorAll('[data-mk]').forEach(function(e){e.textContent=KB.money(P[e.dataset.mk].m)});
+  document.querySelectorAll('[data-sk]').forEach(function(e){var p=KB.PARTS[e.dataset.sk];e.textContent=KB.money(P[p[0]].o+P[p[1]].o-P[e.dataset.sk].p)});
+  document.querySelectorAll('[data-mok]').forEach(function(e){e.textContent=KB.money(P[e.dataset.mok].mo)});
+  document.querySelectorAll('a[data-wa]').forEach(function(a){a.href=a.href.replace(/wa\.me\/\d+/,'wa.me/'+(c==='ar'?'5491130787671':'584245760145'))});
+  document.querySelectorAll('.pais button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.pais===c?'true':'false')});
+  if(window.JBNoviReset)window.JBNoviReset()}
+ document.querySelectorAll('.pais button').forEach(function(b){b.onclick=function(){if(b.dataset.pais!==JB_PAIS)apply(b.dataset.pais)}});
+ apply(JB_PAIS);
 })();
 </script>
 </body>
