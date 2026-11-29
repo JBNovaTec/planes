@@ -27,10 +27,13 @@ header{background:radial-gradient(ellipse at 75% 30%,#27307A 0%,var(--navy) 60%)
 @keyframes fall{to{transform:translateY(720px) translateX(30px)}}
 .wrap{max-width:1120px;margin:0 auto;position:relative;z-index:1}
 .top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.pais{margin-left:auto;display:flex;gap:4px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:4px}
-.pais button{border:0;background:transparent;color:#fff;font:600 14px Inter,system-ui,sans-serif;padding:7px 12px;border-radius:999px;cursor:pointer;display:flex;align-items:center;gap:6px}
-.pais button[aria-pressed=true]{background:#fff;color:#1E1B4B}
-@media(max-width:520px){.pais span{display:none}.pais button{font-size:18px;padding:5px 10px}}
+.pais{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:60;display:flex;flex-direction:column;align-items:stretch;gap:4px;background:#fff;border:1px solid #E0E7FF;border-left:0;border-radius:0 16px 16px 0;padding:8px 6px;box-shadow:0 8px 24px rgba(30,27,75,.18)}
+.pais small{font:700 9px Inter,system-ui,sans-serif;letter-spacing:.12em;color:#6B7280;text-align:center}
+.pais button{border:0;background:transparent;color:#1E1B4B;font:600 13px Inter,system-ui,sans-serif;padding:6px 8px;border-radius:10px;cursor:pointer;display:flex;align-items:center;gap:8px;font-size:22px;line-height:1}
+.pais button span{font-size:13px;max-width:0;overflow:hidden;white-space:nowrap;transition:max-width .25s}
+@media(hover:hover){.pais:hover button span{max-width:90px}}
+.pais button[aria-pressed=true]{background:#EEF2FF;box-shadow:inset 0 0 0 2px #4F46E5}
+@media(max-width:520px){.pais{padding:6px 4px}.pais button{font-size:19px;padding:5px 6px}}
 .logo{width:58px;height:58px;flex:none}
 .logo .glow{animation:glow 2.6s ease-in-out infinite;transform-origin:32px 32px}
 .logo .orbit{animation:spin 9s linear infinite;transform-origin:32px 32px}
@@ -175,6 +178,7 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 24px 110px}
 <body>
 <svg style="display:none" aria-hidden="true"><symbol id="ok" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7" fill="none" stroke="#4338CA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="gift" viewBox="0 0 24 24"><g fill="none" stroke="#DC2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v9H5v-9M7.5 8a2.5 2.5 0 010-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 010 5"/></g></symbol></svg>
 
+<aside class="pais" role="group" aria-label="Elige tu país"><small>PAÍS</small><button type="button" data-pais="ve" aria-pressed="true" title="Venezuela · precios en $">🇻🇪<span>Venezuela</span></button><button type="button" data-pais="ar" aria-pressed="false" title="Argentina · precios en pesos">🇦🇷<span>Argentina</span></button></aside>
 <div class="promo">Navidad JB Nova: <b>20% OFF</b> en todos los planes durante diciembre <span class="cd" id="cd">Termina el 31 de diciembre</span></div>
 
 <header>
@@ -188,7 +192,6 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 24px 110px}
 <path class="star" d="M32 10 L36.5 27.5 L54 32 L36.5 36.5 L32 54 L27.5 36.5 L10 32 L27.5 27.5Z" fill="#fff"/>
 </svg>
 <div class="brand">JB NOVA<span>DIGITAL SOLUTIONS</span></div>
-<div class="pais" role="group" aria-label="Elige tu país"><button type="button" data-pais="ve" aria-pressed="true">🇻🇪 <span>Venezuela</span></button><button type="button" data-pais="ar" aria-pressed="false">🇦🇷 <span>Argentina</span></button></div>
 </div>
 
 <div class="heroGrid">
