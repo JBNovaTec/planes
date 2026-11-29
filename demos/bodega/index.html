@@ -180,7 +180,7 @@ body.hasdemo nav.nav{top:26px}body.hasdemo .demo{display:block}
   <div style="position:relative">
     <div class="shelf" id="shelf"></div>
     <div class="ticker"><small>TASA BCV HOY</small><b id="tasaBig">—</b><small id="tasaEj"></small></div>
-    <div class="ticker2" id="tk2">🛵 Último pedido: <b>hace 6 min</b></div>
+    <div class="ticker2" id="tk2"></div>
   </div>
 </header>
 
@@ -476,7 +476,10 @@ $("burgerBtn").onclick = () => $("links").classList.toggle("open"); $("links").o
 addEventListener("scroll", () => $("nav").classList.toggle("solid", scrollY > 40), {passive:true});
 addEventListener("keydown", e => { if (e.key === "Escape") { if (NV.open) toggleNovi(false); $("drawer").classList.remove("open"); } });
 addEventListener("storage", e => { if (e.key === DB_DEMO.LSK || e.key === FIADO.K) { refresh(); renderGrid(); } });
-setInterval(() => { const m = 3 + Math.floor(Math.random() * 20); $("tk2").innerHTML = "🛵 Último pedido: <b>hace " + m + " min</b>"; }, 9000);
+function ultimoPed(){ try { refresh(); const ts = (D.orders || []).map(o => Date.parse(o.fecha)).filter(t => t && t <= Date.now()); if (!ts.length) return $("tk2").style.display = "none";
+  const m = Math.round((Date.now() - Math.max(...ts)) / 60e3), hoyN = (D.orders || []).filter(o => new Date(o.fecha).toDateString() === new Date().toDateString()).length;
+  $("tk2").style.display = ""; $("tk2").innerHTML = m < 180 ? "🛵 Último pedido: <b>hace " + (m < 1 ? "un momento" : m < 60 ? m + " min" : Math.round(m / 60) + " h") + "</b>" : "🛵 Pedidos de hoy: <b>" + hoyN + "</b>"; } catch (e) {} }
+ultimoPed(); setInterval(ultimoPed, 30e3);
 
 /* ================= INICIO ================= */
 (function(){

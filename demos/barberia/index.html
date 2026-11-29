@@ -401,7 +401,7 @@ function openNow(){ const n = new Date(), h = NEG.horario[(n.getDay() + 6) % 7][
 function renderInfo(){
   const o = openNow(), hoy = (new Date().getDay() + 6) % 7;
   $("openT").innerHTML = '<span class="openst' + (o ? "" : " off") + '"><i></i>' + (o ? "Abierto ahora" : "Cerrado ahora") + '</span>';
-  $("openHero").outerHTML = '<span class="openst' + (o ? "" : " off") + '" id="openHero"><i></i>' + (o ? "Abierto · hay sillas libres" : "Cerrado · reserva para mañana") + '</span>';
+  $("openHero").outerHTML = '<span class="openst' + (o ? "" : " off") + '" id="openHero"><i></i>' + (o ? (CITAS.slots(CITAS.dkey(new Date()), "", AG.paso).length ? "Abierto · quedan turnos hoy" : "Abierto · agenda llena hoy") : "Cerrado · reserva para mañana") + '</span>';
   $("openS").textContent = o ? "OPEN" : "CLOSED"; $("openS").classList.toggle("off", !o);
   $("horario").innerHTML = NEG.horario.map((d, i) => '<li' + (i === hoy ? ' style="color:var(--ac)"' : "") + '><span>' + d[0] + '</span><span>' + (d[1] ? fmtH(d[1][0]) + " – " + fmtH(d[1][1]) + (i < 6 ? " · almuerzo 1 a 2" : "") : "Cerrado") + '</span></li>').join("");
   $("pays").innerHTML = (C.pagos || []).map(p => '<span>' + esc(p) + '</span>').join(""); $("dirTxt").textContent = NEG.direccion;

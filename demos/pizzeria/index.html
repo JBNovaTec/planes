@@ -291,7 +291,7 @@ body.hasdemo nav.top{top:26px}body.hasdemo .demo{display:block}
 <body>
 <div class="demo">DEMO JB NOVA · <a href="index.html">🍕 Web Pro</a>|<a href="panel/index.html#panel">📊 Panel del dueño</a><span class="lng">· datos inventados, solo en este navegador</span></div>
 <div class="grain"></div><div id="glow"></div>
-<div id="loader"><div class="in"><div class="mono">Encendiendo el horno</div><div class="t" id="ldt">Forno Nero</div><div class="bar"><i id="ldb"></i></div><div class="mono" id="ldc">0 °C</div></div></div>
+<div id="loader"><div class="in"><div class="mono">Encendiendo el horno</div><div class="t" id="ldt">Forno Nero</div><div class="bar"><i id="ldb"></i></div><div class="mono" id="ldc">0 %</div></div></div>
 
 <nav class="top" id="nav">
   <a class="brand" href="#top"><img src="icon-nav.png" alt=""><span id="bname">FORNO NERO</span></a>
@@ -304,8 +304,8 @@ body.hasdemo nav.top{top:26px}body.hasdemo .demo{display:block}
 <header class="hero" id="top">
   <canvas id="embers"></canvas>
   <div class="corner a"></div><div class="corner b"></div><div class="corner c"></div><div class="corner d"></div>
-  <div class="hud tl"><span class="rec"></span><span id="clock">EN VIVO</span></div>
-  <div class="hud tr">HORNO · <b style="color:var(--ac2)" id="temp">452 °C</b></div>
+  <div class="hud tl"><span id="clock">HOY</span></div>
+  <div class="hud tr">ESPERA APROX. · <b style="color:var(--ac2)" id="temp">25 min</b></div>
   <div class="hud bl">10.18°N · 68.00°W · Valencia, VE</div>
   <div class="hud br" id="openHud"></div>
   <div>
@@ -817,7 +817,8 @@ $("links").onclick = () => $("links").classList.remove("open");
 addEventListener("scroll", () => $("nav").classList.toggle("solid", scrollY > 40), {passive:true});
 addEventListener("keydown", e => { if (e.key === "Escape") { closeCart(); if (NV.open) toggleNovi(false); } });
 if (matchMedia("(pointer:fine)").matches) addEventListener("pointermove", e => { const g = $("glow"); g.style.left = e.clientX + "px"; g.style.top = e.clientY + "px"; }, {passive:true});
-setInterval(() => { const n = new Date(); $("clock").textContent = "EN VIVO · " + n.toLocaleTimeString("es-VE", {hour:"2-digit", minute:"2-digit", second:"2-digit"}); $("temp").textContent = (446 + Math.round(Math.random() * 9)) + " °C"; }, 1000);
+setInterval(() => { const n = new Date(); $("clock").textContent = "HOY · " + n.toLocaleTimeString("es-VE", {hour:"2-digit", minute:"2-digit"}); $("temp").textContent = espera() + " min"; }, 1000);
+function espera(){ try { const hoy = new Date().toDateString(), n = (D.orders || []).filter(o => (o.estado === "Pendiente" || o.estado === "Pagado") && new Date(o.fecha).toDateString() === hoy).length; return Math.min(60, 20 + n * 5); } catch (e) { return 25; } }
 
 /* ================= INICIO ================= */
 (function(){
@@ -825,7 +826,7 @@ setInterval(() => { const n = new Date(); $("clock").textContent = "EN VIVO · "
   splitTitle(); $("heroPz").innerHTML = pizzaSVG(RECETAS.margarita, {seed:"hero", margarita:true});
   renderInfo(); renderMenu(); renderCombos(); renderBuilder(); renderCal(); saveCart(); buildNovi(); pill();
   embers($("embers"), {n:80}); embers($("fireC"), {n:60, cx:.5, spread:.5, flame:true, r:1.8, v:1.6});
-  const t0 = performance.now(); (function f(t){ const k = Math.min(1, (t - t0) / 1300); $("ldb").style.width = (k * 100) + "%"; $("ldc").textContent = Math.round(k * 450) + " °C"; if (k < 1) requestAnimationFrame(f); else { $("loader").classList.add("out"); $("htitle").classList.add("go"); observe(); setTimeout(() => { if (!NV.open) { const b = document.querySelector("#novi .bub"); if (b) { b.style.display = ""; setTimeout(() => { b.style.transition = "opacity .5s"; b.style.opacity = "0"; setTimeout(() => b.style.display = "none", 500); }, 7000); } } }, 300); } })(t0);
+  const t0 = performance.now(); (function f(t){ const k = Math.min(1, (t - t0) / 1300); $("ldb").style.width = (k * 100) + "%"; $("ldc").textContent = Math.round(k * 100) + " %"; if (k < 1) requestAnimationFrame(f); else { $("loader").classList.add("out"); $("htitle").classList.add("go"); observe(); setTimeout(() => { if (!NV.open) { const b = document.querySelector("#novi .bub"); if (b) { b.style.display = ""; setTimeout(() => { b.style.transition = "opacity .5s"; b.style.opacity = "0"; setTimeout(() => b.style.display = "none", 500); }, 7000); } } }, 300); } })(t0);
 })();
 </script>
 </body>

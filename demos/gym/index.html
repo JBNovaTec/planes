@@ -177,7 +177,7 @@ body.hasdemo nav.nav{top:26px}body.hasdemo .demo{display:block}
 <nav class="nav" id="nav">
   <a class="brand" href="#top"><img src="icon-nav.png" alt=""><span><b>Forja</b><small>FITNESS CLUB</small></span></a>
   <div class="links" id="links"><a href="#planes">Planes</a><a href="#inscripcion">Inscríbete</a><a href="#clases">Clases</a><a href="#aforo">Aforo</a><a href="#mi">Mi membresía</a><a href="#tienda">Tienda</a></div>
-  <div class="aforo-pill"><i></i>Ahora en el gym: <b id="afPill">—</b></div>
+  <div class="aforo-pill"><i></i>En el gym (aprox.): <b id="afPill">—</b></div>
   <a class="navr" href="#inscripcion">Inscríbete</a>
   <button class="burger" id="burgerBtn" aria-label="Abrir menú">☰</button>
 </nav>
@@ -205,7 +205,7 @@ body.hasdemo nav.nav{top:26px}body.hasdemo .demo{display:block}
       <circle cx="200" cy="200" r="26" fill="#07080a" stroke="#ffffff22" stroke-width="2"/>
       <text x="200" y="152" text-anchor="middle" font-family="Big Shoulders Display" font-weight="900" font-size="22" fill="#ff5b24">20</text>
     </svg>
-    <div class="badge-live"><span class="mono">Ahora en el gym</span><div><b id="afHero">—</b> <span style="color:var(--mt);font-size:13px">personas</span></div><div class="meter"><i id="afMeter" style="width:0"></i></div><span style="font-size:12px;color:var(--mt)" id="afTxt"></span></div>
+    <div class="badge-live"><span class="mono">En el gym ahora (aprox.)</span><div><b id="afHero">—</b> <span style="color:var(--mt);font-size:13px">personas</span></div><div class="meter"><i id="afMeter" style="width:0"></i></div><span style="font-size:12px;color:var(--mt)" id="afTxt"></span></div>
     <div class="badge-next" id="nextCls"><span class="mono" style="color:#fff">Próxima clase</span><b>—</b></div>
   </div>
 </header>
@@ -238,10 +238,10 @@ body.hasdemo nav.nav{top:26px}body.hasdemo .demo{display:block}
 </div></section>
 
 <section class="blk" id="aforo" style="padding-top:20px"><div class="wrap">
-  <div class="shead"><div><span class="mono rv">04 · Aforo en vivo</span><h2 class="rv d1">¿Está <b>lleno</b>?</h2></div><p class="rv d2">Mira cuánta gente hay ahora y a qué hora es más tranquilo. Se calcula con las entradas que marcan en recepción.</p></div>
+  <div class="shead"><div><span class="mono rv">04 · Aforo</span><h2 class="rv d1">¿Está <b>lleno</b>?</h2></div><p class="rv d2">Cuenta quién marcó entrada en recepción en la última hora y media, y te muestra a qué hora suele ir menos gente según las últimas dos semanas.</p></div>
   <div class="af">
     <div class="gauge rv"><svg viewBox="0 0 220 220" id="gauge"></svg><h3 id="gTit">—</h3><p style="color:var(--mt);margin:0;font-size:14px" id="gSub"></p></div>
-    <div class="chart rv d1"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><span class="mono">Un día normal · <span id="chDay"></span></span><h3 style="font:900 28px var(--disp);text-transform:uppercase;margin:6px 0 0" id="chBest"></h3></div><div class="mono" style="display:flex;gap:14px;align-items:center"><span><i style="display:inline-block;width:10px;height:10px;background:var(--ac);border-radius:2px"></i> tranquilo</span><span><i style="display:inline-block;width:10px;height:10px;background:var(--ac2);border-radius:2px"></i> hora pico</span></div></div><div class="bars" id="bars"></div></div>
+    <div class="chart rv d1"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><span class="mono">Últimas 2 semanas · <span id="chDay"></span></span><h3 style="font:900 28px var(--disp);text-transform:uppercase;margin:6px 0 0" id="chBest"></h3></div><div class="mono" style="display:flex;gap:14px;align-items:center"><span><i style="display:inline-block;width:10px;height:10px;background:var(--ac);border-radius:2px"></i> tranquilo</span><span><i style="display:inline-block;width:10px;height:10px;background:var(--ac2);border-radius:2px"></i> hora pico</span></div></div><div class="bars" id="bars"></div></div>
   </div>
 </div></section>
 
@@ -363,20 +363,25 @@ function renderClases(){
 function nextClase(){ const now = new Date(); for (let i = 0; i < 7; i++) { const d = new Date(now); d.setDate(d.getDate() + i); const dw = d.getDay(), nm = i ? -1 : now.getHours() * 60 + now.getMinutes(); const c = CLASES.filter(x => x[0] === dw && toMin(x[1]) > nm).sort((a, b) => toMin(a[1]) - toMin(b[1]))[0]; if (c) return {c, i, dw}; } return null; }
 
 /* ================= AFORO ================= */
-const CURVE = {5:22, 6:58, 7:72, 8:46, 9:30, 10:22, 11:20, 12:26, 13:24, 14:18, 15:20, 16:34, 17:62, 18:92, 19:88, 20:60, 21:30};
-const CURVE_FS = {7:30, 8:62, 9:74, 10:66, 11:48, 12:30, 13:18};
+/* Aforo real: sale de las entradas marcadas en recepción (Asistencia) */
+const DENTRO_MIN = 90;
 function horas(dow){ const h = NEG.horario[(dow + 6) % 7][1]; return h ? Array.from({length:h[1] - h[0]}, (_, i) => h[0] + i) : []; }
-function curva(dow, h){ return (dow === 0 || dow === 6 ? CURVE_FS : CURVE)[h] || 15; }
-function aforo(){ const n = new Date(), h = n.getHours(); if (!openNow()) return 0; const base = Math.round(NEG.cap * curva(n.getDay(), h) / 100 * .85), rec = M.hoyN().filter(a => Date.now() - Date.parse(a.t) < 90 * 60e3).length; return Math.min(NEG.cap, base + rec + Math.round(Math.sin(n.getMinutes() / 9) * 2)); }
+function hist(dd){ const tipo = d => d === 0 ? 0 : d === 6 ? 6 : 1, hoy = M.hoy ? M.hoy() : new Date().toISOString().slice(0, 10), por = {}, dias = new Set();
+  M.asist().forEach(a => { const t = new Date(a.t); if (tipo(t.getDay()) !== tipo(dd) || a.fecha === hoy) return; dias.add(a.fecha); por[t.getHours()] = (por[t.getHours()] || 0) + 1; });
+  const n = Math.max(1, dias.size), o = {}; Object.keys(por).forEach(h => o[h] = por[h] / n); return o; }
+function curva(dow, h){ const H = hist(dow), mx = Math.max(1, ...Object.values(H)); return Math.round((H[h] || 0) / mx * 100); }
+function aforo(){ if (!openNow()) return 0; return M.hoyN().filter(a => Date.now() - Date.parse(a.t) < DENTRO_MIN * 60e3).length; }
+function picoTxt(dw){ const hs = horas(dw), v = hs.map(h => curva(dw, h)), pk = hs[v.indexOf(Math.max(...v))], tr = hs.filter(h => curva(dw, h) <= 30 && h >= 8);
+  return {pico: pk != null ? h12(pk + ":00").replace(":00", "") : "", tranq: tr.length ? h12(tr[0] + ":00").replace(":00", "") + " a " + h12((tr.find((h, i) => tr[i + 1] !== h + 1) + 1) + ":00").replace(":00", "") : ""}; }
 function nivel(n){ const p = n / NEG.cap; return p === 0 ? ["Cerrado", "#666"] : p < .35 ? ["Tranquilo", "#d4ff3a"] : p < .7 ? ["Movido", "#ffc23a"] : ["Lleno", "#ff5b24"]; }
 function renderAforo(){
   const n = aforo(), [t, c] = nivel(n), pct = n / NEG.cap, now = new Date(), dow = now.getDay();
-  $("afPill").textContent = openNow() ? n + " · " + t.toLowerCase() : "cerrado"; $("afHero").textContent = openNow() ? n : "0"; $("afMeter").style.width = pct * 100 + "%"; $("afTxt").textContent = openNow() ? t + " · capacidad " + NEG.cap : "Ahora estamos cerrados";
+  $("afPill").textContent = openNow() ? n + " · " + t.toLowerCase() : "cerrado"; $("afHero").textContent = openNow() ? n : "0"; $("afMeter").style.width = pct * 100 + "%"; $("afTxt").textContent = openNow() ? t + " · entradas de la última hora y media" : "Ahora estamos cerrados";
   const R = 90, L = Math.PI * R * 1.5;
   $("gauge").innerHTML = '<circle cx="110" cy="110" r="' + R + '" fill="none" stroke="#ffffff12" stroke-width="16" stroke-dasharray="' + L + ' 999" stroke-linecap="round" transform="rotate(135 110 110)"/><circle cx="110" cy="110" r="' + R + '" fill="none" stroke="' + c + '" stroke-width="16" stroke-dasharray="' + (L * pct) + ' 999" stroke-linecap="round" transform="rotate(135 110 110)" style="filter:drop-shadow(0 0 8px ' + c + ');transition:stroke-dasharray 1s"/><text x="110" y="118" text-anchor="middle" font-family="Big Shoulders Display" font-weight="900" font-size="64" fill="#f2f5ea">' + n + '</text><text x="110" y="146" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="#8f978a">DE ' + NEG.cap + ' PERSONAS</text>';
-  $("gTit").textContent = t; $("gTit").style.color = c; $("gSub").textContent = openNow() ? "Entradas marcadas hoy en recepción: " + M.hoyN().length : "Abrimos " + abreTxt();
+  $("gTit").textContent = t; $("gTit").style.color = c; $("gSub").textContent = openNow() ? "Entraron en la última hora y media · " + M.hoyN().length + " entradas hoy" : "Abrimos " + abreTxt();
   const hs = horas(dow).length ? horas(dow) : horas(1), dd = horas(dow).length ? dow : 1, mx = Math.max(...hs.map(h => curva(dd, h)));
-  const tranq = hs.filter(h => curva(dd, h) <= 30 && h >= 8); $("chDay").textContent = DN[dd].toLowerCase(); $("chBest").textContent = tranq.length ? "Más tranquilo: " + h12(tranq[0] + ":00").replace(":00", "") + " a " + h12((tranq.find((h, i) => tranq[i + 1] !== h + 1) + 1) + ":00").replace(":00", "") : "Ve temprano";
+  const tranq = hs.filter(h => curva(dd, h) <= 30 && h >= 8); $("chDay").textContent = dd === 0 ? "domingos" : dd === 6 ? "sábados" : "lunes a viernes"; $("chBest").textContent = tranq.length ? "Más tranquilo: " + h12(tranq[0] + ":00").replace(":00", "") + " a " + h12((tranq.find((h, i) => tranq[i + 1] !== h + 1) + 1) + ":00").replace(":00", "") : "Ve temprano";
   $("bars").innerHTML = hs.map(h => { const v = curva(dd, h); return '<div><i class="' + (v >= 70 ? "h" : v <= 30 ? "lo" : "") + (h === now.getHours() && dd === dow ? " cur" : "") + '" style="height:' + (v / mx * 100) + '%" title="' + h + ':00 · ' + v + '%"></i><span>' + (h % 12 || 12) + '</span></div>'; }).join("");
   const nc = nextClase(); if (nc) $("nextCls").innerHTML = '<span class="mono" style="color:#fff">Próxima clase · ' + (nc.i === 0 ? "hoy" : nc.i === 1 ? "mañana" : DN[nc.dw].toLowerCase()) + '</span><b>' + esc(nc.c[2]) + ' · ' + h12(nc.c[1]) + '</b><span style="font-size:13px">con ' + esc(nc.c[3]) + '</span>';
 }
@@ -495,7 +500,7 @@ function nvReply(key, raw){
       return nvSay(L.length ? "🗓️ Clases que quedan hoy:\n" + L.map(c => "• " + h12(c[1]) + " · <b>" + esc(c[2]) + "</b> con " + esc(c[3])).join("\n") : "Hoy ya no quedan clases. " + (nextClase() ? "La próxima es <b>" + esc(nextClase().c[2]) + "</b> el " + DN[nextClase().dw].toLowerCase() + " a las " + h12(nextClase().c[1]) + "." : ""), [["📅 Ver horario completo","verclases"]]); },
     verclases:() => { go("#clases"); return nvSay("Te llevé al horario de clases 👇", [["🏠 Inicio","inicio"]]); },
     prueba:() => nvSay("🎁 ¡Tu primera clase de prueba es gratis! Escríbele a recepción y te la agendamos.", [["💬 Recepción","humano"],["🗓️ Clases de hoy","clases"]]),
-    aforo:() => { const n = aforo(), [tx] = nivel(n); return nvSay(openNow() ? "👥 Ahora hay unas <b>" + n + " personas</b> (" + tx.toLowerCase() + ").\nLo más tranquilo entre semana es de 9 am a 4 pm. La hora pico es de 6 a 8 pm." : "Ahora estamos cerrados. Abrimos " + abreTxt() + ".", [["🕒 Horario","horario"]]); },
+    aforo:() => { const n = aforo(), [tx] = nivel(n); return nvSay(openNow() ? (pt => "👥 En la última hora y media marcaron entrada <b>" + n + " personas</b> (" + tx.toLowerCase() + ").\nSegún las entradas de las últimas semanas" + (pt.tranq ? ", lo más tranquilo hoy es de " + pt.tranq : "") + (pt.pico ? " y la hora pico es a las " + pt.pico : "") + ".")(picoTxt(new Date().getDay())) : "Ahora estamos cerrados. Abrimos " + abreTxt() + ".", [["🕒 Horario","horario"]]); },
     horario:() => nvSay("🕒 Lunes a viernes: 5:00 am – 10:00 pm\nSábado: 7:00 am – 2:00 pm\nDomingo: 8:00 am – 12:00 m\n\n" + (openNow() ? "Ahora estamos <b>abiertos</b> 💪" : "Ahora estamos cerrados. Abrimos " + abreTxt() + "."), [["👥 ¿Está lleno?","aforo"]]),
     ubicacion:() => nvSay("📍 " + NEG.direccion + "\n🚗 Estacionamiento vigilado.", [["🕒 Horario","horario"]]),
     pagos:() => nvSay("💳 Aceptamos: " + (C.pagos || []).join(", ") + ".\nTasa BCV del día: <b>Bs. " + Number(C.tasa).toLocaleString("es-VE", {minimumFractionDigits:2}) + "</b>.", [["💲 Planes","planes"]]),

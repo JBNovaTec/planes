@@ -55,8 +55,13 @@
       M(15, "Miguel Ángel Leal", "04146120015", "Trimestral", 5, "Ganar masa muscular", 1),
       M(16, "Daniela Quintero", "04146120016", "Mensual", 30, "Bajar de peso", null, { pendiente: true, origen: "Web", inicio: dd(0), vence: "", visitas: 0, pedido: "PED-1012", nota: "Inscripción por la web" })];
   }
-  function seedAsist() { var L = [], h = new Date(); h.setMinutes(0, 0, 0); var hoy = dkey(new Date());
-    [["M-001", 6.2], ["M-002", 6.5], ["M-004", 7.1], ["M-012", 8.3], ["M-013", 9.0], ["M-005", -1], ["M-006", -1]].forEach(function (x) { if (x[1] < 0) return; var d = new Date(); d.setHours(Math.floor(x[1]), Math.round(x[1] % 1 * 60), 0, 0); if (d < new Date()) L.push({ m: x[0], fecha: hoy, t: d.toISOString() }); });
+  /* Entradas de ejemplo: últimas 2 semanas + hoy hasta ahora (miembros y pases diarios) */
+  function seedAsist() { var L = [], now = new Date(), r = 7, rnd = function () { r = (r * 9301 + 49297) % 233280; return r / 233280; };
+    var CW = {5:8, 6:20, 7:24, 8:15, 9:9, 10:7, 11:6, 12:8, 13:8, 14:6, 15:7, 16:11, 17:21, 18:31, 19:29, 20:20, 21:9}, CF = {7:10, 8:20, 9:24, 10:21, 11:15, 12:9, 13:5}, CD = {8:9, 9:12, 10:10, 11:6};
+    for (var back = 14; back >= 0; back--) { var d = new Date(now); d.setDate(d.getDate() - back); var dw = d.getDay(), cv = dw === 0 ? CD : dw === 6 ? CF : CW, fk = dkey(d), n = 0;
+      Object.keys(cv).forEach(function (h) { var q = Math.max(0, Math.round(cv[h] * (0.8 + rnd() * 0.4)));
+        for (var i = 0; i < q; i++) { var t = new Date(d); t.setHours(+h, Math.floor(rnd() * 60), 0, 0); if (t > now) continue; n++;
+          L.push({ m: n <= 16 ? "M-" + String(n).padStart(3, "0") : "V-" + fk.slice(5).replace("-", "") + "-" + n, fecha: fk, t: t.toISOString() }); } }); }
     return L; }
   function seed() {
     var ps = P.map(function (p) { return Object.assign({}, p); });
