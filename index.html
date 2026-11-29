@@ -492,9 +492,6 @@ var JB_PAIS=(function(){var c=null;try{c=(new URLSearchParams(location.search).g
  if(c!=='ar'&&c!=='ve'){var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}c=tz.indexOf('America/Argentina')===0||tz==='America/Buenos_Aires'?'ar':'ve'}
  return c})();
 var JB_AR_TXT=[
- ['-20% NAVIDAD','-$10.000 NAVIDAD'],
- ['20% OFF','$10.000 OFF'],
- ['20% de descuento','$10.000 de descuento'],
  ['Precios en $ y Bs con tasa BCV del día','Precios en pesos, fáciles de actualizar'],
  ['precios en $ y Bs con la tasa BCV del día','precios en pesos, fáciles de actualizar'],
  ['Precios en $ y Bs con tasa BCV','Precios en pesos, fáciles de actualizar'],
@@ -535,7 +532,7 @@ function wa(t){return 'https://wa.me/'+NUM[C]+'?text='+encodeURIComponent(t)}
 // [instalación Navidad, instalación normal, mantenimiento, mantenimiento sin combo]
 var PR={
  ve:{inicio:[20,25,5],negocio:[28,35,7],pro:[36,45,10],presencia:[16,20,5],catalogo:[24,30,7],tiendapro:[32,40,10],arranque:[32,40,6,10],crecimiento:[44,55,8,14],protal:[60,75,10,20]},
- ar:{inicio:[45000,55000,10000],negocio:[70000,80000,15000],pro:[95000,105000,20000],presencia:[35000,45000,10000],catalogo:[60000,70000,15000],tiendapro:[85000,95000,20000],arranque:[80000,90000,12000,20000],crecimiento:[125000,135000,17000,30000],protal:[170000,180000,20000,40000]}};
+ ar:{inicio:[44000,55000,10000],negocio:[64000,80000,15000],pro:[84000,105000,20000],presencia:[36000,45000,10000],catalogo:[56000,70000,15000],tiendapro:[76000,95000,20000],arranque:[72000,90000,12000,20000],crecimiento:[108000,135000,17000,30000],protal:[144000,180000,20000,40000]}};
 var PARTS={arranque:['inicio','presencia'],crecimiento:['negocio','catalogo'],protal:['pro','tiendapro']};
 function money(n){return '$'+(C==='ar'?Math.round(n).toLocaleString('es-AR'):n)}
 function setC(c){C=c==='ar'?'ar':'ve';WA=NUM[C];for(var k in PR[C]){var v=PR[C][k];P[k].p=v[0];P[k].o=v[1];P[k].m=v[2];if(v[3])P[k].mo=v[3]}}
