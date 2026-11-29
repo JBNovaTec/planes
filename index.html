@@ -46,7 +46,8 @@ header{background:radial-gradient(ellipse at 75% 30%,#27307A 0%,var(--navy) 60%)
 .pais button[aria-pressed=true] .fw{filter:none;transform:scale(1.06);box-shadow:0 0 0 2px #fff,0 0 0 4px #22D3EE,0 0 18px 4px rgba(34,211,238,.6)}
 .pais button[aria-pressed=true]::after{content:"";position:absolute;left:34px;top:2px;width:9px;height:9px;border-radius:50%;background:#22C55E;box-shadow:0 0 0 2px #1E1B4B,0 0 8px #22C55E}
 @media(hover:hover){.pais:hover button span{max-width:130px;padding-right:8px}.pais button:hover{background:rgba(255,255,255,.08)}}
-@media(max-width:520px){.pais{left:6px;padding:10px 6px;gap:6px}.pais .fw{width:32px;height:32px}.pais button[aria-pressed=true]::after{left:28px}}
+@media(max-width:600px){.pais{position:absolute;left:auto;right:10px;top:106px;bottom:auto;transform:none;flex-direction:row;align-items:center;padding:4px 5px;gap:2px;border-radius:999px}.pais::before{border-radius:999px}.pais small{display:none}.pais .fw{width:30px;height:30px}.pais button{padding:2px}.pais button[aria-pressed=true]::after{left:24px;top:0;width:8px;height:8px}}
+@media(max-width:380px){.top .brand{font-size:18px}.top .brand span{letter-spacing:.12em;font-size:11px}}
 @media(prefers-reduced-motion:reduce){.pais::before,.pais .fw::after{animation:none}}
 .logo{width:58px;height:58px;flex:none}
 .logo .glow{animation:glow 2.6s ease-in-out infinite;transform-origin:32px 32px}
@@ -615,8 +616,8 @@ var I=[
 {id:'crecimiento',t:'Combo Crecimiento',k:['crecimiento','combo crecimiento'],w:3,a:function(){return plan('crecimiento')},o:function(){return planChips('crecimiento')}},
 {id:'protal',t:'Combo Pro Total',k:['pro total','combo pro','el mas completo','completo'],w:3,a:function(){return plan('protal')},o:function(){return planChips('protal')}},
 
-{id:'quienes',t:'¿Quiénes son?',k:['quienes son','quienes','jb nova','jbnova','empresa','ustedes','de donde son','son confiables','confiable'],
- a:'Somos <b>JB Nova Digital Solutions</b> 💙. Creamos sistemas para negocios de Venezuela y Argentina: paneles de ventas, inventario y caja, agendas de turnos, y páginas web y tiendas en línea.<br>Nos encargamos de todo: armamos tu sistema con tu información, lo probamos, te enseñamos a usarlo y te damos soporte por WhatsApp 24/7.'},
+{id:'quienes',t:'¿Quiénes son?',k:['quienes son','quienes','quienes somos','a que se dedican','que hacen','donde estan','donde quedan','de que pais','son reales','es seguro','estafa','jb nova','jbnova','empresa','ustedes','de donde son','son confiables','confiable'],
+ a:'Somos <b>JB Nova Digital Solutions</b> 💙, un equipo con presencia en <b>Venezuela y Argentina</b>. Creamos sistemas para negocios: paneles de ventas, inventario y caja, agendas de turnos, y páginas web y tiendas en línea.<br>Nos encargamos de todo: armamos tu sistema con tu información, lo probamos, te enseñamos a usarlo y te damos soporte por WhatsApp 24/7.<br><br>🔐 <b>¿Por qué confiar?</b><br>• El sistema queda en el Gmail de tu negocio: es tuyo.<br>• Puedes probar nuestras demos antes de decidir.<br>• Pagas la instalación una sola vez, sin mensualidad.'},
 {id:'panel',t:'¿Qué es el panel y para qué sirve?',k:['que es el panel','panel','para que sirve','sirve','que hace','beneficio','ventaja','por que lo necesito','para que me sirve','vale la pena'],
  a:'El <b>panel</b> es tu sistema para manejar el negocio desde el celular o la computadora, entrando con tu clave. Sirve para:<br>🛒 Registrar cada venta o cita<br>📦 Saber cuánto inventario te queda<br>💵 Ver los precios en $ y Bs con la tasa BCV<br>📊 Saber cuánto vendiste y ganaste en el día, la semana o el mes<br>En pocas palabras: dejas el cuaderno y la calculadora, y sabes en todo momento cómo va tu negocio.',
  o:[['💡 Dame un ejemplo','ejemplo'],['⚙️ ¿Cómo funciona?','como'],['🎯 Recomiéndame un plan','reco']]},
