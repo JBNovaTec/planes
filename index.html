@@ -283,7 +283,7 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 24px 110px}
 <h3>Panel Super Pro</h3>
 <p>Lo más nuevo de JB Nova: el panel completo para bodegas, con un asistente de inteligencia artificial que trabaja contigo y un sistema que no se detiene aunque se caiga el internet.</p>
 <div class="sPrice"><b data-pk="superpro">$40</b><s data-ok="superpro">$50</s><small>pago único</small></div>
-<div class="sMaint">+ <span data-mk="superpro">$12</span> de mantenimiento cada 2 meses</div>
+<div class="sMaint">+ <span data-mk="superpro">$12</span> de mantenimiento cada 2 meses, <b>o <span data-mm="superpro">$5</span> mensual</b></div>
 <a class="sBtn" data-wa href="https://wa.me/584245760145?text=Hola%2C%20quiero%20el%20Panel%20Super%20Pro%20con%20la%20oferta%20de%20Navidad">Lo quiero</a>
 </div>
 <ul>
@@ -587,11 +587,11 @@ var C='ve',NUM={ve:'584245760145',ar:'5491130787671'},WA=NUM.ve;
 function wa(t){return 'https://wa.me/'+NUM[C]+'?text='+encodeURIComponent(t)}
 // [instalación Navidad, instalación normal, mantenimiento, mantenimiento sin combo]
 var PR={
- ve:{inicio:[20,25,5],negocio:[28,35,7],pro:[36,45,10],superpro:[40,50,12],presencia:[16,20,5],catalogo:[24,30,7],tiendapro:[32,40,10],arranque:[32,40,6,10],crecimiento:[44,55,8,14],protal:[60,75,10,20]},
- ar:{inicio:[44000,55000,10000],negocio:[64000,80000,15000],pro:[84000,105000,20000],superpro:[94000,118000,24000],presencia:[36000,45000,10000],catalogo:[56000,70000,15000],tiendapro:[76000,95000,20000],arranque:[72000,90000,12000,20000],crecimiento:[108000,135000,17000,30000],protal:[144000,180000,20000,40000]}};
+ ve:{inicio:[20,25,5],negocio:[28,35,7],pro:[36,45,10],superpro:[40,50,12,0,5],presencia:[16,20,5],catalogo:[24,30,7],tiendapro:[32,40,10],arranque:[32,40,6,10],crecimiento:[44,55,8,14],protal:[60,75,10,20]},
+ ar:{inicio:[44000,55000,10000],negocio:[64000,80000,15000],pro:[84000,105000,20000],superpro:[94000,118000,24000,0,10000],presencia:[36000,45000,10000],catalogo:[56000,70000,15000],tiendapro:[76000,95000,20000],arranque:[72000,90000,12000,20000],crecimiento:[108000,135000,17000,30000],protal:[144000,180000,20000,40000]}};
 var PARTS={arranque:['inicio','presencia'],crecimiento:['negocio','catalogo'],protal:['pro','tiendapro']};
 function money(n){return '$'+(C==='ar'?Math.round(n).toLocaleString('es-AR'):n)}
-function setC(c){C=c==='ar'?'ar':'ve';WA=NUM[C];for(var k in PR[C]){var v=PR[C][k];P[k].p=v[0];P[k].o=v[1];P[k].m=v[2];if(v[3])P[k].mo=v[3]}}
+function setC(c){C=c==='ar'?'ar':'ve';WA=NUM[C];for(var k in PR[C]){var v=PR[C][k];P[k].p=v[0];P[k].o=v[1];P[k].m=v[2];if(v[3])P[k].mo=v[3];if(v[4])P[k].mm=v[4]}}
 function getC(){return C}
 var P={
  inicio:{n:'Panel Inicio',tipo:'panel',lv:1,p:20,o:25,m:5,t:'2 a 3 días hábiles',
@@ -603,7 +603,7 @@ var P={
  pro:{n:'Panel Pro',tipo:'panel',lv:3,p:36,o:45,m:10,t:'6 a 8 días hábiles',
   f:'todo lo del Panel Negocio, más Novi como asistente en tu panel, usuarios ilimitados con roles (dueño, cajero, profesional), varias sucursales o agendas, ganancia real por producto, historial de clientes, conciliación de pagos recibidos, reportes automáticos a tu correo en Excel o PDF, y soporte prioritario',
   w:'Te lo recomiendo si tienes empleados, varias sedes o varios profesionales: cada quien entra con su usuario y tú ves todo desde un solo lugar.'},
- superpro:{n:'Panel Super Pro',tipo:'panel',p:40,o:50,m:12,t:'6 a 8 días hábiles',
+ superpro:{n:'Panel Super Pro',tipo:'panel',p:40,o:50,m:12,mm:5,t:'6 a 8 días hábiles',
   f:'todo lo del Panel Pro, más Novi con inteligencia artificial (responde preguntas de todo tipo), cálculo de porcentajes, descuentos, IVA, márgenes y vuelto, funcionamiento también sin internet, ventas con escáner de código de barras y ventas manuales, resumen del negocio por día, 7 días o mes con ventas por hora y por día, gráfico de tipos de pago recibidos, caja mixta, fiados, y soporte prioritario',
   w:'Es la novedad exclusiva para bodegas: te la recomiendo si tienes cajeros y muchas ventas al día, y quieres que el sistema siga vendiendo aunque se caiga el internet.'},
  presencia:{n:'Web Presencia',tipo:'web',lv:1,p:16,o:20,m:5,t:'2 a 3 días hábiles',
@@ -642,7 +642,7 @@ function demoFor(t){var best=null,bl=0;for(var k in DEMOS)DEMOS[k].k.forEach(fun
 var COMBO={1:'arranque',2:'crecimiento',3:'protal'};
 function plan(k){var x=P[k];
  var sv=PARTS[k]?' Ahorras '+money(P[PARTS[k][0]].o+P[PARTS[k][1]].o-x.p)+' frente a comprarlos por separado sin oferta.':'';
- return '<b>'+x.n+'</b> 💙<br>💰 Instalación: <b>'+money(x.p)+'</b> <s>'+money(x.o)+'</s> (precio de Navidad)<br>🔧 Mantenimiento: <b>'+money(x.m)+'</b> cada 2 meses'+(x.mo?' <s>'+money(x.mo)+'</s>':'')+
+ return '<b>'+x.n+'</b> 💙<br>💰 Instalación: <b>'+money(x.p)+'</b> <s>'+money(x.o)+'</s> (precio de Navidad)<br>🔧 Mantenimiento: <b>'+money(x.m)+'</b> cada 2 meses'+(x.mm?' o <b>'+money(x.mm)+'</b> mensual':'')+(x.mo?' <s>'+money(x.mo)+'</s>':'')+
  '<br>✅ Incluye: '+x.f+'.<br>🎯 '+x.w+sv+'<br>⏱️ Listo en '+x.t+' después de recibir tu información.'}
 function planChips(k){return [['✅ Lo quiero',{url:wa('Hola, quiero el '+P[k].n+' con la oferta de Navidad')}],['🎯 Recomiéndame un plan','reco'],['💰 Ver todos los precios','precios']]}
 
@@ -676,7 +676,7 @@ var I=[
  o:[['💈 Demo barbería',function(){return 'demo:barberia'}],['🩺 Demo consultorio',function(){return 'demo:consultorio'}],['🎯 Recomiéndame un plan','reco'],['💰 Ver precios','precios']]},
 {id:'precios',t:'Precios',k:['precio','cuanto','cuesta','costo','vale','tarifa','planes','plan','lista','presupuesto','cotiza'],
  a:function(){function l(k,n){var x=P[k];return '• '+n+': <b>'+money(x.p)+'</b> <s>'+money(x.o)+'</s> + '+money(x.m)+'<br>'}
-  return '🎄 Precios de Navidad (instalación, pago único) + mantenimiento cada 2 meses:<br><br><b>🖥️ Paneles</b><br>'+l('inicio','Inicio')+l('negocio','Negocio')+l('pro','Pro')+l('superpro','Super Pro')+'<br><b>🌐 Webs</b><br>'+l('presencia','Presencia')+l('catalogo','Catálogo')+l('tiendapro','Tienda Pro')+'<br><b>🎁 Combos panel + web</b><br>'+l('arranque','Arranque')+l('crecimiento','Crecimiento')+l('protal','Pro Total')+'<br>'+(C==='ar'?'Precios en pesos argentinos 🇦🇷. Puedes pagar por transferencia o Mercado Pago.':'Puedes pagar en $ o en Bs a tasa BCV.')},
+  return '🎄 Precios de Navidad (instalación, pago único) + mantenimiento cada 2 meses:<br><br><b>🖥️ Paneles</b><br>'+l('inicio','Inicio')+l('negocio','Negocio')+l('pro','Pro')+l('superpro','Super Pro')+'(el Super Pro también se puede pagar mensual: '+money(P.superpro.mm)+')<br>'+'<br><b>🌐 Webs</b><br>'+l('presencia','Presencia')+l('catalogo','Catálogo')+l('tiendapro','Tienda Pro')+'<br><b>🎁 Combos panel + web</b><br>'+l('arranque','Arranque')+l('crecimiento','Crecimiento')+l('protal','Pro Total')+'<br>'+(C==='ar'?'Precios en pesos argentinos 🇦🇷. Puedes pagar por transferencia o Mercado Pago.':'Puedes pagar en $ o en Bs a tasa BCV.')},
  o:[['🎯 ¿Cuál me conviene?','reco'],['🎁 Ver combos','combos'],['🔧 ¿Qué es el mantenimiento?','mant']]},
 {id:'combos',t:'Combos',k:['combo','los dos','ambos','panel y web','web y panel','paquete','juntos'],
  a:'Los <b>combos</b> juntan un panel y una web, y salen más baratos 🎁:<br>• <b>Arranque</b> (Panel Inicio + Web Presencia): $32 + $6 cada 2 meses<br>• <b>Crecimiento</b> (Panel Negocio + Web Catálogo): $44 + $8 cada 2 meses<br>• <b>Pro Total</b> (Panel Pro + Tienda Pro, con Novi en los dos): $60 + $10 cada 2 meses<br>Con un combo, tu panel y tu web trabajan juntos, y el mantenimiento te sale hasta 50% más barato.',
@@ -686,7 +686,7 @@ var I=[
  a:'El <b>panel</b> es para ti: manejas el negocio por dentro. La <b>web</b> es para tus clientes: te encuentran, ven tus productos y te piden 🌐.<br>• <b>Presencia ($16)</b>: tu página con fotos, horario, ubicación y botón de WhatsApp.<br>• <b>Catálogo ($24)</b>: hasta 50 productos con carrito y pedido directo a tu WhatsApp.<br>• <b>Tienda Pro ($32)</b>: productos ilimitados, inventario en vivo, pagos locales, cupones, citas en línea y Novi atendiendo.',
  o:[['📸 Presencia','presencia'],['🛍️ Catálogo','catalogo'],['🚀 Tienda Pro','tiendapro']]},
 {id:'mant',t:'Mantenimiento',k:['mantenimiento','cada 2 meses','cada dos meses','mensualidad','mensual','bimestral','que incluye el mantenimiento'],w:2,
- a:function(){return 'El <b>mantenimiento</b> se paga cada 2 meses y mantiene tu sistema activo y al día 🔧. Incluye:<br>💬 Soporte por WhatsApp 24/7<br>✏️ Ajustes menores: textos, precios, fotos y datos<br>🌐 Tu sistema publicado y funcionando<br><br>'+'Precios: Inicio y Presencia '+money(P.inicio.m)+' · Negocio y Catálogo '+money(P.negocio.m)+' · Pro y Tienda Pro '+money(P.pro.m)+' · Super Pro '+money(P.superpro.m)+'.<br>En combos: Arranque '+money(P.arranque.m)+' · Crecimiento '+money(P.crecimiento.m)+' · Pro Total '+money(P.protal.m)+'.'},
+ a:function(){return 'El <b>mantenimiento</b> se paga cada 2 meses y mantiene tu sistema activo y al día 🔧. Incluye:<br>💬 Soporte por WhatsApp 24/7<br>✏️ Ajustes menores: textos, precios, fotos y datos<br>🌐 Tu sistema publicado y funcionando<br><br>'+'Precios: Inicio y Presencia '+money(P.inicio.m)+' · Negocio y Catálogo '+money(P.negocio.m)+' · Pro y Tienda Pro '+money(P.pro.m)+' · Super Pro '+money(P.superpro.m)+' (o '+money(P.superpro.mm)+' mensual).<br>En combos: Arranque '+money(P.arranque.m)+' · Crecimiento '+money(P.crecimiento.m)+' · Pro Total '+money(P.protal.m)+'.'},
  o:[['❓ ¿Y si no lo pago?','nopago'],['🎁 Ver combos','combos']]},
 {id:'nopago',t:'¿Qué pasa si no pago el mantenimiento?',k:['no pago','dejo de pagar','si no pago','no pagar','sin pagar','vence','se vence','se corta','se cae','atraso'],w:3,
  a:'El mantenimiento es lo que mantiene tu sistema publicado y funcionando. Si no se paga, el sistema falla y deja de funcionar, y no podrás vender con él hasta ponerte al día 🙏. Por eso te recomendamos tenerlo siempre al día.'},
@@ -898,6 +898,7 @@ setInterval(function(){if(started&&!busy&&Date.now()-last>300000)reset()},15000)
   document.querySelectorAll('[data-pk]').forEach(function(e){e.textContent=KB.money(P[e.dataset.pk].p)});
   document.querySelectorAll('[data-ok]').forEach(function(e){e.textContent=KB.money(P[e.dataset.ok].o)});
   document.querySelectorAll('[data-mk]').forEach(function(e){e.textContent=KB.money(P[e.dataset.mk].m)});
+  document.querySelectorAll('[data-mm]').forEach(function(e){e.textContent=KB.money(P[e.dataset.mm].mm)});
   document.querySelectorAll('[data-sk]').forEach(function(e){var p=KB.PARTS[e.dataset.sk];e.textContent=KB.money(P[p[0]].o+P[p[1]].o-P[e.dataset.sk].p)});
   document.querySelectorAll('[data-mok]').forEach(function(e){e.textContent=KB.money(P[e.dataset.mok].mo)});
   document.querySelectorAll('a[data-wa]').forEach(function(a){a.href=a.href.replace(/wa\.me\/\d+/,'wa.me/'+(c==='ar'?'5491130787671':'584245760145'))});
