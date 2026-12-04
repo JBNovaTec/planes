@@ -19,7 +19,8 @@
 <meta name="twitter:image" content="https://jbnovatec.github.io/planes/og-image.png">
 <meta name="description" content="Paneles de ventas, inventario y turnos, y páginas web para negocios de Venezuela y Argentina. 20% de descuento todo diciembre.">
 <script>try{if(!sessionStorage.getItem('jbIntro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.className+=' jbi';setTimeout(function(){document.documentElement.classList.remove('jbi')},8000)}}catch(e){}</script>
-<style>html.jbi{background:#030614}html.jbi body{opacity:0}</style>
+<style>html.jbi{background:#030614}html.jbi body{opacity:0}
+</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -72,7 +73,8 @@ header{background:radial-gradient(ellipse at 75% 30%,#27307A 0%,var(--navy) 60%)
 .brand span{display:block;font-size:12px;letter-spacing:.2em;background:linear-gradient(90deg,#A5B4FC,#22D3EE,#A5B4FC);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
 @keyframes shine{to{background-position:-200% 0}}
 .heroGrid{display:flex;flex-wrap:wrap;align-items:center;gap:24px;margin-top:40px}
-.heroText{flex:1 1 520px}
+@media(min-width:760px){.heroGrid{min-height:400px}}
+.heroText{flex:0 1 560px}
 .xmas{display:inline-flex;align-items:center;gap:8px;background:rgba(220,38,38,.18);border:1px solid rgba(248,113,113,.5);color:#FECACA;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:.04em}
 h1{margin:18px 0;font-size:clamp(34px,5vw,56px);line-height:1.08}
 h1 em{font-style:normal;background:linear-gradient(90deg,#A5B4FC,#22D3EE);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -101,8 +103,8 @@ h1 em{font-style:normal;background:linear-gradient(90deg,#A5B4FC,#22D3EE);-webki
 /* Novi flotante */
 .noviFab{position:fixed;right:18px;bottom:18px;z-index:20;display:flex;align-items:flex-end;gap:8px;text-decoration:none;animation:roam 14s ease-in-out infinite}
 @keyframes roam{0%,100%{transform:translateX(0)}50%{transform:translateX(-24px)}}
-.noviFab svg{width:86px;height:auto;filter:drop-shadow(0 8px 16px rgba(15,21,53,.35))}
-.fabBubble{background:#fff;color:var(--ink);font-size:13px;font-weight:700;padding:10px 12px;border-radius:14px 14px 4px 14px;box-shadow:0 8px 24px rgba(15,21,53,.2);max-width:180px;margin-bottom:46px;transition:opacity .3s}
+.noviFab svg{width:72px;height:auto;filter:drop-shadow(0 8px 16px rgba(15,21,53,.35))}
+.fabBubble{background:#fff;color:var(--ink);font-size:13px;font-weight:700;padding:10px 12px;border-radius:14px 14px 4px 14px;box-shadow:0 8px 24px rgba(15,21,53,.2);max-width:180px;margin-bottom:26px;transition:opacity .3s}
 
 main{max-width:1120px;margin:0 auto;padding:0 24px 80px;display:flex;flex-direction:column;gap:72px}
 .strip{margin-top:-50px;background:#fff;border-radius:16px;padding:24px 28px;box-shadow:0 8px 30px rgba(15,21,53,.08);display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;position:relative;z-index:2}
@@ -172,7 +174,7 @@ li.star{font-weight:700;color:#3730A3}
 .cta p{margin:8px 0 0;color:#C7CBE6;font-size:16px;line-height:1.6}
 .cta a{background:var(--red);color:#fff;text-decoration:none;padding:16px 26px;border-radius:10px;font-weight:700;font-size:16px}
 footer{text-align:center;font-size:13px;color:var(--muted);padding:0 24px 110px}
-@media (max-width:600px){.noviFab svg{width:66px}.fabBubble{display:none}.heroNovi svg{width:180px}}
+@media (max-width:600px){.noviFab svg{width:60px}.fabBubble{display:none}.heroNovi svg{width:180px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
 /* Chat de Novi */
 .noviFab{border:0;background:none;cursor:pointer;font:inherit}
@@ -217,10 +219,91 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 24px 110px}
 .dCard .dBt a{flex:1 1 auto;text-align:center;text-decoration:none;font-size:13px;font-weight:700;padding:8px 10px;border-radius:10px;background:#4F46E5;color:#fff}
 .dCard .dBt a.alt{background:#EEF2FF;color:#3730A3}
 .dCard small{display:block;margin-top:7px;font-size:11px;color:#9CA3AF}
+
+/* ===== Tema profundidad oscura ===== */
+html{background:#060b22}body{background:transparent;color:#E8EEFF}
+#jbDeep{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#0d1d52 0%,#060b22 55%,#040718 100%)}
+#jbDeep canvas{position:absolute;inset:0;width:100%;height:100%}
+#jbDeep .far{filter:blur(2.2px);opacity:.9}
+#jbDeep .beam{position:absolute;top:-20%;width:34%;height:150%;background:linear-gradient(90deg,transparent,rgba(79,140,255,.13),transparent);filter:blur(26px);mix-blend-mode:screen;transform-origin:50% 0}
+#jbDeep .beam.a{left:6%;transform:rotate(18deg);animation:jbSw 16s ease-in-out infinite alternate}
+#jbDeep .beam.b{left:56%;transform:rotate(-16deg);animation:jbSw 20s ease-in-out infinite alternate-reverse}
+@keyframes jbSw{to{transform:rotate(-6deg) translateX(40px)}}
+main .kicker{color:#7DD3FC}main h2{color:#fff}main .head p{color:#A9B8DC}
+main .strip,main .box{background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.035));border:1px solid rgba(255,255,255,.13);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 20px 60px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.18);color:#E8EEFF}
+main .strip b,main .inc b{color:#fff}main .strip p,main .inc p,main .note{color:#A9B8DC}
+main .card{color:#E8EEFF;background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.035));border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 30px 80px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.22);transform:perspective(900px) translateY(var(--ty,0px)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .15s ease-out,box-shadow .3s,opacity .9s cubic-bezier(.2,.7,.2,1),translate .9s cubic-bezier(.2,.7,.2,1)}
+main .card:hover{--ty:-6px;box-shadow:0 40px 90px rgba(0,0,0,.55),0 0 40px rgba(79,140,255,.18),inset 0 1px 0 rgba(255,255,255,.28)}
+main .card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,0%),rgba(255,255,255,.16),transparent 55%);opacity:0;transition:opacity .3s}
+main .card:hover::after{opacity:1}
+main .card.feat{border:1px solid rgba(129,140,248,.75);box-shadow:0 0 0 1px rgba(129,140,248,.3),0 30px 90px rgba(79,70,229,.38),inset 0 1px 0 rgba(255,255,255,.25)}
+main .name,main .price{color:#fff}main .desc,main .priceRow small{color:#A9B8DC}
+main .ideal{background:rgba(255,255,255,.06);color:#C9D6F5}main .old,main .maint s{color:#7384B0}
+main .maint{background:rgba(255,255,255,.07);color:#E8EEFF}main .save{color:#4ADE80}
+main li.star{color:#A5B4FC}
+main .cardBtn{border-color:#818CF8;color:#C7D2FE}
+main .feat .cardBtn{background:linear-gradient(90deg,#4F46E5,#6D63F5);border-color:transparent;color:#fff}
+main .cardBtn:hover{background:#4F46E5;border-color:#4F46E5;color:#fff}
+main .cta{border:1px solid rgba(255,255,255,.12);background:linear-gradient(160deg,#101a4a,#0a1030)}
+footer{color:#7F8DB5}
+.jr{opacity:0;translate:0 34px;transition:opacity .9s cubic-bezier(.2,.7,.2,1),translate .9s cubic-bezier(.2,.7,.2,1)}
+.jr.in{opacity:1;translate:0 0}
+.noviFab svg,.noviBand svg{animation:float 3.2s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.jr{opacity:1;translate:none}}
 </style>
 </head>
 <body>
-<svg style="display:none" aria-hidden="true"><symbol id="ok" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7" fill="none" stroke="#4338CA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="gift" viewBox="0 0 24 24"><g fill="none" stroke="#DC2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v9H5v-9M7.5 8a2.5 2.5 0 010-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 010 5"/></g></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<linearGradient id="nvShell" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#dfeafc"/><stop offset="1" stop-color="#8aa6d8"/></linearGradient>
+<radialGradient id="nvGloss" cx=".3" cy=".18" r=".6"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<radialGradient id="nvGlass" cx=".5" cy=".35" r=".8"><stop offset="0" stop-color="#16306e"/><stop offset=".55" stop-color="#081338"/><stop offset="1" stop-color="#02050f"/></radialGradient>
+<linearGradient id="nvRefl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".5" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<radialGradient id="nvEye" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#8ff0ff"/><stop offset="1" stop-color="#19b6ee"/></radialGradient>
+<linearGradient id="nvEar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1d4ed8"/><stop offset=".5" stop-color="#60a5fa"/><stop offset="1" stop-color="#1e3a8a"/></linearGradient>
+<linearGradient id="nvHat" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5a5a"/><stop offset=".55" stop-color="#d91f26"/><stop offset="1" stop-color="#8f0f18"/></linearGradient>
+<linearGradient id="nvFur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d9e2f2"/></linearGradient>
+<linearGradient id="nvBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f8ff"/><stop offset=".5" stop-color="#bdd0f0"/><stop offset="1" stop-color="#6d8cc7"/></linearGradient>
+<filter id="nvGlow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="nvBlur"><feGaussianBlur stdDeviation="1.6"/></filter>
+<g id="nvHead">
+ <ellipse cx="60" cy="100" rx="34" ry="3.2" fill="#000" opacity=".22" filter="url(#nvBlur)"/>
+ <rect x="5" y="52" width="12" height="22" rx="6" fill="url(#nvEar)" stroke="#0b2a7a" stroke-width=".6"/>
+ <rect x="103" y="52" width="12" height="22" rx="6" fill="url(#nvEar)" stroke="#0b2a7a" stroke-width=".6"/>
+ <rect x="8.5" y="58" width="5" height="10" rx="2.5" fill="#67e8f9" opacity=".9" filter="url(#nvGlow)"/>
+ <rect x="106.5" y="58" width="5" height="10" rx="2.5" fill="#67e8f9" opacity=".9" filter="url(#nvGlow)"/>
+ <rect x="14" y="30" width="92" height="68" rx="30" fill="url(#nvShell)" stroke="#6f8fcb" stroke-width=".8"/>
+ <rect x="14" y="30" width="92" height="68" rx="30" fill="url(#nvGloss)"/>
+ <rect x="24" y="40" width="72" height="46" rx="20" fill="url(#nvGlass)" stroke="#4b6bc2" stroke-width="1"/>
+ <rect x="24" y="40" width="72" height="46" rx="20" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="2.4"/>
+ <rect x="39" y="53" width="11" height="17" rx="5.5" fill="url(#nvEye)" filter="url(#nvGlow)"><animate attributeName="height" values="17;17;17;2;17" keyTimes="0;.9;.93;.96;1" dur="4.5s" repeatCount="indefinite"/><animate attributeName="y" values="53;53;53;60.5;53" keyTimes="0;.9;.93;.96;1" dur="4.5s" repeatCount="indefinite"/></rect>
+ <rect x="70" y="53" width="11" height="17" rx="5.5" fill="url(#nvEye)" filter="url(#nvGlow)"><animate attributeName="height" values="17;17;17;2;17" keyTimes="0;.9;.93;.96;1" dur="4.5s" repeatCount="indefinite"/><animate attributeName="y" values="53;53;53;60.5;53" keyTimes="0;.9;.93;.96;1" dur="4.5s" repeatCount="indefinite"/></rect>
+ <path d="M51 76 Q60 82.5 69 76" stroke="#8ff0ff" stroke-width="2.6" fill="none" stroke-linecap="round" filter="url(#nvGlow)"/>
+ <path d="M28 52 Q30 43 44 42 L76 42 Q62 46 50 60 Q40 72 28 52Z" fill="url(#nvRefl)"/>
+ <path d="M28 33 Q60 24 92 33" stroke="#fff" stroke-opacity=".75" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+ <g>
+  <path d="M26 33 Q40 -2 82 9 Q92 22 94 34Z" fill="url(#nvHat)"/>
+  <path d="M40 30 Q50 8 78 11" stroke="#ff9a9a" stroke-opacity=".6" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <circle cx="85" cy="10" r="7.5" fill="url(#nvFur)"/>
+  <circle cx="83" cy="8" r="3" fill="#fff" opacity=".9"/>
+  <rect x="20" y="28" width="80" height="12" rx="6" fill="url(#nvFur)" stroke="#b9c7de" stroke-width=".5"/>
+  <rect x="26" y="29.5" width="40" height="3" rx="1.5" fill="#fff" opacity=".8"/>
+ </g>
+</g>
+<g id="nvFull">
+ <ellipse cx="60" cy="146" rx="32" ry="4" fill="#000" opacity=".25" filter="url(#nvBlur)"/>
+ <rect x="10" y="102" width="13" height="30" rx="6.5" fill="url(#nvBody)" stroke="#6f8fcb" stroke-width=".6"/>
+ <rect x="97" y="102" width="13" height="30" rx="6.5" fill="url(#nvBody)" stroke="#6f8fcb" stroke-width=".6"/>
+ <rect x="34" y="94" width="52" height="46" rx="20" fill="url(#nvBody)" stroke="#6f8fcb" stroke-width=".8"/>
+ <rect x="34" y="94" width="52" height="46" rx="20" fill="url(#nvGloss)" opacity=".7"/>
+ <circle cx="60" cy="117" r="9" fill="#081338" stroke="#4b6bc2" stroke-width="1"/>
+ <circle cx="60" cy="117" r="5" fill="url(#nvEye)" filter="url(#nvGlow)"><animate attributeName="r" values="5;6;5" dur="2.4s" repeatCount="indefinite"/></circle>
+ <use href="#nvHead" y="-4"/>
+</g>
+</defs>
+</svg>
+
+<svg style="display:none" aria-hidden="true"><symbol id="ok" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7" fill="none" stroke="#67E8F9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="gift" viewBox="0 0 24 24"><g fill="none" stroke="#DC2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v9H5v-9M7.5 8a2.5 2.5 0 010-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 010 5"/></g></symbol></svg>
 
 <aside class="pais" role="group" aria-label="Elige tu país"><small>PAÍS</small><button type="button" data-pais="ve" aria-pressed="true" title="Venezuela · precios en $"><i class="fw"><svg class="flag" viewBox="0 0 60 60" aria-hidden="true"><rect width="60" height="20" fill="#FCD116"/><rect y="20" width="60" height="20" fill="#0033A0"/><rect y="40" width="60" height="20" fill="#CF142B"/><circle cx="19.7" cy="29.2" r="1.6" fill="#fff"/><circle cx="21.6" cy="25.9" r="1.6" fill="#fff"/><circle cx="24.5" cy="23.5" r="1.6" fill="#fff"/><circle cx="28.1" cy="22.2" r="1.6" fill="#fff"/><circle cx="31.9" cy="22.2" r="1.6" fill="#fff"/><circle cx="35.5" cy="23.5" r="1.6" fill="#fff"/><circle cx="38.4" cy="25.9" r="1.6" fill="#fff"/><circle cx="40.3" cy="29.2" r="1.6" fill="#fff"/></svg></i><span><b>Venezuela</b><em>Precios en $</em></span></button><button type="button" data-pais="ar" aria-pressed="false" title="Argentina · precios en pesos"><i class="fw"><svg class="flag" viewBox="0 0 60 60" aria-hidden="true"><rect width="60" height="60" fill="#74ACDF"/><rect y="20" width="60" height="20" fill="#fff"/><line x1="30" y1="30" x2="38.5" y2="30.0" stroke="#F6B40E" stroke-width="1.6" stroke-linecap="round"/><line x1="30" y1="30" x2="37.4" y2="34.2" stroke="#F6B40E" stroke-width="1.6" stroke-linecap="round"/><line x1="30" y1="30" x2="34.2" y2="37.4" stroke="#F6B40E" stroke-width="1.6" stroke-linecap="round"/><line x1="30" y1="30" x2="30.0" y2="38.5" stroke="#F6B40E" stroke-width="1.6" stroke-linecap="round"/><line x1="30" y1="30" x2="25.8" y2="37.4" stroke="#F6B40E" stroke-width="1.6" stroke-linecap="round"/><line x1="30" y1="30" x2="22.6" y2="34.2" stroke="#F6B40E" stroke-width="1.6" stroke-linecap="round"/><line x1="30" y1="30" x2="21.5" y2="30.0" stroke="#F6B40E" stroke-width="1.6" stroke-linecap="round"/><line x1="30" y1="30" x2="22.6" y2="25.8" stroke="#F6B40E" stroke-width="1.6" stroke-linecap="round"/><line x1="30" y1="30" x2="25.7" y2="22.6" stroke="#F6B40E" stroke-width="1.6" stroke-linecap="round"/><line x1="30" y1="30" x2="30.0" y2="21.5" stroke="#F6B40E" stroke-width="1.6" stroke-linecap="round"/><line x1="30" y1="30" x2="34.2" y2="22.6" stroke="#F6B40E" stroke-width="1.6" stroke-linecap="round"/><line x1="30" y1="30" x2="37.4" y2="25.7" stroke="#F6B40E" stroke-width="1.6" stroke-linecap="round"/><circle cx="30" cy="30" r="4.6" fill="#F6B40E" stroke="#85340A" stroke-width=".8"/></svg></i><span><b>Argentina</b><em>Precios en pesos</em></span></button></aside>
 <div class="promo">Navidad JB Nova: <b>20% OFF</b> en todos los planes durante diciembre <span class="cd" id="cd">Termina el 31 de diciembre</span></div>
@@ -245,26 +328,6 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 24px 110px}
 <a class="btn" href="#" data-novi="reco">🤖 Pregúntale a Novi</a>
 <a class="btn" href="#" data-novi="demos">👀 Ver demos</a>
 </div>
-</div>
-<div class="heroNovi">
-<div class="heroBubble" id="heroBubble">¡Hola! Soy Novi</div>
-<svg class="novi" viewBox="0 0 120 150" role="img" aria-label="Novi, el robot asistente de JB Nova">
-<g class="float">
-<ellipse cx="60" cy="146" rx="30" ry="4" fill="#000" opacity=".2"/>
-<g class="hat"><path d="M30 34 Q48 2 84 12 L90 34Z" fill="#DC2626"/><circle cx="86" cy="12" r="7" fill="#fff"/><rect x="24" y="28" width="72" height="11" rx="5.5" fill="#fff"/></g>
-<rect x="20" y="36" width="80" height="62" rx="24" fill="#3B82F6"/>
-<rect x="30" y="47" width="60" height="38" rx="15" fill="#0F1535"/>
-<rect class="eye" x="42" y="57" width="10" height="14" rx="5" fill="#67E8F9"/>
-<rect class="eye" x="68" y="57" width="10" height="14" rx="5" fill="#67E8F9"/>
-<path d="M50 76 Q60 82 70 76" stroke="#67E8F9" stroke-width="3" fill="none" stroke-linecap="round"/>
-<rect x="12" y="58" width="9" height="18" rx="4.5" fill="#2563EB"/>
-<rect x="99" y="58" width="9" height="18" rx="4.5" fill="#2563EB"/>
-<rect x="36" y="100" width="48" height="36" rx="14" fill="#2563EB"/>
-<circle class="light" cx="60" cy="116" r="6" fill="#A5B4FC"/>
-<rect x="22" y="104" width="12" height="24" rx="6" fill="#3B82F6"/>
-<rect class="arm" x="86" y="88" width="12" height="26" rx="6" fill="#3B82F6"/>
-</g>
-</svg>
 </div>
 </div>
 </div>
@@ -433,22 +496,7 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 24px 110px}
 </section>
 
 <section class="noviBand">
-<svg class="novi" viewBox="0 0 120 150" aria-hidden="true">
-<g class="float">
-<g class="hat"><path d="M30 34 Q48 2 84 12 L90 34Z" fill="#DC2626"/><circle cx="86" cy="12" r="7" fill="#fff"/><rect x="24" y="28" width="72" height="11" rx="5.5" fill="#fff"/></g>
-<rect x="20" y="36" width="80" height="62" rx="24" fill="#60A5FA"/>
-<rect x="30" y="47" width="60" height="38" rx="15" fill="#0F1535"/>
-<rect class="eye" x="42" y="57" width="10" height="14" rx="5" fill="#67E8F9"/>
-<rect class="eye" x="68" y="57" width="10" height="14" rx="5" fill="#67E8F9"/>
-<path d="M50 76 Q60 82 70 76" stroke="#67E8F9" stroke-width="3" fill="none" stroke-linecap="round"/>
-<rect x="12" y="58" width="9" height="18" rx="4.5" fill="#3B82F6"/>
-<rect x="99" y="58" width="9" height="18" rx="4.5" fill="#3B82F6"/>
-<rect x="36" y="100" width="48" height="36" rx="14" fill="#3B82F6"/>
-<circle class="light" cx="60" cy="116" r="6" fill="#A5B4FC"/>
-<rect x="22" y="104" width="12" height="24" rx="6" fill="#60A5FA"/>
-<rect class="arm" x="86" y="88" width="12" height="26" rx="6" fill="#60A5FA"/>
-</g>
-</svg>
+<svg class="novi" viewBox="0 0 120 150" aria-hidden="true"><use href="#nvFull"/></svg>
 <div>
 <span class="soon">EN PANEL PRO Y TIENDA PRO</span>
 <h2 style="margin-top:12px">Conoce a Novi, tu asistente virtual</h2>
@@ -524,26 +572,11 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 24px 110px}
 
 <a class="noviFab" id="noviFab" href="#" data-novi="" aria-label="Habla con Novi">
 <span class="fabBubble" id="fabBubble">¿Te ayudo a elegir tu plan?</span>
-<svg class="novi" viewBox="0 0 120 150" aria-hidden="true">
-<g class="float">
-<g class="hat"><path d="M30 34 Q48 2 84 12 L90 34Z" fill="#DC2626"/><circle cx="86" cy="12" r="7" fill="#fff"/><rect x="24" y="28" width="72" height="11" rx="5.5" fill="#fff"/></g>
-<rect x="20" y="36" width="80" height="62" rx="24" fill="#3B82F6"/>
-<rect x="30" y="47" width="60" height="38" rx="15" fill="#0F1535"/>
-<rect class="eye" x="42" y="57" width="10" height="14" rx="5" fill="#67E8F9"/>
-<rect class="eye" x="68" y="57" width="10" height="14" rx="5" fill="#67E8F9"/>
-<path d="M50 76 Q60 82 70 76" stroke="#67E8F9" stroke-width="3" fill="none" stroke-linecap="round"/>
-<rect x="12" y="58" width="9" height="18" rx="4.5" fill="#2563EB"/>
-<rect x="99" y="58" width="9" height="18" rx="4.5" fill="#2563EB"/>
-<rect x="36" y="100" width="48" height="36" rx="14" fill="#2563EB"/>
-<circle class="light" cx="60" cy="116" r="6" fill="#A5B4FC"/>
-<rect x="22" y="104" width="12" height="24" rx="6" fill="#3B82F6"/>
-<rect class="arm" x="86" y="88" width="12" height="26" rx="6" fill="#3B82F6"/>
-</g>
-</svg>
+<svg class="novi" viewBox="8 0 104 104" aria-hidden="true"><use href="#nvHead"/></svg>
 </a>
 
 <div class="noviChat" id="noviChat" role="dialog" aria-label="Chat con Novi">
-<div class="ncHead"><svg viewBox="0 0 120 150" aria-hidden="true"><g class="hat"><path d="M30 34 Q48 2 84 12 L90 34Z" fill="#DC2626"/><circle cx="86" cy="12" r="7" fill="#fff"/><rect x="24" y="28" width="72" height="11" rx="5.5" fill="#fff"/></g><rect x="20" y="36" width="80" height="62" rx="24" fill="#60A5FA"/><rect x="30" y="47" width="60" height="38" rx="15" fill="#0F1535"/><rect x="42" y="57" width="10" height="14" rx="5" fill="#67E8F9"/><rect x="68" y="57" width="10" height="14" rx="5" fill="#67E8F9"/><path d="M50 76 Q60 82 70 76" stroke="#67E8F9" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="36" y="100" width="48" height="36" rx="14" fill="#3B82F6"/><circle cx="60" cy="116" r="6" fill="#A5B4FC"/></svg><div><b>Novi</b><small>Asistente de JB Nova · en línea</small></div><button type="button" id="ncClose" aria-label="Cerrar chat">✕</button></div>
+<div class="ncHead"><svg viewBox="8 0 104 104" aria-hidden="true"><use href="#nvHead"/></svg><div><b>Novi</b><small>Asistente de JB Nova · en línea</small></div><button type="button" id="ncClose" aria-label="Cerrar chat">✕</button></div>
 <div class="ncBody" id="ncBody" aria-live="polite"></div>
 <div class="ncChips" id="ncChips"></div>
 <form class="ncForm" id="ncForm"><input id="ncInput" autocomplete="off" placeholder="Escribe tu pregunta..." aria-label="Escribe tu pregunta"><button type="submit" aria-label="Enviar">➤</button></form>
