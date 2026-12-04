@@ -18,6 +18,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://jbnovatec.github.io/planes/og-image.png">
 <meta name="description" content="Paneles de ventas, inventario y turnos, y páginas web para negocios de Venezuela y Argentina. 20% de descuento todo diciembre.">
+<script>try{if(!sessionStorage.getItem('jbIntro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.className+=' jbi';setTimeout(function(){document.documentElement.classList.remove('jbi')},8000)}}catch(e){}</script>
+<style>html.jbi{background:#030614}html.jbi body{opacity:0}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -62,10 +64,7 @@ header{background:radial-gradient(ellipse at 75% 30%,#27307A 0%,var(--navy) 60%)
 @media(max-width:600px){.pais{position:absolute;left:auto;right:10px;top:106px;bottom:auto;transform:none;flex-direction:row;align-items:center;padding:4px 5px;gap:2px;border-radius:999px}.pais::before{border-radius:999px}.pais small{display:none}.pais .fw{width:30px;height:30px}.pais button{padding:2px}.pais button[aria-pressed=true]::after{left:24px;top:0;width:8px;height:8px}}
 @media(max-width:380px){.top .brand{font-size:18px}.top .brand span{letter-spacing:.12em;font-size:11px}}
 @media(prefers-reduced-motion:reduce){.pais::before,.pais .fw::after{animation:none}}
-.logo{width:58px;height:58px;flex:none}
-.logo .glow{animation:glow 2.6s ease-in-out infinite;transform-origin:32px 32px}
-.logo .orbit{animation:spin 9s linear infinite;transform-origin:32px 32px}
-.logo .star{animation:twinkle 2.6s ease-in-out infinite;transform-origin:32px 32px}
+.logo{height:62px;width:auto;flex:none;filter:drop-shadow(0 0 14px rgba(47,140,255,.85))}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes glow{0%,100%{opacity:.55;transform:scale(.9)}50%{opacity:1;transform:scale(1.08)}}
 @keyframes twinkle{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.15) rotate(45deg)}}
@@ -230,12 +229,7 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 24px 110px}
 <div class="snow" id="snow" aria-hidden="true"></div>
 <div class="wrap">
 <div class="top">
-<svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
-<defs><radialGradient id="lg"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#A5B4FC"/><stop offset="1" stop-color="#4F46E5" stop-opacity="0"/></radialGradient></defs>
-<circle class="glow" cx="32" cy="32" r="30" fill="url(#lg)"/>
-<g class="orbit"><circle cx="32" cy="32" r="27" fill="none" stroke="#A5B4FC" stroke-width="1.5" stroke-dasharray="3 6"/><circle cx="59" cy="32" r="3.5" fill="#22D3EE"/></g>
-<path class="star" d="M32 10 L36.5 27.5 L54 32 L36.5 36.5 L32 54 L27.5 36.5 L10 32 L27.5 27.5Z" fill="#fff"/>
-</svg>
+<img class="logo" src="logo/icono_JB.png" alt="JB NOVA" width="84" height="62">
 <div class="brand">JB NOVA<span>DIGITAL SOLUTIONS</span></div>
 </div>
 
@@ -921,5 +915,6 @@ setInterval(function(){if(started&&!busy&&Date.now()-last>300000)reset()},15000)
  apply(JB_PAIS);
 })();
 </script>
+<script src="fx.js" defer></script>
 </body>
 </html>
