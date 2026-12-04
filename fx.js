@@ -73,7 +73,7 @@ var css='#jbCore{position:absolute;z-index:0;pointer-events:none;transform:trans
 '#jbIntro{touch-action:none;overscroll-behavior:none}#jbIntro .js{position:absolute;bottom:9%;left:50%;transform:translateX(-50%);padding:13px 28px;border:1px solid rgba(160,200,255,.6);border-radius:999px;background:rgba(10,30,80,.55);backdrop-filter:blur(8px);font:600 13px Inter,sans-serif;color:#dbe9ff;letter-spacing:.22em;white-space:nowrap;opacity:0;transition:opacity .8s}#jbIntro .js.on{opacity:1;animation:jbPulse 2.2s ease-in-out infinite}@keyframes jbPulse{0%,100%{box-shadow:0 0 0 0 rgba(80,150,255,.55)}60%{box-shadow:0 0 0 16px rgba(80,150,255,0)}}';
 var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 
-function layoutHero(W,H){if(W<760)return{cx:W/2,cy:H*.2,R:Math.min(W*.46,H*.17)};return{cx:W/2,cy:H*.29,R:Math.min(W*.4,H*.25)}}
+function layoutHero(W,H){if(W<760)return{cx:W/2,cy:H*.19,R:Math.min(W*.46,H*.15)};return{cx:W/2,cy:H*.27,R:Math.min(W*.4,H*.21)}}
 
 /* fondo de la cabecera */
 function initHero(){
@@ -95,8 +95,8 @@ function initHero(){
 
 /* intro de entrada (una vez por sesión) */
 function intro(){
- var de=document.documentElement;
- if(!de.classList.contains('jbi'))return;
+ var de=document.documentElement,first=de.classList.contains('jbi');
+ if(document.getElementById('jbIntro')||reduce){de.classList.remove('jbi');return}
  var ov=document.createElement('div');ov.id='jbIntro';
  ov.innerHTML='<canvas></canvas><div class="jl"><img src="logo/icono_JB.png" alt="JB NOVA"></div><div class="jn">JB <b>NOVA</b><small>DIGITAL SOLUTIONS</small><em>Ordena, conecta y brilla.</em></div><div class="js">'+(matchMedia('(hover:hover)').matches?'HAZ CLIC PARA ENTRAR':'TOCA PARA ENTRAR')+'</div>';
  de.appendChild(ov);clearTimeout(window.__jbT);de.style.overflow='hidden';
@@ -114,7 +114,7 @@ function intro(){
   sc.draw(Math.min(.05,(now-pn)/1000));pn=now;
   if(t>LS+1.6)js.classList.add('on');
   requestAnimationFrame(tick)}
- function finish(){if(done)return;done=true;de.classList.remove('jbi');de.style.overflow='';window.scrollTo(0,0);ov.style.opacity=0;ov.style.pointerEvents='none';setTimeout(function(){ov.remove()},1000)}
+ function finish(){if(done)return;done=true;de.classList.remove('jbi');de.style.overflow='';if(first)window.scrollTo(0,0);ov.style.opacity=0;ov.style.pointerEvents='none';setTimeout(function(){ov.remove()},1000)}
  ov.addEventListener('click',finish);addEventListener('keydown',function(e){if(e.key==='Escape'||e.key==='Enter')finish()});
  requestAnimationFrame(tick);
 }
@@ -147,6 +147,12 @@ function initCards(){
 function go(){try{initHero()}catch(e){}
  try{initDeep()}catch(e){}
  try{initCards()}catch(e){}
- try{intro()}catch(e){document.documentElement.classList.remove('jbi')}}
+ try{intro()}catch(e){document.documentElement.classList.remove('jbi')}
+ var hiddenAt=0;
+ document.addEventListener('visibilitychange',function(){
+  if(document.hidden){hiddenAt=Date.now()}
+  else{var away=hiddenAt&&Date.now()-hiddenAt>4000;hiddenAt=0;if(away){try{intro()}catch(e){}}}});
+ addEventListener('pageshow',function(e){if(e.persisted){try{intro()}catch(x){}}});
+}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
 })();
