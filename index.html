@@ -376,6 +376,26 @@ main .wheel li.grp{display:block;color:#5ee7ff;font:italic 22px 'Instrument Seri
 @media(max-width:900px){.arr{width:44px;height:44px}.arr.l{left:4px}.arr.r{right:4px}}
 @media(prefers-reduced-motion:reduce){.warp{display:none!important}.wheel *{transition:none!important;animation:none!important}}
 .wheel{margin:0 calc(50% - 50vw)!important}
+
+/* Novi y cierre */
+main .noviBand,main .cta{position:relative;isolation:isolate;overflow:hidden;background:none!important;border:0!important;box-shadow:none!important;border-radius:0;margin:0 calc(50% - 50vw);padding:60px max(22px,calc(50vw - 540px))}
+main .noviBand>canvas,main .cta>canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+main .noviBand{gap:50px;justify-content:center}
+main .noviBand>svg.novi{width:220px;margin:30px 40px;filter:drop-shadow(0 0 34px #2f6bffaa)}
+main .noviBand .soon{background:none;border:1px solid #5ee7ff55;color:#5ee7ff;border-radius:999px;font:500 10px ui-monospace,Menlo,monospace;letter-spacing:.2em;padding:7px 12px}
+main .noviBand h2{margin-top:18px!important}
+main .noviBand p{color:#9aa4b8}
+main .noviBand ul{list-style:none;padding:0;margin:0 0 26px}
+main .noviBand ul li{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #ffffff14;color:#e6ebf5}
+main .noviBand ul li::before{content:"";flex:none;width:7px;height:7px;margin-top:7px;border-radius:50%;background:#5ee7ff;box-shadow:0 0 12px #5ee7ff}
+main .noviBand .bandBtn,main .cta a{display:inline-block;border-radius:999px;padding:15px 24px;margin:0 6px 10px 0;font-weight:600;text-decoration:none;background:#fff;color:#000;transition:box-shadow .3s,transform .3s}
+main .noviBand .bandBtn+.bandBtn{background:#ffffff0d;color:#fff;border:1px solid #ffffff30}
+main .noviBand .bandBtn:hover,main .cta a:hover{transform:translateY(-2px);box-shadow:0 0 34px #5ee7ff77}
+main .cta{flex-direction:column;justify-content:center;text-align:center;min-height:520px;gap:30px}
+main .cta div{flex:none;max-width:640px}
+main .cta h2{font-size:clamp(36px,6vw,70px);line-height:1}
+main .cta p{color:#9aa4b8;margin-top:18px}
+main .cta a{margin:0;padding:18px 32px}
 </style><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png"><link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"></head>
 <body><div id="glow"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1469,6 +1489,21 @@ if(strip){var s=document.createElement('canvas');s.id='stream';strip.prepend(s);
 var t0=performance.now();
 (function loop(now){var t=still?3:((now||t0)-t0)/1000;if(!document.getElementById('jbIntro'))draws.forEach(function(d){d(t)});requestAnimationFrame(loop)})();
 })();
+</script><script>(function(){var still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+[['.noviBand',1],['.cta',0]].forEach(function(q){var s=document.querySelector('main '+q[0]);if(!s)return;
+ var c=document.createElement('canvas');c.setAttribute('aria-hidden','true');s.appendChild(c);var x=c.getContext('2d'),vis=false,P=[];
+ for(var i=0;i<(innerWidth<700?420:900);i++)P.push([Math.random(),Math.random(),Math.random()]);
+ new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis&&still)draw(3000)}).observe(s);
+ function draw(now){var r=s.getBoundingClientRect(),D=Math.min(devicePixelRatio||1,2),w=r.width,h=r.height,t=now/1000;
+  if(c.width!==(w*D|0)||c.height!==(h*D|0)){c.width=w*D;c.height=h*D}x.setTransform(D,0,0,D,0,0);x.clearRect(0,0,w,h);
+  var cx=w/2,cy=h/2,R=Math.min(w*.46,420);
+  if(q[1]){var b=s.querySelector('svg.novi').getBoundingClientRect();cx=b.left-r.left+b.width/2;cy=b.top-r.top+b.height/2;R=b.width*.72}
+  P.forEach(function(p,i){var a=p[0]*6.283+t*(.12+p[2]*.18),k=1+(p[1]-.5)*(p[2]>.85?1.1:.22),px,py,z=Math.sin(a);
+   px=cx+Math.cos(a)*R*k;py=cy+(q[1]?z*R*k*.34+(i%3-1)*R*.16+Math.cos(a)*R*.12:z*h*.4*k);
+   var e=Math.min(1,Math.min(py,h-py)/60);if(e<=0)return;
+   x.fillStyle='rgba('+(p[2]>.7?'110,230,255':'55,120,255')+','+(.2+.55*(z+1)/2)*e+')';x.fillRect(px,py,1+p[2]*1.6,1+p[2]*1.6)})}
+ if(!still)(function loop(n){if(vis)draw(n||0);requestAnimationFrame(loop)})();
+})})();
 </script>
 </body>
 </html>
