@@ -399,6 +399,19 @@ main .cta div{flex:none;max-width:640px}
 main .cta h2{font-size:clamp(36px,6vw,70px);line-height:1}
 main .cta p{color:#9aa4b8;margin-top:18px}
 main .cta a{margin:0;padding:18px 32px}
+
+/* reseñas */
+#resenas[hidden]{display:none}
+#resenas .rsTop{display:flex;flex-wrap:wrap;gap:18px 30px;align-items:flex-end;justify-content:space-between;margin-bottom:30px}
+#rsAvg{display:flex;align-items:center;gap:12px}#rsAvg b{font-size:54px;font-weight:500;letter-spacing:-.05em;line-height:1}#rsAvg small{color:#9aa4b8;font-size:14px}
+.rsS{display:inline-flex;gap:3px}.rsS span{color:#ffffff26;display:inline-flex}.rsS span.on{color:#ffc94d;filter:drop-shadow(0 0 8px #ffc94d88)}.rsS svg{fill:currentColor}
+#rsList{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px max(22px,calc(50vw - 540px)) 24px;margin:0 calc(50% - 50vw);scrollbar-width:none}#rsList::-webkit-scrollbar{display:none}
+.rsC{flex:0 0 min(84vw,340px);scroll-snap-align:center;margin:0;padding:26px;border-radius:26px;background:#ffffff08;border:1px solid #ffffff16;box-shadow:inset 0 1px 0 #ffffff18;display:flex;flex-direction:column;gap:16px;transition:transform .5s cubic-bezier(.16,1,.3,1),border-color .4s,box-shadow .4s}
+.rsC:hover{transform:translateY(-6px);border-color:#5ee7ff66;box-shadow:0 24px 70px #2f6bff2e,inset 0 1px 0 #ffffff22}
+.rsC blockquote{margin:0;color:#e6ebf5;line-height:1.6;font-size:16px;flex:1}
+.rsC figcaption{display:flex;gap:12px;align-items:center}.rsC figcaption i{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:italic 18px 'Instrument Serif',serif;background:linear-gradient(135deg,#2f6bff,#5ee7ff);color:#000}
+.rsC figcaption b{display:block;font-weight:500}.rsC small{color:#9aa4b8;font-size:13px}
+#resenas .rsBtn{display:inline-block;border-radius:999px;padding:13px 22px;background:#ffffff0d;border:1px solid #ffffff30;color:#fff;text-decoration:none;font-weight:600;transition:.3s}#resenas .rsBtn:hover{box-shadow:0 0 30px #5ee7ff66}
 </style><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png"><link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"></head>
 <body><div id="glow"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -849,6 +862,11 @@ main .cta a{margin:0;padding:18px 32px}
 <p class="note">Oferta válida del 1 al 31 de diciembre sobre la instalación. Dominio propio (.com) y funciones nuevas a medida se cotizan aparte. Precios en dólares; puedes pagar en bolívares a tasa BCV.</p>
 </section>
 
+<section id="resenas" hidden>
+<div class="head rsTop"><div><div class="kicker">LO QUE DICEN NUESTROS CLIENTES</div><h2>Negocios que ya ordenaron, conectaron y brillan</h2></div><div id="rsAvg"></div></div>
+<div id="rsList"></div>
+<p style="margin-top:22px"><a class="rsBtn" data-wa href="https://wa.me/584245760145?text=Hola%2C%20quiero%20dejar%20mi%20rese%C3%B1a%20de%20JB%20Nova">Dejá tu reseña</a></p>
+</section>
 <section class="cta">
 <div>
 <h2>Aparta tu plan con precio de Navidad</h2>
@@ -1507,6 +1525,15 @@ var t0=performance.now();
    x.fillStyle='rgba('+(p[2]>.7?'110,230,255':'55,120,255')+','+(.2+.55*(z+1)/2)*e+')';x.fillRect(px,py,1+p[2]*1.6,1+p[2]*1.6)})}
  if(!still)(function loop(n){if(vis)draw(n||0);requestAnimationFrame(loop)})();
 })})();
-</script>
+</script><script>(function(){function go(){var L=window.RESENAS||[];var s=document.getElementById('resenas');if(!s||!L.length)return;s.hidden=false;
+var st='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>';
+function stars(n){var h='';for(var i=1;i<=5;i++)h+='<span class="'+(i<=Math.round(n)?'on':'')+'">'+st+'</span>';return h}
+var avg=L.reduce(function(a,r){return a+(+r.e||5)},0)/L.length;
+document.getElementById('rsAvg').innerHTML='<b>'+avg.toFixed(1).replace('.',',')+'</b><span class="rsS" aria-hidden="true">'+stars(avg)+'</span><small>'+L.length+(L.length>1?' reseñas':' reseña')+'</small>';
+var esc=function(t){return String(t||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+document.getElementById('rsList').innerHTML=L.map(function(r){var ini=esc(r.n).trim().split(/\s+/).map(function(w){return w[0]}).slice(0,2).join('');
+return '<figure class="rsC"><div class="rsS" role="img" aria-label="'+(+r.e||5)+' de 5 estrellas">'+stars(+r.e||5)+'</div><blockquote>'+esc(r.t)+'</blockquote><figcaption><i>'+ini+'</i><div><b>'+esc(r.n)+'</b><small>'+esc([r.l,r.p].filter(Boolean).join(' · '))+'</small></div></figcaption></figure>'}).join('')}
+document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go):go()})();
+</script><script src="resenas.js" defer></script>
 </body>
 </html>
